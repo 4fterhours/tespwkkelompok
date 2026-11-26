@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tambah Pengguna — SIPERUSAK — Sistem Pelaporan Kerusakan Fasilitas Kampus">
+<title>Tambah Pengguna — SIPERUSAK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/variables.css"><link rel="stylesheet" href="../../css/global.css"><link rel="stylesheet" href="../../css/components.css"><link rel="stylesheet" href="../../css/pages/a-tambah-pengguna-desktop.css"><link rel="stylesheet" href="../../css/pages/a-tambah-pengguna-mobile.css">
+<script src="../../js/main.js" defer></script><script src="../../js/navigation.js" defer></script><script src="../../js/pages/a-tambah-pengguna.js" defer></script>
+</head>
+<body>
+<div class="layout-variant layout-variant--desktop" data-source-design="29_tambah_pengguna_desktop">
+<div class="bg-canvas text-on-surface font-body-md text-body-md antialiased min-h-screen">
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-surface border-r border-border z-50 flex flex-col justify-between select-none"><div class="flex flex-col flex-1 overflow-y-auto"><div class="h-16 px-space-md flex items-center gap-space-sm border-b border-border"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-headline-lg text-headline-lg">S</div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">SIPERUSAK</span><span class="font-caption text-caption text-text-muted">Portal Administrator Kampus</span></div></div><div class="px-space-md pt-space-md"><span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider px-space-sm mb-space-xs block">NAVIGASI UTAMA</span><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary rounded-lg font-body-strong"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-muted hover:text-on-surface transition-colors" data-path="dashboard" href="dashboard.html"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-body-md text-body-md">Dashboard</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2 transition-colors bg-primary-container text-on-primary rounded-lg font-body-strong" data-path="kelola-pengguna" href="kelola-pengguna.html"><span class="material-symbols-outlined text-[20px]">manage_accounts</span><span class="font-body-md text-body-md">Kelola Pengguna</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-muted hover:text-on-surface transition-colors" data-path="kategori-fasilitas" href="kategori-fasilitas.html"><span class="material-symbols-outlined text-[20px]">category</span><span class="font-body-md text-body-md">Kategori Fasilitas</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-muted hover:text-on-surface transition-colors" data-path="lokasi-kampus" href="lokasi-kampus.html"><span class="material-symbols-outlined text-[20px]">apartment</span><span class="font-body-md text-body-md">Lokasi Kampus</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-muted hover:text-on-surface transition-colors" data-path="data-barang" href="data-barang.html"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span class="font-body-md text-body-md">Data Barang</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-muted hover:text-on-surface transition-colors" data-path="daftar-laporan" href="daftar-laporan.html"><span class="material-symbols-outlined text-[20px]">assignment</span><span class="font-body-md text-body-md">Daftar Laporan</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-muted hover:text-on-surface transition-colors" data-path="riwayat-laporan" href="riwayat-laporan.html"><span class="material-symbols-outlined text-[20px]">history</span><span class="font-body-md text-body-md">Riwayat Laporan</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-muted hover:text-on-surface transition-colors" data-path="profil-admin" href="profil.html"><span class="material-symbols-outlined text-[20px]">shield_person</span><span class="font-body-md text-body-md">Profil Admin</span></a></nav></div></div><div class="p-space-md border-t border-border"><div class="bg-surface-container-low border border-border rounded-lg p-space-sm"><div class="flex items-center gap-space-xs mb-1"><span class="w-2 h-2 rounded-full bg-status-completed-text animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface font-semibold">Server Aktif</span></div><p class="font-caption text-caption text-text-muted leading-tight">Sistem Informasi Sarpras</p><span class="font-caption text-caption text-text-secondary mt-1 block">v2.4.1 Production</span></div></div></aside><div class="pl-[260px]"><header class="fixed top-0 left-[260px] right-0 h-16 bg-surface border-b border-border z-40 px-gutter-desktop flex items-center justify-between"><div class="flex items-center gap-space-sm"><nav class="flex items-center gap-space-xs font-label-md text-label-md"><span class="text-text-muted">Portal Admin</span><span class="text-text-muted">/</span><span class="text-on-surface">Kelola Pengguna</span></nav></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs"><div class="px-space-sm py-1 rounded-full border border-status-completed-border bg-status-completed-bg text-status-completed-text font-label-sm text-label-sm flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-status-completed-text"></span>Normal Ops</div><div class="px-space-sm py-1 rounded-full border border-status-verified-border bg-status-verified-bg text-status-verified-text font-label-sm text-label-sm flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">verified</span>Sync OK</div></div><button class="w-9 h-9 rounded-lg border border-border bg-surface flex items-center justify-center text-text-secondary hover:bg-surface-muted hover:text-on-surface transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><div class="h-8 w-px bg-border"></div><div class="flex items-center gap-space-sm"><div class="text-right hidden sm:block"><div class="font-label-md text-label-md text-on-surface leading-tight">dr. Hendra Wijaya, M.Kom.</div><div class="font-caption text-caption text-text-muted leading-tight">Administrator Sistem</div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-canvas min-h-screen"><div class="flex flex-col w-full">
+<div class="p-gutter-desktop max-w-[1240px] mx-auto w-full flex flex-col gap-space-lg">
+<!-- Top Meta Bar & Title Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs text-caption font-caption text-text-muted mb-1">
+<span>Portal Admin</span>
+<span>/</span>
+<a class="hover:text-primary transition-colors" href="#">Kelola Pengguna</a>
+<span>/</span>
+<span class="text-on-surface font-semibold">Tambah Pengguna</span>
+</div>
+<h1 class="font-display text-display text-on-surface tracking-tight">Tambah Pengguna</h1>
+<p class="font-body-md text-body-md text-text-secondary mt-1">Daftarkan akun baru Mahasiswa atau Petugas Sarpras ke dalam ekosistem SIPERUSAK.</p>
+</div>
+<div class="flex items-center gap-2">
+<a class="px-space-md py-2 h-[42px] inline-flex items-center gap-2 rounded-lg bg-surface text-on-surface text-body-strong font-body-strong shadow-sm hover:bg-surface-muted transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px] text-text-secondary">arrow_back</span>
+          Daftar Pengguna
+        </a>
+</div>
+</div>
+<!-- Main Grid Content: Form + Companion Blueprint Guide -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Primary Form Panel -->
+<section class="lg:col-span-8 bg-surface rounded-xl p-space-lg md:p-8 shadow-sm">
+<!-- Role Notice Banner -->
+<div class="mb-space-lg p-space-md rounded-lg bg-status-verified-bg text-status-verified-text flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5">verified_user</span>
+<div class="text-body-md font-body-md leading-relaxed">
+<span class="font-body-strong font-semibold">Batasan Tingkat Akses:</span>
+            Formulir ini dialokasikan spesifik untuk registrasi entitas <strong class="text-on-surface">Mahasiswa</strong> dan <strong class="text-on-surface">Petugas Sarpras</strong>. Otoritas penugasan Administrator Utama dikelola via modul konfigurasi sistem tingkat root.
+          </div>
+</div>
+<form class="flex flex-col gap-space-xl" id="addUserForm" onsubmit="event.preventDefault(); handleFormSubmit();">
+<!-- Section 1: Identitas Akun -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-sm text-label-sm font-bold">1</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Identitas Akun</h2>
+</div>
+<span class="font-caption text-caption text-text-muted">* Kolom mandatory wajib diisi</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Nama Lengkap -->
+<div class="md:col-span-2 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface flex items-center gap-1" for="fullName">
+                  Nama Lengkap <span class="text-error font-bold">*</span>
+</label>
+<div class="relative">
+<input class="w-full h-[42px] px-3.5 rounded-lg bg-surface text-on-surface placeholder:text-text-muted font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="fullName" name="fullName" placeholder="Contoh: Dedi Kurniawan, S.T. atau Dian Safitri" required="" type="text"/>
+</div>
+<span class="font-caption text-caption text-text-muted">Gunakan nama resmi beserta gelar akademik bagi staf petugas.</span>
+</div>
+<!-- NIM / NIP -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface flex items-center gap-1" for="idNumber">
+                  NIM / NIP <span class="text-error font-bold">*</span>
+</label>
+<div class="relative">
+<input class="w-full h-[42px] px-3.5 rounded-lg bg-surface text-on-surface placeholder:text-text-muted font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="idNumber" inputmode="numeric" name="idNumber" oninput="validateIdNumber(this)" placeholder="9 digit NIM atau 18 digit NIP" required="" type="text"/>
+<span class="absolute right-3 top-2.5 hidden px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-surface-muted text-text-secondary" id="idBadge"></span>
+</div>
+<span class="font-caption text-caption text-text-muted" id="idHelper">Identitas numerik tunggal untuk sinkronisasi pangkalan data induk.</span>
+</div>
+<!-- Nomor Telepon -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface flex items-center gap-1" for="phoneNumber">
+                  Nomor WhatsApp / Kontak <span class="text-error font-bold">*</span>
+</label>
+<div class="relative">
+<div class="absolute left-3 top-2.5 flex items-center gap-1 text-text-secondary font-label-md text-label-md select-none">
+<span>+62</span>
+</div>
+<input class="w-full h-[42px] pl-12 pr-3.5 rounded-lg bg-surface text-on-surface placeholder:text-text-muted font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="phoneNumber" name="phoneNumber" placeholder="81234567890" required="" type="tel"/>
+</div>
+<span class="font-caption text-caption text-text-muted">Digunakan untuk notifikasi progres pelaporan &amp; eskalasi tanggap darurat.</span>
+</div>
+<!-- Email Kampus -->
+<div class="md:col-span-2 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface flex items-center gap-1" for="campusEmail">
+                  Email Kampus / Pengguna <span class="text-error font-bold">*</span>
+</label>
+<div class="relative">
+<input class="w-full h-[42px] px-3.5 rounded-lg bg-surface text-on-surface placeholder:text-text-muted font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="campusEmail" name="campusEmail" placeholder="nama@kampus.ac.id atau nama@example.com" required="" type="email"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-[20px] text-text-muted pointer-events-none">mail</span>
+</div>
+<span class="font-caption text-caption text-text-muted">Tautan konfirmasi aktivasi akun dan kata sandi sementara akan dikirimkan ke alamat ini.</span>
+</div>
+</div>
+</div>
+<!-- Section 2: Hak Akses & Status -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center gap-2 pb-space-xs">
+<span class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-sm text-label-sm font-bold">2</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Hak Akses &amp; Otoritas</h2>
+</div>
+<!-- Role Selection Cards -->
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-1">
+                Peran Pengguna (Role Level) <span class="text-error font-bold">*</span>
+</span>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Option: Mahasiswa -->
+<label class="relative flex flex-col p-space-md rounded-xl bg-surface-container-low cursor-pointer transition-all hover:bg-surface-container has-[:checked]:bg-status-verified-bg has-[:checked]:ring-2 has-[:checked]:ring-status-verified-text">
+<input checked="" class="peer sr-only" name="userRole" onchange="updateRoleCapabilities('mahasiswa')" type="radio" value="mahasiswa"/>
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[24px] text-status-verified-text">school</span>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface leading-tight">Mahasiswa</div>
+<div class="font-caption text-caption text-text-secondary mt-0.5">Pemohon &amp; Pelapor Lapangan</div>
+</div>
+</div>
+<span class="w-4 h-4 rounded-full bg-surface shadow-inner flex items-center justify-center peer-checked:bg-status-verified-text">
+<span class="w-2 h-2 rounded-full bg-surface"></span>
+</span>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface/50 rounded-lg p-space-sm flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">Cakupan Akses Terbuka:</span>
+<ul class="flex flex-col gap-1 font-caption text-caption text-on-surface-variant">
+<li class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-status-completed-text">check</span>
+                        Dashboard ringkasan laporan pribadi
+                      </li>
+<li class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-status-completed-text">check</span>
+                        Pengajuan keluhan sarpras &amp; foto bukti
+                      </li>
+<li class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-status-completed-text">check</span>
+                        Pantau riwayat timeline perbaikan
+                      </li>
+</ul>
+</div>
+</label>
+<!-- Option: Petugas Sarpras -->
+<label class="relative flex flex-col p-space-md rounded-xl bg-surface-container-low cursor-pointer transition-all hover:bg-surface-container has-[:checked]:bg-status-waiting-bg has-[:checked]:ring-2 has-[:checked]:ring-status-waiting-text">
+<input class="peer sr-only" name="userRole" onchange="updateRoleCapabilities('petugas')" type="radio" value="petugas"/>
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[24px] text-status-waiting-text">construction</span>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface leading-tight">Petugas Sarpras</div>
+<div class="font-caption text-caption text-text-secondary mt-0.5">Pelaksana &amp; Validator Teknis</div>
+</div>
+</div>
+<span class="w-4 h-4 rounded-full bg-surface shadow-inner flex items-center justify-center peer-checked:bg-status-waiting-text">
+<span class="w-2 h-2 rounded-full bg-surface"></span>
+</span>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface/50 rounded-lg p-space-sm flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase tracking-wider">Cakupan Akses Terbuka:</span>
+<ul class="flex flex-col gap-1 font-caption text-caption text-on-surface-variant">
+<li class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-status-completed-text">check</span>
+                        Verifikasi keabsahan laporan kerusakan
+                      </li>
+<li class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-status-completed-text">check</span>
+                        Manajemen data inventaris aset fisik
+                      </li>
+<li class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-status-completed-text">check</span>
+                        Pembaruan status operasional lapangan
+                      </li>
+</ul>
+</div>
+</label>
+</div>
+</div>
+<!-- Status Akun Awal -->
+<div class="flex flex-col gap-2 pt-space-sm">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-1">
+                Status Akun Awal <span class="text-error font-bold">*</span>
+</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm max-w-lg">
+<label class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container has-[:checked]:bg-status-completed-bg has-[:checked]:text-status-completed-text transition-all">
+<input checked="" class="peer sr-only" name="accountStatus" type="radio" value="active"/>
+<div class="w-5 h-5 rounded-full bg-surface flex items-center justify-center peer-checked:bg-status-completed-text">
+<span class="w-2 h-2 rounded-full bg-surface"></span>
+</div>
+<div class="flex flex-col">
+<div class="font-body-strong text-body-strong leading-tight">Aktif (Langsung Login)</div>
+<div class="font-caption text-caption text-text-muted peer-checked:text-status-completed-text">Dapat beraktivitas segera</div>
+</div>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container has-[:checked]:bg-surface-muted transition-all">
+<input class="peer sr-only" name="accountStatus" type="radio" value="inactive"/>
+<div class="w-5 h-5 rounded-full bg-surface flex items-center justify-center peer-checked:bg-text-secondary">
+<span class="w-2 h-2 rounded-full bg-surface"></span>
+</div>
+<div class="flex flex-col">
+<div class="font-body-strong text-body-strong text-on-surface leading-tight">Nonaktif (Tertunda)</div>
+<div class="font-caption text-caption text-text-muted">Akses dibekukan sementara</div>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Action Buttons Bar -->
+<div class="pt-space-md flex flex-col sm:flex-row sm:items-center justify-end gap-space-sm">
+<button class="w-full sm:w-auto px-space-lg h-[42px] rounded-lg bg-surface text-on-surface font-body-strong text-body-strong hover:bg-surface-muted transition-colors shadow-sm text-center inline-flex items-center justify-center gap-2" onclick="window.history.back()" type="button">
+              Batal
+            </button>
+<button class="w-full sm:w-auto px-space-lg h-[42px] rounded-lg bg-primary-container text-on-primary font-body-strong text-body-strong hover:bg-primary transition-colors shadow-sm inline-flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>Simpan Pengguna</span>
+</button>
+</div>
+</form>
+</section>
+<!-- Companion Guide / Information Cards -->
+<aside class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Live Preview / Context Card -->
+<div class="bg-surface rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center gap-2 pb-space-xs text-on-surface">
+<span class="material-symbols-outlined text-[20px] text-primary">account_circle</span>
+<span class="font-headline-sm text-headline-sm">Pratinjau Kredensial</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full bg-primary-fixed text-on-primary-fixed font-headline-sm text-headline-sm flex items-center justify-center font-bold" id="previewAvatar">
+                ?
+              </div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-strong text-body-strong text-on-surface truncate" id="previewName">Nama Belum Diisi</span>
+<span class="font-caption text-caption text-text-muted truncate" id="previewId">NIM / NIP: -</span>
+</div>
+</div>
+<div class="h-px bg-surface-variant my-1"></div>
+<div class="grid grid-cols-2 gap-2 text-caption font-caption">
+<div>
+<span class="text-text-muted block">Peran Terpilih</span>
+<span class="font-label-sm text-label-sm text-status-verified-text font-bold" id="previewRoleBadge">Mahasiswa</span>
+</div>
+<div>
+<span class="text-text-muted block">Status Autentikasi</span>
+<span class="font-label-sm text-label-sm text-status-completed-text font-bold" id="previewStatusBadge">Siap Aktif</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Academic Campus Policy Card -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-[20px] text-text-secondary">gavel</span>
+<span class="font-headline-sm text-headline-sm">Ketentuan Akun SIPERUSAK</span>
+</div>
+<p class="font-body-md text-body-md text-text-secondary leading-relaxed">
+            Kredensial pengguna baru secara otomatis dikomparasikan terhadap basis data induk akademik universitas:
+          </p>
+<div class="space-y-2.5 mt-1 font-caption text-caption text-on-surface">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5">badge</span>
+<div>
+<strong class="font-semibold text-on-surface">Validasi Identitas:</strong> 9 digit untuk NIM terdaftar pada Biro Akademik dan 18 digit untuk NIP ASN/PPPK/Tendik.
+              </div>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5">lock_clock</span>
+<div>
+<strong class="font-semibold text-on-surface">Masa Sandi Sementara:</strong> Pengguna wajib memperbarui kata sandi mandiri dalam kurun waktu 24 jam setelah notifikasi aktivasi pertama.
+              </div>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5">corporate_fare</span>
+<div>
+<strong class="font-semibold text-on-surface">Integritas Fasilitas:</strong> Rekayasa atau pelaporan fiktif terhadap aset kampus akan ditindak melalui komite disiplin sarana akademik.
+              </div>
+</div>
+</div>
+</div>
+<!-- System Architecture Visual Mini-card -->
+<div class="bg-surface rounded-xl p-space-md shadow-sm flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">Metrik Sinkronisasi Hari Ini</span>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-display text-display text-on-surface">1,428</span>
+<span class="font-caption text-caption text-text-secondary">Akun Terdaftar di Sistem</span>
+</div>
+<!-- Progress Ring inline visual -->
+<div class="w-14 h-14 relative flex items-center justify-center">
+<svg class="w-14 h-14 -rotate-90" viewbox="0 0 36 36">
+<circle class="text-surface-container" cx="18" cy="18" fill="none" r="14" stroke="currentColor" stroke-width="3"></circle>
+<circle class="text-primary-container" cx="18" cy="18" fill="none" r="14" stroke="currentColor" stroke-dasharray="88" stroke-dashoffset="18" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<span class="absolute font-label-sm text-label-sm font-bold text-on-surface">94%</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 text-caption font-caption text-status-completed-text mt-1">
+<span class="material-symbols-outlined text-[14px]">cloud_done</span>
+<span>Terkoneksi langsung ke SIAKAD &amp; Kepegawaian</span>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<!-- Toast Notification Modal Backdrop (Hidden by Default) -->
+<div class="fixed bottom-6 right-6 max-w-md bg-surface text-on-surface rounded-xl p-4 shadow-xl z-50 flex items-center gap-3 transition-all duration-300 transform translate-y-12 opacity-0 pointer-events-none" id="toastSuccess">
+<div class="w-10 h-10 rounded-full bg-status-completed-bg text-status-completed-text flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">check_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Pengguna Berhasil Ditambahkan</span>
+<span class="font-caption text-caption text-text-secondary">Akun telah terdaftar dan surel instruksi aktivasi dikirimkan.</span>
+</div>
+<button class="ml-auto text-text-muted hover:text-on-surface" onclick="closeToast()" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</main></div>
+</div>
+</div>
+<div class="layout-variant layout-variant--mobile" data-source-design="31_tambah_pengguna_mobile">
+<div class="bg-canvas text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-fixed">
+<header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0 pr-space-xs"><button aria-label="Kembali" class="w-11 h-11 -ml-space-xs flex items-center justify-center rounded-full text-on-surface hover:bg-surface-muted transition-colors flex-shrink-0" onclick="history.back()"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button><div class="flex flex-col min-w-0"><span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider truncate">SIPERUSAK Admin Portal</span><h1 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Tambah Pengguna</h1></div></div><div class="flex items-center flex-shrink-0"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0" title="Administrator"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><div class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-canvas"><div class="flex flex-col w-full pb-8">
+<!-- Subtle Blueprint Accent Banner -->
+<div class="px-gutter pt-3 pb-2">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-text-muted mb-2 overflow-x-auto whitespace-nowrap py-0.5">
+<span class="font-caption text-caption">Portal Admin</span>
+<span class="material-symbols-outlined text-[13px] text-text-muted">chevron_right</span>
+<span class="font-caption text-caption">Pengguna</span>
+<span class="material-symbols-outlined text-[13px] text-text-muted">chevron_right</span>
+<span class="font-caption text-caption text-primary font-semibold">Tambah</span>
+</nav>
+<div class="flex items-center justify-between">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Pendaftaran Akun</h2>
+<span class="px-2.5 py-1 rounded-full bg-surface-muted text-text-secondary font-label-sm text-label-sm">ID: Auto-gen</span>
+</div>
+</div>
+<!-- Administrative Guidance Callout -->
+<div class="px-gutter mb-4">
+<div class="bg-[#F1EAE3] rounded-xl p-3.5 flex items-start gap-3 shadow-sm">
+<div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center flex-shrink-0 text-primary mt-0.5">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+</div>
+<div class="min-w-0 flex-1">
+<h3 class="font-label-md text-label-md text-on-surface mb-0.5">Ketentuan Pembuatan Akun</h3>
+<p class="font-caption text-caption text-text-secondary leading-relaxed">
+          Kredensial sementara akan otomatis dikirimkan ke alamat email universitas yang terdaftar. Pastikan data identitas resmi valid.
+        </p>
+</div>
+</div>
+</div>
+<!-- Main Form Content -->
+<form class="px-gutter flex flex-col gap-4" id="m-addUserForm" onsubmit="event.preventDefault(); m_handleSubmit();">
+<!-- Section 1: Data Identitas -->
+<div class="bg-surface rounded-xl p-4 shadow-sm flex flex-col gap-3.5">
+<div class="flex items-center gap-2 pb-1 border-b border-grid-line">
+<span class="material-symbols-outlined text-primary text-[18px]">badge</span>
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Identitas Pengguna</span>
+</div>
+<!-- Nama Lengkap -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between" for="m-fullName">
+<span>Nama Lengkap</span>
+<span class="font-caption text-caption text-error font-medium">*Wajib</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-[18px] text-text-muted pointer-events-none">person_outline</span>
+<input class="w-full h-[42px] pl-10 pr-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder:text-text-muted border border-border focus:outline-none focus:border-primary transition-colors" id="m-fullName" name="fullName" placeholder="Contoh: Budi Santoso, S.T." required="" type="text"/>
+</div>
+</div>
+<!-- NIM / NIP -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between" for="m-identifierId">
+<span id="m-identifierLabel">NIM / NIP</span>
+<span class="font-caption text-caption text-error font-medium">*Wajib</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-[18px] text-text-muted pointer-events-none">pin</span>
+<input class="w-full h-[42px] pl-10 pr-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder:text-text-muted border border-border focus:outline-none focus:border-primary transition-colors" id="m-identifierId" name="identifierId" placeholder="Contoh: 20210801042 atau 198503152014041001" required="" type="text"/>
+</div>
+</div>
+</div>
+<!-- Section 2: Kontak -->
+<div class="bg-surface rounded-xl p-4 shadow-sm flex flex-col gap-3.5">
+<div class="flex items-center gap-2 pb-1 border-b border-grid-line">
+<span class="material-symbols-outlined text-primary text-[18px]">contact_mail</span>
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Kontak &amp; Verifikasi</span>
+</div>
+<!-- Email -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between" for="m-userEmail">
+<span>Email Resmi Kampus</span>
+<span class="font-caption text-caption text-error font-medium">*Wajib</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-[18px] text-text-muted pointer-events-none">mail</span>
+<input class="w-full h-[42px] pl-10 pr-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder:text-text-muted border border-border focus:outline-none focus:border-primary transition-colors" id="m-userEmail" name="userEmail" placeholder="budi.santoso@university.ac.id" required="" type="email"/>
+</div>
+</div>
+<!-- Nomor Telepon -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between" for="m-phoneNumber">
+<span>Nomor WhatsApp / HP</span>
+<span class="font-caption text-caption text-error font-medium">*Wajib</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-[18px] text-text-muted pointer-events-none">call</span>
+<input class="w-full h-[42px] pl-10 pr-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder:text-text-muted border border-border focus:outline-none focus:border-primary transition-colors" id="m-phoneNumber" name="phoneNumber" placeholder="081234567890" required="" type="tel"/>
+</div>
+</div>
+</div>
+<!-- Section 3: Peran & Aksesibilitas -->
+<div class="bg-surface rounded-xl p-4 shadow-sm flex flex-col gap-3.5">
+<div class="flex items-center justify-between pb-1 border-b border-grid-line">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">manage_accounts</span>
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Peran Pengguna</span>
+</div>
+<span class="font-caption text-caption text-text-muted">Pilih satu</span>
+</div>
+<!-- Compact Vertical Card Selector -->
+<div class="flex flex-col gap-2.5">
+<!-- Option 1: Mahasiswa -->
+<label class="role-card flex items-start gap-3 p-3 rounded-xl bg-status-waiting-bg/40 border-2 border-primary cursor-pointer transition-all active:scale-[0.99]" id="m-roleCardStudent" onclick="m_selectRole('mahasiswa')">
+<input checked="" class="hidden" name="role" type="radio" value="mahasiswa"/>
+<div class="w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center flex-shrink-0 mt-0.5 bg-surface" id="m-roleRadioStudent">
+<span class="w-2.5 h-2.5 rounded-full bg-primary block"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">Mahasiswa</span>
+<span class="px-2 py-0.5 rounded-md font-label-sm text-label-sm bg-status-verified-bg text-status-verified-text">Pelapor</span>
+</div>
+<p class="font-caption text-caption text-text-secondary mt-0.5">
+              Akses membuat aduan kerusakan fasilitas kampus &amp; melacak status tiket.
+            </p>
+</div>
+</label>
+<!-- Option 2: Petugas -->
+<label class="role-card flex items-start gap-3 p-3 rounded-xl bg-surface-container-lowest border border-border cursor-pointer transition-all active:scale-[0.99]" id="m-roleCardStaff" onclick="m_selectRole('petugas')">
+<input class="hidden" name="role" type="radio" value="petugas"/>
+<div class="w-5 h-5 rounded-full border border-outline flex items-center justify-center flex-shrink-0 mt-0.5 bg-surface" id="m-roleRadioStaff">
+<span class="w-2.5 h-2.5 rounded-full bg-transparent block"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">Petugas Sarpras</span>
+<span class="px-2 py-0.5 rounded-md font-label-sm text-label-sm bg-status-processing-bg text-status-processing-text">Teknisi Lapangan</span>
+</div>
+<p class="font-caption text-caption text-text-secondary mt-0.5">
+              Menerima penugasan, investigasi fisik, dan mengubah status perbaikan fasilitas.
+            </p>
+</div>
+</label>
+</div>
+<!-- Status Akun: Segmented Control -->
+<div class="pt-2 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface">Status Akun</label>
+<div class="grid grid-cols-2 p-1 bg-surface-muted rounded-lg gap-1 border border-border">
+<button class="h-9 rounded-md flex items-center justify-center gap-1.5 font-label-sm text-label-sm transition-all bg-surface text-primary shadow-sm font-semibold" id="m-statusActiveBtn" onclick="m_setStatus('aktif')" type="button">
+<span class="w-2 h-2 rounded-full bg-status-completed-text"></span>
+            Aktif
+          </button>
+<button class="h-9 rounded-md flex items-center justify-center gap-1.5 font-label-sm text-label-sm transition-all text-text-muted hover:text-on-surface" id="m-statusInactiveBtn" onclick="m_setStatus('nonaktif')" type="button">
+<span class="w-2 h-2 rounded-full bg-text-muted"></span>
+            Nonaktif
+          </button>
+</div>
+<input id="m-accountStatus" name="accountStatus" type="hidden" value="aktif"/>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-2.5 pt-2">
+<!-- Primary Save Button -->
+<button class="w-full h-11 min-h-[44px] rounded-lg bg-[#76563D] hover:bg-[#5E4430] active:scale-[0.98] text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-2 shadow-sm transition-all" id="m-saveButton" type="submit">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>Simpan Pengguna</span>
+</button>
+<!-- Secondary Cancel Button -->
+<button class="w-full h-11 min-h-[44px] rounded-lg bg-surface hover:bg-surface-muted active:scale-[0.98] border border-border text-on-surface font-label-md text-label-md font-semibold flex items-center justify-center gap-2 transition-all" onclick="history.back()" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Batal &amp; Kembali</span>
+</button>
+</div>
+</form>
+<!-- Interactive Feedback Toast (Hidden by default) -->
+<div class="fixed bottom-6 left-4 right-4 max-w-sm mx-auto bg-primary text-on-primary px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none z-50" id="m-toastNotification">
+<span class="material-symbols-outlined text-status-completed-border text-[22px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="min-w-0 flex-1">
+<div class="font-label-md text-label-md font-semibold">Pengguna Berhasil Dibuat</div>
+<div class="font-caption text-caption text-inverse-primary truncate">Email aktivasi terkirim secara otomatis.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

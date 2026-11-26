@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tambah Lokasi Kampus — SIPERUSAK — Sistem Pelaporan Kerusakan Fasilitas Kampus">
+<title>Tambah Lokasi Kampus — SIPERUSAK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/variables.css"><link rel="stylesheet" href="../../css/global.css"><link rel="stylesheet" href="../../css/components.css"><link rel="stylesheet" href="../../css/pages/a-tambah-lokasi-desktop.css"><link rel="stylesheet" href="../../css/pages/a-tambah-lokasi-mobile.css">
+<script src="../../js/main.js" defer></script><script src="../../js/navigation.js" defer></script><script src="../../js/pages/a-tambah-lokasi.js" defer></script>
+</head>
+<body>
+<div class="layout-variant layout-variant--desktop" data-source-design="43_tambah_lokasi_kampus_desktop">
+<div class="bg-canvas font-body-md text-body-md text-on-surface antialiased min-h-screen">
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-surface z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center gap-space-sm bg-surface"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-headline-lg font-bold text-headline-sm select-none shadow-sm">S</div><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight leading-none">SIPERUSAK</span><span class="font-caption text-caption text-text-muted truncate mt-0.5">Portal Administrator Kampus</span></div></div><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Navigasi Utama</span></div><nav class="flex flex-col gap-1 px-space-sm" data-active-classes="bg-primary-container text-on-primary font-bold shadow-sm"><a class="flex items-center gap- space-sm px-space-sm py-2 rounded-lg text-text-secondary hover:bg-surface-muted hover:text-on-surface transition-colors font-body-strong text-body-strong" data-path="dashboard" href="dashboard.html"><span class="material-symbols-outlined text-[20px] mr-2">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-text-secondary hover:bg-surface-muted hover:text-on-surface transition-colors font-body-strong text-body-strong" data-path="kelola-pengguna" href="kelola-pengguna.html"><span class="material-symbols-outlined text-[20px] mr-2">manage_accounts</span><span>Kelola Pengguna</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-text-secondary hover:bg-surface-muted hover:text-on-surface transition-colors font-body-strong text-body-strong" data-path="kategori-fasilitas" href="kategori-fasilitas.html"><span class="material-symbols-outlined text-[20px] mr-2">category</span><span>Kategori Fasilitas</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg transition-colors bg-primary-container text-on-primary font-bold shadow-sm" data-path="lokasi-kampus" href="lokasi-kampus.html"><span class="material-symbols-outlined text-[20px] mr-2">location_on</span><span>Lokasi Kampus</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-text-secondary hover:bg-surface-muted hover:text-on-surface transition-colors font-body-strong text-body-strong" data-path="data-barang" href="data-barang.html"><span class="material-symbols-outlined text-[20px] mr-2">inventory_2</span><span>Data Barang</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-text-secondary hover:bg-surface-muted hover:text-on-surface transition-colors font-body-strong text-body-strong" data-path="daftar-laporan" href="daftar-laporan.html"><span class="material-symbols-outlined text-[20px] mr-2">report_problem</span><span>Daftar Laporan</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-text-secondary hover:bg-surface-muted hover:text-on-surface transition-colors font-body-strong text-body-strong" data-path="riwayat-laporan" href="riwayat-laporan.html"><span class="material-symbols-outlined text-[20px] mr-2">history</span><span>Riwayat Laporan</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-text-secondary hover:bg-surface-muted hover:text-on-surface transition-colors font-body-strong text-body-strong" data-path="profil-admin" href="profil.html"><span class="material-symbols-outlined text-[20px] mr-2">badge</span><span>Profil Admin</span></a></nav></div><div class="p-space-md"><div class="bg-surface-muted rounded-lg p-space-sm"><div class="flex items-center gap-1.5 mb-1"><span class="w-2 h-2 rounded-full bg-status-completed-text animate-pulse"></span><span class="font-label-sm text-label-sm text-status-completed-text font-semibold">Server Aktif</span></div><p class="font-caption text-caption text-text-secondary leading-tight">Sistem Informasi Sarpras v2.4.1 Production</p></div></div></aside><div class="pl-[260px]"><header class="fixed top-0 left-[260px] right-0 h-16 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-2 font-body-strong text-body-strong text-text-secondary"><span class="material-symbols-outlined text-[18px] text-text-muted">home_work</span><span class="hover:text-on-surface cursor-pointer transition-colors">Portal Admin</span><span class="text-text-muted">/</span><span class="font-headline-sm text-body-strong text-on-surface font-semibold">Lokasi Kampus</span></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-sm"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-status-completed-text"></span>Normal Ops</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-verified-bg text-status-verified-text font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-status-verified-text"></span>Sync OK</span></div><button class="relative p-2 rounded-lg text-text-secondary hover:bg-surface-muted hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-status-error-text"></span></button><div class="h-6 w-px bg-surface-variant mx-space-xs hidden sm:block"></div><div class="flex items-center gap-space-sm"><div class="text-right hidden sm:flex flex-col"><span class="font-body-strong text-body-strong text-on-surface leading-tight">dr. Hendra Wijaya, M.Kom.</span><span class="font-caption text-caption text-text-muted leading-tight">Administrator Sistem</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-canvas min-h-screen px-space-lg py-space-lg"><div class="flex flex-col w-full">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md mb-space-lg">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-caption text-caption text-text-muted">Portal Admin</span>
+<span class="text-text-muted font-caption text-caption">/</span>
+<span class="font-caption text-caption text-text-muted">Lokasi Kampus</span>
+<span class="text-text-muted font-caption text-caption">/</span>
+<span class="font-caption text-caption text-primary font-semibold">Tambah Lokasi</span>
+</div>
+<h1 class="font-display text-display text-on-surface tracking-tight">Tambah Lokasi Kampus</h1>
+<p class="font-body-md text-body-md text-text-secondary mt-1">
+        Daftarkan lokasi gedung, lantai, dan ruangan baru untuk penempatan fasilitas dan barang kampus.
+      </p>
+</div>
+<a class="inline-flex items-center justify-center gap-2 h-[42px] px-space-md rounded-lg bg-surface text-on-surface font-body-strong text-body-strong shadow-sm hover:bg-surface-muted transition-colors w-fit" data-path="lokasi-kampus" href="lokasi-kampus.html">
+<span class="material-symbols-outlined text-[18px] text-text-secondary">arrow_back</span>
+<span>Kembali ke Daftar Lokasi</span>
+</a>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<div class="bg-surface rounded-xl shadow-sm p-space-lg sm:p-space-xl relative overflow-hidden">
+<div class="flex items-center justify-between pb-space-md mb-space-lg bg-surface-muted/60 -mx-space-lg sm:-mx-space-xl -mt-space-lg sm:-mt-space-xl px-space-lg sm:px-space-xl pt-space-lg sm:pt-space-xl">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm font-bold shadow-sm">
+              1
+            </div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">
+                Identitas &amp; Hirarki Lokasi
+              </h2>
+<span class="font-caption text-caption text-text-muted">Penataan hierarki spasial aset sarana prasarana</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-status-waiting-text bg-status-waiting-bg px-2.5 py-1 rounded-full">
+            * Kolom wajib diisi
+          </span>
+</div>
+<form class="flex flex-col gap-space-lg" id="form-lokasi" onsubmit="event.preventDefault();">
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-body-strong text-body-strong text-on-surface font-semibold" for="input-gedung">
+                Nama Gedung <span class="text-status-error-text">*</span>
+</label>
+<div class="hidden items-center gap-1 text-status-completed-text font-label-sm text-label-sm bg-status-completed-bg px-2 py-0.5 rounded" id="badge-gedung-verified">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>Format gedung terverifikasi</span>
+</div>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted text-[20px] pointer-events-none">apartment</span>
+<input class="w-full h-[42px] pl-11 pr-4 bg-surface-container-lowest text-on-surface placeholder:text-text-muted font-body-md text-body-md rounded-lg shadow-sm focus:outline-none focus:bg-surface transition-all" id="input-gedung" list="list-gedung-kampus" placeholder="Pilih atau ketik nama gedung (contoh: Gedung A, Gedung Lab Terpadu)" required="" type="text"/>
+<datalist id="list-gedung-kampus">
+<option value="Gedung Rektorat"></option>
+<option value="Gedung Perkuliahan Terpadu A"></option>
+<option value="Gedung Perkuliahan Terpadu B"></option>
+<option value="Gedung Laboratorium Rekayasa &amp; Riset"></option>
+<option value="Gedung Perpustakaan Pusat"></option>
+<option value="Auditorium Graha Cendekia"></option>
+<option value="Gedung Olahraga &amp; Student Center"></option>
+</datalist>
+</div>
+<p class="font-caption text-caption text-text-secondary">
+              Kelompokan berdasarkan blok bangunan kampus resmi sesuai nomenklatur sarana prasarana.
+            </p>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-body-strong text-body-strong text-on-surface font-semibold" for="select-lantai">
+              Lantai <span class="text-status-error-text">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted text-[20px] pointer-events-none">layers</span>
+<select class="w-full h-[42px] pl-11 pr-10 bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg shadow-sm focus:outline-none focus:bg-surface appearance-none cursor-pointer transition-all" id="select-lantai" required="">
+<option disabled="" selected="" value="">Pilih Lantai Kampus</option>
+<option value="Lantai Basement">Lantai Basement (Area Parkir &amp; Utility)</option>
+<option value="Lantai 1">Lantai 1 (Dasar / Ground Floor)</option>
+<option value="Lantai 2">Lantai 2</option>
+<option value="Lantai 3">Lantai 3</option>
+<option value="Lantai 4">Lantai 4</option>
+<option value="Lantai 5">Lantai 5 (Rooftop &amp; Penthouse Lab)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none text-[20px]">expand_more</span>
+</div>
+<p class="font-caption text-caption text-text-secondary">
+              Penomoran lantai mengacu pada denah arsitektur kampus dan sertifikat keselamatan gedung.
+            </p>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-body-strong text-body-strong text-on-surface font-semibold" for="input-ruangan">
+                Nama Ruangan <span class="text-status-error-text">*</span>
+</label>
+<span class="font-caption text-caption text-text-muted" id="char-count-ruangan">0/60 karakter</span>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted text-[20px] pointer-events-none">meeting_room</span>
+<input class="w-full h-[42px] pl-11 pr-4 bg-surface-container-lowest text-on-surface placeholder:text-text-muted font-body-md text-body-md rounded-lg shadow-sm focus:outline-none focus:bg-surface transition-all" id="input-ruangan" maxlength="60" placeholder="Contoh: Ruang Laboratorium Komputer, Ruang Kuliah A203, dsb." required="" type="text"/>
+</div>
+<p class="font-caption text-caption text-text-secondary">
+              Gunakan nama ruangan yang spesifik dan mudah dikenali mahasiswa maupun teknisi pelaksana.
+            </p>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-body-strong text-body-strong text-on-surface font-semibold" for="input-keterangan">
+                Keterangan Lokasi <span class="font-caption text-caption text-text-muted font-normal">(Opsional)</span>
+</label>
+<span class="font-caption text-caption text-text-muted" id="char-count-keterangan">0/250 karakter</span>
+</div>
+<div class="relative">
+<textarea class="w-full p-3.5 bg-surface-container-lowest text-on-surface placeholder:text-text-muted font-body-md text-body-md rounded-lg shadow-sm focus:outline-none focus:bg-surface resize-none transition-all" id="input-keterangan" maxlength="250" placeholder="Jelaskan fungsi ruangan, kapasitas, atau penanda visual spesifik (contoh: Ruang teori kapasitas 40 kursi, sayap utara dekat tangga darurat)..." rows="4"></textarea>
+</div>
+</div>
+<div class="pt-space-md flex flex-wrap items-center gap-space-sm">
+<button class="h-[42px] px-6 rounded-lg bg-primary-container text-on-primary font-body-strong text-body-strong hover:bg-primary transition-all flex items-center gap-2 shadow-sm" id="btn-simpan" type="submit">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Simpan Lokasi</span>
+</button>
+<a class="h-[42px] px-6 rounded-lg bg-surface text-on-surface font-body-strong text-body-strong hover:bg-surface-muted transition-all flex items-center gap-2 shadow-sm" data-path="lokasi-kampus" href="lokasi-kampus.html">
+<span class="material-symbols-outlined text-[18px] text-text-secondary">close</span>
+<span>Batal &amp; Kembali</span>
+</a>
+</div>
+</form>
+</div>
+<div class="bg-surface rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-status-verified-bg text-status-verified-text flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">map</span>
+</div>
+<div>
+<h4 class="font-body-strong text-body-strong text-on-surface font-semibold">Integrasi Peta Kampus Terintegrasi</h4>
+<p class="font-caption text-caption text-text-secondary">Koordinat spasial otomatis dikalibrasi setelah lokasi divalidasi oleh koordinator sarpras.</p>
+</div>
+</div>
+<span class="hidden sm:inline-flex items-center gap-1 font-label-sm text-label-sm text-status-verified-text bg-status-verified-bg px-2.5 py-1 rounded-full">
+          Auto GIS On
+        </span>
+</div>
+</div>
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<div class="bg-surface rounded-xl shadow-sm p-space-md flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">visibility</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold uppercase tracking-wider">Pratinjau Lokasi Live UI</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-status-waiting-bg text-status-waiting-text font-semibold">
+            Realtime
+          </span>
+</div>
+<p class="font-caption text-caption text-text-secondary">
+          Representasi kartu lokasi sebagaimana ditampilkan pada katalog penempatan barang dan aplikasi pelaporan mahasiswa.
+        </p>
+<div class="bg-canvas rounded-lg p-space-md shadow-inner flex flex-col gap-3 mt-1">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface text-primary flex items-center justify-center shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+</div>
+<div class="min-w-0 flex flex-col">
+<span class="font-body-strong text-body-strong text-on-surface font-bold truncate" id="preview-gedung">
+                  Nama Gedung Belum Diisi
+                </span>
+<span class="font-caption text-caption text-text-secondary truncate" id="preview-ruangan">
+                  Ruangan belum ditentukan
+                </span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-status-completed-bg text-status-completed-text shrink-0 font-medium">
+              Siap Dipetakan
+            </span>
+</div>
+<div class="h-px bg-surface-variant/40 w-full"></div>
+<div class="flex items-center justify-between text-text-muted font-caption text-caption">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-text-muted">stairs</span>
+<span class="truncate" id="preview-lantai">Lantai -</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-text-muted">inventory</span>
+<span>0 Barang Terdaftar</span>
+</div>
+</div>
+<div class="hidden bg-surface rounded p-2 text-text-secondary font-caption text-caption leading-relaxed" id="preview-keterangan-wrapper">
+<span class="font-semibold text-on-surface block text-[11px] mb-0.5 uppercase tracking-wide">Deskripsi Tambahan:</span>
+<p class="italic line-clamp-3" id="preview-keterangan"></p>
+</div>
+</div>
+</div>
+<div class="bg-surface rounded-xl shadow-sm p-space-md flex flex-col gap-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">account_tree</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold uppercase tracking-wider">Panduan Relasi Data Fasilitas</span>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-start gap-3 p-2.5 rounded-lg bg-surface-muted/50">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0 mt-0.5">
+              1
+            </div>
+<div>
+<p class="font-body-strong text-body-strong text-on-surface font-semibold leading-tight">Gedung &amp; Ruangan</p>
+<p class="font-caption text-caption text-text-secondary mt-0.5">Dikelola oleh Administrator Kampus di modul ini sebagai master referensi spasial.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-2.5 rounded-lg bg-surface-muted/50">
+<div class="w-6 h-6 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0 mt-0.5">
+              2
+            </div>
+<div>
+<p class="font-body-strong text-body-strong text-on-surface font-semibold leading-tight">Penempatan Barang</p>
+<p class="font-caption text-caption text-text-secondary mt-0.5">Petugas sarpras menautkan inventaris mebel, AC, PC, &amp; proyektor ke ruangan ini.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-2.5 rounded-lg bg-surface-muted/50">
+<div class="w-6 h-6 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0 mt-0.5">
+              3
+            </div>
+<div>
+<p class="font-body-strong text-body-strong text-on-surface font-semibold leading-tight">Pelaporan Mahasiswa</p>
+<p class="font-caption text-caption text-text-secondary mt-0.5">Mahasiswa &amp; staf memilih barang, dan lokasi akan otomatis terhubung ke tiket laporan.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="rounded-xl p-space-md bg-status-waiting-bg text-status-waiting-text shadow-sm flex flex-col gap-2">
+<div class="flex items-center gap-2 font-headline-sm text-headline-sm font-bold">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span>Integritas Perlindungan Data</span>
+</div>
+<p class="font-caption text-caption leading-relaxed">
+<strong>Perlindungan Integritas Data Lokasi:</strong> Lokasi yang telah disimpan akan segera tersedia pada formulir penambahan barang petugas. Sistem menerapkan proteksi arsip permanen agar histori penanganan kerusakan tidak terputus dan audit log tetap konsisten.
+        </p>
+</div>
+<div class="bg-surface rounded-xl shadow-sm p-space-md flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">Statistik Referensi Spasial</span>
+<span class="material-symbols-outlined text-[16px] text-text-muted">analytics</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="p-2.5 bg-canvas rounded-lg">
+<span class="font-caption text-caption text-text-muted block">Total Gedung</span>
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">14</span>
+</div>
+<div class="p-2.5 bg-canvas rounded-lg">
+<span class="font-caption text-caption text-text-muted block">Ruang Aktif</span>
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">186</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main></div>
+</div>
+</div>
+<div class="layout-variant layout-variant--mobile" data-source-design="44_tambah_lokasi_kampus_mobile">
+<div class="bg-canvas text-on-surface antialiased font-body-md text-body-md">
+<header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Kembali" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-muted transition-colors active:scale-95" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><div class="flex flex-col"><span class="font-label-sm text-label-sm uppercase tracking-wider text-text-muted leading-none font-bold">SIPERUSAK ADMIN PORTAL</span><span class="font-headline-sm text-headline-sm text-on-surface leading-tight mt-0.5">Detail Gedung</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Notifikasi" class="w-11 h-11 flex items-center justify-center rounded-lg text-text-secondary hover:bg-surface-muted transition-colors relative active:scale-95" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary-container ring-2 ring-surface"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><div class="flex flex-col relative w-full min-h-screen pt-16 pb-safe bg-canvas"><div class="flex flex-col w-full px-margin py-space-md space-y-space-md">
+<!-- Breadcrumb & Header Summary -->
+<div class="flex flex-col space-y-space-xs">
+<nav class="flex items-center gap-1.5 text-text-muted font-caption text-caption">
+<span class="hover:text-primary transition-colors">Portal Admin</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="hover:text-primary transition-colors">Lokasi</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-body-strong">Tambah</span>
+</nav>
+<div class="pt-1">
+<h1 class="font-display-mobile text-display-mobile text-on-surface">Tambah Lokasi Baru</h1>
+<p class="font-body-md text-body-md text-text-secondary mt-0.5">Daftarkan gedung, lantai, dan ruangan kampus baru.</p>
+</div>
+</div>
+<!-- Top Info Banner -->
+<div class="bg-status-waiting-bg rounded-xl p-space-md shadow-sm flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-status-waiting-text/10 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-status-waiting-text text-[20px]" style="font-variation-settings: 'FILL' 1;">info</span>
+</div>
+<div class="flex flex-col space-y-1">
+<span class="font-headline-sm text-headline-sm text-status-waiting-text">Ketentuan Pemetaan</span>
+<p class="font-caption text-caption text-status-waiting-text/90 leading-relaxed">
+        Pastikan nama gedung dan ruangan sesuai standar tata ruang kampus agar mempermudah teknisi menemukan unit sarpras.
+      </p>
+</div>
+</div>
+<!-- Form Fields Card Stack -->
+<div class="bg-surface rounded-xl p-space-md shadow-sm space-y-space-lg">
+<!-- Field 1: Gedung -->
+<div class="flex flex-col space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="m-gedung-input">
+          Nama Gedung <span class="text-error">*</span>
+</label>
+<span class="font-caption text-caption text-text-muted">Master Fasilitas</span>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-text-muted">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+</div>
+<input class="w-full h-[42px] pl-10 pr-10 bg-surface rounded-[9px] font-body-md text-body-md text-on-surface placeholder:text-text-muted focus:outline-none transition-shadow shadow-sm" id="m-gedung-input" list="gedung-options" placeholder="Contoh: Gedung A" type="text"/>
+<datalist id="m-gedung-options">
+<option value="Gedung Rektorat"></option>
+<option value="Gedung Fakultas Teknik (Gedung A)"></option>
+<option value="Gedung Lab Terpadu (Gedung B)"></option>
+<option value="Gedung Kuliah Bersama (GKB)"></option>
+<option value="Auditorium Utama"></option>
+</datalist>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-text-muted">
+<span class="material-symbols-outlined text-[20px]">unfold_more</span>
+</div>
+</div>
+<p class="font-caption text-caption text-text-muted">Pilih gedung yang sudah terdaftar atau masukkan gedung baru.</p>
+</div>
+<!-- Field 2: Lantai -->
+<div class="flex flex-col space-y-2">
+<label class="font-label-md text-label-md text-on-surface">
+        Lantai <span class="text-error">*</span>
+</label>
+<div class="grid grid-cols-4 gap-2 bg-surface-muted p-1 rounded-[9px]">
+<button class="floor-btn py-2 text-center rounded-lg font-label-sm text-label-sm transition-all duration-200 shadow-sm bg-surface text-primary" data-floor="1" onclick="m_selectFloor(this, '1')" type="button">
+          Lantai 1
+        </button>
+<button class="floor-btn py-2 text-center rounded-lg font-label-sm text-label-sm transition-all duration-200 text-text-secondary hover:text-on-surface" data-floor="2" onclick="m_selectFloor(this, '2')" type="button">
+          Lantai 2
+        </button>
+<button class="floor-btn py-2 text-center rounded-lg font-label-sm text-label-sm transition-all duration-200 text-text-secondary hover:text-on-surface" data-floor="3" onclick="m_selectFloor(this, '3')" type="button">
+          Lantai 3
+        </button>
+<button class="floor-btn py-2 text-center rounded-lg font-label-sm text-label-sm transition-all duration-200 text-text-secondary hover:text-on-surface" data-floor="4" onclick="m_selectFloor(this, '4')" type="button">
+          Lantai 4
+        </button>
+</div>
+<input id="m-selected-floor" type="hidden" value="1"/>
+</div>
+<!-- Field 3: Ruangan -->
+<div class="flex flex-col space-y-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="m-ruangan-input">
+        Nama Ruangan <span class="text-error">*</span>
+</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-text-muted">
+<span class="material-symbols-outlined text-[20px]">meeting_room</span>
+</div>
+<input class="w-full h-[42px] pl-10 pr-3.5 bg-surface rounded-[9px] font-body-md text-body-md text-on-surface placeholder:text-text-muted focus:outline-none transition-shadow shadow-sm" id="m-ruangan-input" placeholder="Contoh: Ruang Laboratorium Komputer" type="text"/>
+</div>
+<p class="font-caption text-caption text-text-muted">Nama unik ruangan di lantai tersebut.</p>
+</div>
+<!-- Field 4: Keterangan -->
+<div class="flex flex-col space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="m-keterangan-input">Keterangan Ruangan</label>
+<span class="font-caption text-caption text-text-muted" id="m-char-count">0/200</span>
+</div>
+<div class="relative">
+<textarea class="w-full p-3.5 bg-surface rounded-[9px] font-body-md text-body-md text-on-surface placeholder:text-text-muted focus:outline-none resize-none transition-shadow shadow-sm" id="m-keterangan-input" maxlength="200" oninput="m_updateCount(this)" placeholder="Deskripsi peruntukan ruangan, kapasitas, atau patokan lokasi..." rows="3"></textarea>
+</div>
+</div>
+</div>
+<!-- Info Card: Hierarchy Flow -->
+<div class="bg-surface-muted rounded-xl p-space-md space-y-3">
+<div class="flex items-center gap-2 text-text-secondary">
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+<h2 class="font-label-md text-label-md">Alur Penggunaan Lokasi</h2>
+</div>
+<div class="grid grid-cols-1 gap-2.5">
+<div class="flex items-center gap-3 bg-surface p-2.5 rounded-lg shadow-sm">
+<div class="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0">1</div>
+<p class="font-caption text-caption text-on-surface">Admin mendaftarkan lokasi resmi kampus</p>
+</div>
+<div class="flex items-center gap-3 bg-surface p-2.5 rounded-lg shadow-sm">
+<div class="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0">2</div>
+<p class="font-caption text-caption text-on-surface">Petugas menempatkan barang inventaris fisik</p>
+</div>
+<div class="flex items-center gap-3 bg-surface p-2.5 rounded-lg shadow-sm">
+<div class="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0">3</div>
+<p class="font-caption text-caption text-on-surface">Civitas akademika melaporkan kerusakan spesifik</p>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col space-y-2.5 pt-space-xs pb-space-lg">
+<button class="w-full h-[42px] rounded-[9px] bg-primary-container text-on-primary font-headline-sm text-headline-sm flex items-center justify-center gap-2 hover:bg-primary transition-all duration-150 active:scale-[0.99] shadow-sm" onclick="m_handleSave()" type="button">
+<span class="material-symbols-outlined text-[20px]">save</span>
+<span>Simpan Lokasi</span>
+</button>
+<button class="w-full h-[42px] rounded-[9px] bg-surface text-on-surface font-headline-sm text-headline-sm flex items-center justify-center hover:bg-surface-muted transition-all duration-150 active:scale-[0.99] shadow-sm" onclick="history.back()" type="button">
+      Batal &amp; Kembali
+    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
