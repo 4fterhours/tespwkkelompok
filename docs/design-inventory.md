@@ -1,17 +1,20 @@
 # Inventaris Desain Google Stitch — SIPERUSAK
 
-Dokumen ini adalah checklist pemisahan `design.md` menjadi struktur frontend. Audit dilakukan terhadap seluruh 18.855 baris dokumen; tidak ada bagian yang diabaikan.
+Dokumen ini adalah checklist pemisahan `design.md` (18.855 baris) dan `design(1).md` (894 baris) menjadi struktur frontend. Audit dilakukan terhadap seluruh isi kedua dokumen; tidak ada bagian yang diabaikan.
 
 ## Ringkasan audit
 
 | Item | Jumlah |
 |---|---:|
 | Blok desain lengkap (`<!DOCTYPE html>`) di `design.md` | 55 |
-| Halaman implementasi unik (termasuk peran berbeda) | 31 |
-| Pasangan desain desktop + mobile yang digabung jadi 1 halaman responsif | 24 |
+| Blok desain lengkap di `design(1).md` (tambahan) | 2 |
+| Total blok desain Google Stitch | 57 |
+| Halaman implementasi unik (termasuk peran berbeda) | 32 |
+| Pasangan desain desktop + mobile yang digabung jadi 1 halaman responsif | 25 |
 | Desain hanya desktop (6 halaman mahasiswa + 1 variasi login) | 7 |
-| File CSS utilitas hasil kompilasi (1 per varian) | 55 |
-| File JavaScript per halaman | 31 |
+| File CSS utilitas hasil kompilasi (1 per varian) | 57 |
+| File JavaScript spesifik halaman | 26 |
+| File JavaScript bersama (`main.js`, `navigation.js`) | 2 |
 
 Dua desain **Masuk** desktop dipertahankan sebagai dua halaman karena keduanya bukan variasi ukuran layar, melainkan dua komposisi berbeda: `login.html` (kartu auth ringkas + mobile) dan `login-institutional.html` (dua kolom dengan panel institusional). Halaman dengan fungsi sama tetapi peran berbeda (mahasiswa/petugas/admin) juga sengaja dipisah karena PRD menetapkan hak akses dan konten yang berbeda.
 
@@ -35,21 +38,22 @@ Dua desain **Masuk** desktop dipertahankan sebagai dua halaman karena keduanya b
 | 14 | Edit Barang — SIPERUSAK | [`html/petugas/edit-barang.html`](../html/petugas/edit-barang.html) | Desktop: “Edit Barang (Desktop)” (baris 5196); Mobile: “Edit Barang (Mobile)” (baris 7812) | `css/pages/p-edit-barang-desktop.css`, `css/pages/p-edit-barang-mobile.css` | `js/pages/p-edit-barang.js` | Selesai |
 | 15 | Detail Laporan — SIPERUSAK | [`html/petugas/detail-laporan.html`](../html/petugas/detail-laporan.html) | Desktop: “Detail Laporan (Desktop)” (baris 5522); Mobile: “Detail Laporan (Mobile)” (baris 6124) | `css/pages/p-detail-laporan-desktop.css`, `css/pages/p-detail-laporan-mobile.css` | `js/pages/p-detail-laporan.js` | Selesai |
 | 16 | Profil Petugas — SIPERUSAK | [`html/petugas/profil.html`](../html/petugas/profil.html) | Desktop: “Profil Petugas (Desktop)” (baris 6428); Mobile: “Profil Petugas (Mobile)” (baris 6720) | `css/pages/p-profil-desktop.css`, `css/pages/p-profil-mobile.css` | — (tanpa interaksi khusus) | Selesai |
-| 17 | Dashboard Admin — SIPERUSAK | [`html/admin/dashboard.html`](../html/admin/dashboard.html) | Desktop: “Dashboard Admin (Desktop)” (baris 6929); Mobile: “Dashboard Admin (Mobile)” (baris 7438) | `css/pages/a-dashboard-desktop.css`, `css/pages/a-dashboard-mobile.css` | — (tanpa interaksi khusus) | Selesai |
-| 18 | Kelola Pengguna — SIPERUSAK | [`html/admin/kelola-pengguna.html`](../html/admin/kelola-pengguna.html) | Desktop: “Daftar Pengguna Desktop” (baris 8103); Mobile: “Daftar Pengguna Mobile” (baris 9102) | `css/pages/a-kelola-pengguna-desktop.css`, `css/pages/a-kelola-pengguna-mobile.css` | `js/pages/a-kelola-pengguna.js` | Selesai |
-| 19 | Tambah Pengguna — SIPERUSAK | [`html/admin/tambah-pengguna.html`](../html/admin/tambah-pengguna.html) | Desktop: “Tambah Pengguna Desktop” (baris 8697); Mobile: “Tambah Pengguna Mobile” (baris 9525) | `css/pages/a-tambah-pengguna-desktop.css`, `css/pages/a-tambah-pengguna-mobile.css` | `js/pages/a-tambah-pengguna.js` | Selesai |
-| 20 | Edit Pengguna — SIPERUSAK | [`html/admin/edit-pengguna.html`](../html/admin/edit-pengguna.html) | Desktop: “Edit Pengguna Desktop” (baris 11481); Mobile: “Edit Pengguna Mobile” (baris 11851) | `css/pages/a-edit-pengguna-desktop.css`, `css/pages/a-edit-pengguna-mobile.css` | `js/pages/a-edit-pengguna.js` | Selesai |
-| 21 | Kategori Fasilitas — SIPERUSAK | [`html/admin/kategori-fasilitas.html`](../html/admin/kategori-fasilitas.html) | Desktop: “Daftar Kategori Fasilitas Desktop” (baris 12121); Mobile: “Daftar Kategori Fasilitas Mobile” (baris 9781) | `css/pages/a-kategori-fasilitas-desktop.css`, `css/pages/a-kategori-fasilitas-mobile.css` | `js/pages/a-kategori-fasilitas.js` | Selesai |
-| 22 | Tambah Kategori Fasilitas — SIPERUSAK | [`html/admin/tambah-kategori.html`](../html/admin/tambah-kategori.html) | Desktop: “Tambah Kategori Fasilitas Desktop” (baris 11046); Mobile: “Tambah Kategori Fasilitas Mobile” (baris 10189) | `css/pages/a-tambah-kategori-desktop.css`, `css/pages/a-tambah-kategori-mobile.css` | `js/pages/a-tambah-kategori.js` | Selesai |
-| 23 | Edit Kategori Fasilitas — SIPERUSAK | [`html/admin/edit-kategori.html`](../html/admin/edit-kategori.html) | Desktop: “Edit Kategori Fasilitas Desktop” (baris 10447); Mobile: “Edit Kategori Fasilitas Mobile” (baris 10816) | `css/pages/a-edit-kategori-desktop.css`, `css/pages/a-edit-kategori-mobile.css` | `js/pages/a-edit-kategori.js` | Selesai |
-| 24 | Lokasi Kampus — SIPERUSAK | [`html/admin/lokasi-kampus.html`](../html/admin/lokasi-kampus.html) | Desktop: “Daftar Lokasi Kampus Desktop” (baris 12615); Mobile: “Daftar Lokasi Kampus Mobile” (baris 13155) | `css/pages/a-lokasi-kampus-desktop.css`, `css/pages/a-lokasi-kampus-mobile.css` | `js/pages/a-lokasi-kampus.js` | Selesai |
-| 25 | Tambah Lokasi Kampus — SIPERUSAK | [`html/admin/tambah-lokasi.html`](../html/admin/tambah-lokasi.html) | Desktop: “Tambah Lokasi Kampus Desktop” (baris 13736); Mobile: “Tambah Lokasi Kampus Mobile” (baris 14057) | `css/pages/a-tambah-lokasi-desktop.css`, `css/pages/a-tambah-lokasi-mobile.css` | `js/pages/a-tambah-lokasi.js` | Selesai |
-| 26 | Edit Lokasi Kampus — SIPERUSAK | [`html/admin/edit-lokasi.html`](../html/admin/edit-lokasi.html) | Desktop: “Edit Lokasi Kampus Desktop” (baris 13448); Mobile: “Edit Lokasi Kampus Mobile” (baris 14240) | `css/pages/a-edit-lokasi-desktop.css`, `css/pages/a-edit-lokasi-mobile.css` | `js/pages/a-edit-lokasi.js` | Selesai |
-| 27 | Data Barang — SIPERUSAK Admin | [`html/admin/data-barang.html`](../html/admin/data-barang.html) | Desktop: “Data Barang Desktop” (baris 14445); Mobile: “Data Barang Mobile” (baris 17719) | `css/pages/a-data-barang-desktop.css`, `css/pages/a-data-barang-mobile.css` | `js/pages/a-data-barang.js` | Selesai |
-| 28 | Daftar Laporan — SIPERUSAK Admin | [`html/admin/daftar-laporan.html`](../html/admin/daftar-laporan.html) | Desktop: “Daftar Laporan Desktop” (baris 15134); Mobile: “Daftar Laporan Mobile” (baris 17168) | `css/pages/a-daftar-laporan-desktop.css`, `css/pages/a-daftar-laporan-mobile.css` | `js/pages/a-daftar-laporan.js` | Selesai |
-| 29 | Detail Laporan — SIPERUSAK Admin | [`html/admin/detail-laporan.html`](../html/admin/detail-laporan.html) | Desktop: “Detail Laporan Desktop” (baris 15827); Mobile: “Detail Laporan Mobile” (baris 18528) | `css/pages/a-detail-laporan-desktop.css`, `css/pages/a-detail-laporan-mobile.css` | `js/pages/a-detail-laporan.js` | Selesai |
-| 30 | Riwayat Laporan — SIPERUSAK Admin | [`html/admin/riwayat-laporan.html`](../html/admin/riwayat-laporan.html) | Desktop: “Riwayat Laporan Desktop” (baris 16218); Mobile: “Riwayat Laporan Mobile” (baris 18123) | `css/pages/a-riwayat-laporan-desktop.css`, `css/pages/a-riwayat-laporan-mobile.css` | `js/pages/a-riwayat-laporan.js` | Selesai |
-| 31 | Profil Admin — SIPERUSAK | [`html/admin/profil.html`](../html/admin/profil.html) | Desktop: “Profil Admin Desktop” (baris 16888); Mobile: “Profil Admin Mobile” (baris 18523) | `css/pages/a-profil-desktop.css`, `css/pages/a-profil-mobile.css` | `js/pages/a-profil.js` | Selesai |
+| 17 | Daftar Laporan Petugas — SIPERUSAK | [`html/petugas/daftar-laporan.html`](../html/petugas/daftar-laporan.html) | Desktop: “Daftar Laporan Petugas” (`design(1).md`, baris 7); Mobile: “Daftar Laporan Petugas Mobile” (`design(1).md`, baris 498) | `css/pages/p-daftar-laporan-desktop.css`, `css/pages/p-daftar-laporan-mobile.css` | `js/pages/p-daftar-laporan.js` | Selesai (desain tambahan) |
+| 18 | Dashboard Admin — SIPERUSAK | [`html/admin/dashboard.html`](../html/admin/dashboard.html) | Desktop: “Dashboard Admin (Desktop)” (baris 6929); Mobile: “Dashboard Admin (Mobile)” (baris 7438) | `css/pages/a-dashboard-desktop.css`, `css/pages/a-dashboard-mobile.css` | — (tanpa interaksi khusus) | Selesai |
+| 19 | Kelola Pengguna — SIPERUSAK | [`html/admin/kelola-pengguna.html`](../html/admin/kelola-pengguna.html) | Desktop: “Daftar Pengguna Desktop” (baris 8103); Mobile: “Daftar Pengguna Mobile” (baris 9102) | `css/pages/a-kelola-pengguna-desktop.css`, `css/pages/a-kelola-pengguna-mobile.css` | `js/pages/a-kelola-pengguna.js` | Selesai |
+| 20 | Tambah Pengguna — SIPERUSAK | [`html/admin/tambah-pengguna.html`](../html/admin/tambah-pengguna.html) | Desktop: “Tambah Pengguna Desktop” (baris 8697); Mobile: “Tambah Pengguna Mobile” (baris 9525) | `css/pages/a-tambah-pengguna-desktop.css`, `css/pages/a-tambah-pengguna-mobile.css` | `js/pages/a-tambah-pengguna.js` | Selesai |
+| 21 | Edit Pengguna — SIPERUSAK | [`html/admin/edit-pengguna.html`](../html/admin/edit-pengguna.html) | Desktop: “Edit Pengguna Desktop” (baris 11481); Mobile: “Edit Pengguna Mobile” (baris 11851) | `css/pages/a-edit-pengguna-desktop.css`, `css/pages/a-edit-pengguna-mobile.css` | `js/pages/a-edit-pengguna.js` | Selesai |
+| 22 | Kategori Fasilitas — SIPERUSAK | [`html/admin/kategori-fasilitas.html`](../html/admin/kategori-fasilitas.html) | Desktop: “Daftar Kategori Fasilitas Desktop” (baris 12121); Mobile: “Daftar Kategori Fasilitas Mobile” (baris 9781) | `css/pages/a-kategori-fasilitas-desktop.css`, `css/pages/a-kategori-fasilitas-mobile.css` | `js/pages/a-kategori-fasilitas.js` | Selesai |
+| 23 | Tambah Kategori Fasilitas — SIPERUSAK | [`html/admin/tambah-kategori.html`](../html/admin/tambah-kategori.html) | Desktop: “Tambah Kategori Fasilitas Desktop” (baris 11046); Mobile: “Tambah Kategori Fasilitas Mobile” (baris 10189) | `css/pages/a-tambah-kategori-desktop.css`, `css/pages/a-tambah-kategori-mobile.css` | `js/pages/a-tambah-kategori.js` | Selesai |
+| 24 | Edit Kategori Fasilitas — SIPERUSAK | [`html/admin/edit-kategori.html`](../html/admin/edit-kategori.html) | Desktop: “Edit Kategori Fasilitas Desktop” (baris 10447); Mobile: “Edit Kategori Fasilitas Mobile” (baris 10816) | `css/pages/a-edit-kategori-desktop.css`, `css/pages/a-edit-kategori-mobile.css` | `js/pages/a-edit-kategori.js` | Selesai |
+| 25 | Lokasi Kampus — SIPERUSAK | [`html/admin/lokasi-kampus.html`](../html/admin/lokasi-kampus.html) | Desktop: “Daftar Lokasi Kampus Desktop” (baris 12615); Mobile: “Daftar Lokasi Kampus Mobile” (baris 13155) | `css/pages/a-lokasi-kampus-desktop.css`, `css/pages/a-lokasi-kampus-mobile.css` | `js/pages/a-lokasi-kampus.js` | Selesai |
+| 26 | Tambah Lokasi Kampus — SIPERUSAK | [`html/admin/tambah-lokasi.html`](../html/admin/tambah-lokasi.html) | Desktop: “Tambah Lokasi Kampus Desktop” (baris 13736); Mobile: “Tambah Lokasi Kampus Mobile” (baris 14057) | `css/pages/a-tambah-lokasi-desktop.css`, `css/pages/a-tambah-lokasi-mobile.css` | `js/pages/a-tambah-lokasi.js` | Selesai |
+| 27 | Edit Lokasi Kampus — SIPERUSAK | [`html/admin/edit-lokasi.html`](../html/admin/edit-lokasi.html) | Desktop: “Edit Lokasi Kampus Desktop” (baris 13448); Mobile: “Edit Lokasi Kampus Mobile” (baris 14240) | `css/pages/a-edit-lokasi-desktop.css`, `css/pages/a-edit-lokasi-mobile.css` | `js/pages/a-edit-lokasi.js` | Selesai |
+| 28 | Data Barang — SIPERUSAK Admin | [`html/admin/data-barang.html`](../html/admin/data-barang.html) | Desktop: “Data Barang Desktop” (baris 14445); Mobile: “Data Barang Mobile” (baris 17719) | `css/pages/a-data-barang-desktop.css`, `css/pages/a-data-barang-mobile.css` | `js/pages/a-data-barang.js` | Selesai |
+| 29 | Daftar Laporan — SIPERUSAK Admin | [`html/admin/daftar-laporan.html`](../html/admin/daftar-laporan.html) | Desktop: “Daftar Laporan Desktop” (baris 15134); Mobile: “Daftar Laporan Mobile” (baris 17168) | `css/pages/a-daftar-laporan-desktop.css`, `css/pages/a-daftar-laporan-mobile.css` | `js/pages/a-daftar-laporan.js` | Selesai |
+| 30 | Detail Laporan — SIPERUSAK Admin | [`html/admin/detail-laporan.html`](../html/admin/detail-laporan.html) | Desktop: “Detail Laporan Desktop” (baris 15827); Mobile: “Detail Laporan Mobile” (baris 18528) | `css/pages/a-detail-laporan-desktop.css`, `css/pages/a-detail-laporan-mobile.css` | `js/pages/a-detail-laporan.js` | Selesai |
+| 31 | Riwayat Laporan — SIPERUSAK Admin | [`html/admin/riwayat-laporan.html`](../html/admin/riwayat-laporan.html) | Desktop: “Riwayat Laporan Desktop” (baris 16218); Mobile: “Riwayat Laporan Mobile” (baris 18123) | `css/pages/a-riwayat-laporan-desktop.css`, `css/pages/a-riwayat-laporan-mobile.css` | `js/pages/a-riwayat-laporan.js` | Selesai |
+| 32 | Profil Admin — SIPERUSAK | [`html/admin/profil.html`](../html/admin/profil.html) | Desktop: “Profil Admin Desktop” (baris 16888); Mobile: “Profil Admin Mobile” (baris 18523) | `css/pages/a-profil-desktop.css`, `css/pages/a-profil-mobile.css` | `js/pages/a-profil.js` | Selesai |
 
 Semua halaman juga memakai `css/variables.css`, `css/global.css`, `css/components.css`, `js/main.js`, dan `js/navigation.js`.
 
@@ -113,16 +117,20 @@ Semua halaman juga memakai `css/variables.css`, `css/global.css`, `css/component
 | 18523 | Profil Admin Mobile | Mobile | `html/admin/profil.html` |
 | 18528 | Detail Laporan Mobile | Mobile | `html/admin/detail-laporan.html` |
 
+| 7 (`design(1).md`) | Daftar Laporan Petugas — Desktop | Desktop | `html/petugas/daftar-laporan.html` |
+| 498 (`design(1).md`) | Daftar Laporan Petugas — Mobile | Mobile | `html/petugas/daftar-laporan.html` |
+
 ## Dependensi dan aset
 
 - **Font:** Plus Jakarta Sans dan Material Symbols Outlined melalui Google Fonts (sesuai ekspor Stitch).
 - **CSS:** seluruh utilitas Tailwind dari ekspor dikompilasi menjadi CSS statis per varian; tidak ada CDN Tailwind, tidak ada proses build saat menjalankan XAMPP.
-- **JavaScript:** native (ES5/ES2015), tanpa library; logika asli dari blok `<script>` dipindahkan ke `js/pages/`.
+- **JavaScript:** native (ES5/ES2015), tanpa library; logika asli dari blok `<script>` dipindahkan ke `js/pages/`. Desain tambahan tidak memuat `<script>`, sehingga `js/pages/p-daftar-laporan.js` hanya berisi interaksi ringan yang ditandai di desain (pencarian, filter status/prioritas, reset, dan cetak).
 - **Gambar:** 23 URL foto `lh3.googleusercontent.com` dari desain tetap dirujuk langsung; `assets/images/photo-placeholder.svg` dipakai sebagai fallback lokal bila foto tidak dapat dimuat.
 - **Backend:** belum ada. Form dan tombol memakai perilaku visual dari desain, bukan pengiriman data.
 
 ## Catatan / batasan
 
-- PRD mencantumkan halaman **Daftar Laporan Petugas**, tetapi `design.md` tidak menyediakan desain khusus untuk itu. Navigasi petugas diarahkan ke halaman daftar laporan admin (baca-saja) sampai desain petugas tersedia.
+- `design.md` tidak memuat desain **Daftar Laporan Petugas**. Desain tambahan kini tersedia di `design(1).md` dan diimplementasikan sebagai `html/petugas/daftar-laporan.html`; seluruh tautan “Daftar Laporan” pada sidebar/bottom-nav Petugas telah diarahkan ke halaman tersebut. Navigasi Admin sengaja tidak diubah.
 - Sebagai kelanjutan PRD (Tahap 2), file dapat diganti `.php` tanpa mengubah struktur folder, nama kelas, atau path aset.
-- Keduanya desktop dan mobile hadir dalam satu file dan dibedakan pada breakpoint 768px; tombol, kartu, tabel, dan timeline dari kedua versi tetap tersimpan di markup.
+- Keduanya desktop dan mobile hadir dalam satu file dan dibedakan pada breakpoint 768px; tombol, kartu, tabel, dan timeline dari kedua versi tetap tersimpan di markup. Ini juga berlaku untuk desain tambahan Daftar Laporan Petugas.
+- Tombol **Lihat Detail** di desain tambahan mengarah ke `html/petugas/detail-laporan.html` (halaman Petugas), bukan ke halaman Admin.
