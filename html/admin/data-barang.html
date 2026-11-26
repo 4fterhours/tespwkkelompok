@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Data Barang — SIPERUSAK Admin — Sistem Pelaporan Kerusakan Fasilitas Kampus">
+<title>Data Barang — SIPERUSAK Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/variables.css"><link rel="stylesheet" href="../../css/global.css"><link rel="stylesheet" href="../../css/components.css"><link rel="stylesheet" href="../../css/pages/a-data-barang-desktop.css"><link rel="stylesheet" href="../../css/pages/a-data-barang-mobile.css">
+<script src="../../js/main.js" defer></script><script src="../../js/navigation.js" defer></script><script src="../../js/pages/a-data-barang.js" defer></script>
+</head>
+<body>
+<div class="layout-variant layout-variant--desktop" data-source-design="46_data_barang_desktop">
+<div class="bg-canvas font-body-md text-on-surface antialiased">
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-surface z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center gap-space-sm"><div class="w-9 h-9 rounded-lg bg-primary-container text-surface flex items-center justify-center font-display text-headline-sm font-bold shadow-sm">S</div><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight truncate">SIPERUSAK</span><span class="font-caption text-caption text-text-muted truncate">Portal Administrator Kampus</span></div></div><div class="px-space-lg pt-space-md pb-space-xs"><span class="font-label-sm text-caption text-text-muted uppercase tracking-wider">NAVIGASI UTAMA</span></div><nav class="flex flex-col px-space-sm gap-space-xs" data-active-classes="bg-surface-muted text-primary font-bold rounded-lg shadow-sm"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant font-body-strong text-body-strong hover:bg-surface-muted hover:text-on-surface transition-colors" data-path="dashboard" href="dashboard.html"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant font-body-strong text-body-strong hover:bg-surface-muted hover:text-on-surface transition-colors" data-path="kelola-pengguna" href="kelola-pengguna.html"><span class="material-symbols-outlined text-[20px]">group</span><span>Kelola Pengguna</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant font-body-strong text-body-strong hover:bg-surface-muted hover:text-on-surface transition-colors" data-path="kategori-fasilitas" href="kategori-fasilitas.html"><span class="material-symbols-outlined text-[20px]">category</span><span>Kategori Fasilitas</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant font-body-strong text-body-strong hover:bg-surface-muted hover:text-on-surface transition-colors" data-path="lokasi-kampus" href="lokasi-kampus.html"><span class="material-symbols-outlined text-[20px]">domain</span><span>Lokasi Kampus</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm transition-colors bg-surface-muted text-primary font-bold rounded-lg shadow-sm" data-path="data-barang" href="data-barang.html"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>Data Barang</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant font-body-strong text-body-strong hover:bg-surface-muted hover:text-on-surface transition-colors" data-path="daftar-laporan" href="daftar-laporan.html"><span class="material-symbols-outlined text-[20px]">assignment</span><span>Daftar Laporan</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant font-body-strong text-body-strong hover:bg-surface-muted hover:text-on-surface transition-colors" data-path="riwayat-laporan" href="riwayat-laporan.html"><span class="material-symbols-outlined text-[20px]">history</span><span>Riwayat Laporan</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant font-body-strong text-body-strong hover:bg-surface-muted hover:text-on-surface transition-colors" data-path="profil-admin" href="profil.html"><span class="material-symbols-outlined text-[20px]">manage_accounts</span><span>Profil Admin</span></a></nav></div><div class="p-space-md"><div class="bg-surface-muted rounded-lg p-space-sm flex flex-col gap-space-xs"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-status-completed-text animate-pulse"></span><span class="font-label-sm text-caption text-text-secondary font-semibold">Server Aktif • v2.4.1</span></div><span class="font-caption text-caption text-text-muted">UGM Sarpras System</span></div></div></aside><div class="pl-[260px]"><header class="fixed top-0 left-[260px] right-0 h-16 bg-surface/90 backdrop-blur-md z-40 px-space-lg flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-sm text-text-secondary font-body-md text-body-md"><span class="font-label-md text-label-md text-text-muted">Admin</span><span class="material-symbols-outlined text-[16px] text-text-muted">chevron_right</span><span class="font-body-strong text-body-strong text-on-surface">Portal Sistem</span></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-sm"><div class="flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-status-completed-bg text-status-completed-text"><span class="w-1.5 h-1.5 rounded-full bg-status-completed-text"></span><span class="font-label-sm text-caption">Normal Ops</span></div><div class="flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-status-verified-bg text-status-verified-text"><span class="w-1.5 h-1.5 rounded-full bg-status-verified-text"></span><span class="font-label-sm text-caption">Sync OK</span></div></div><div class="h-5 w-[1px] bg-border hidden md:block"></div><button aria-label="Notifikasi" class="relative p-space-xs text-on-surface-variant hover:text-on-surface rounded-full hover:bg-surface-muted transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span></button><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden sm:flex"><span class="font-body-strong text-body-strong text-on-surface leading-tight">dr. Hendra Wijaya, M.Kom.</span><span class="font-caption text-caption text-text-muted leading-tight">Administrator Sistem</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 px-space-lg py-space-lg min-h-screen bg-canvas"><div class="flex flex-col w-full gap-space-lg">
+<!-- Top Hero Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md bg-surface p-space-lg rounded-xl shadow-sm relative overflow-hidden">
+<div class="absolute -right-16 -top-16 w-64 h-64 bg-primary/5 rounded-full pointer-events-none"></div>
+<div class="flex flex-col gap-space-xs z-10">
+<div class="flex items-center gap-space-xs">
+<span class="px-2.5 py-0.5 rounded-full bg-status-verified-bg text-status-verified-text font-label-sm text-caption flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">visibility</span>
+          Monitoring Mode (Read-Only)
+        </span>
+<span class="text-text-muted text-caption">•</span>
+<span class="text-text-muted font-caption text-caption">SIMBADA Kampus Terintegrasi</span>
+</div>
+<h1 class="font-display text-display text-on-surface">Data Barang</h1>
+<p class="font-body-md text-body-md text-text-secondary max-w-2xl">
+        Lihat dan pantau seluruh data fasilitas yang terdaftar dalam sistem SIPERUSAK. Seluruh penambahan, perbaikan, dan mutasi aset dilakukan eksklusif oleh Unit Pelaksana Sarpras.
+      </p>
+</div>
+<!-- Action Bar (Read-only compliant: Export & Print Only) -->
+<div class="flex items-center gap-space-sm z-10 shrink-0">
+<button class="h-[42px] px-space-md bg-surface hover:bg-surface-muted text-on-surface font-body-strong text-body-strong rounded-lg shadow-sm flex items-center gap-space-xs transition-colors" onclick="triggerToast('Menyiapkan file ekspor CSV/PDF...')" type="button">
+<span class="material-symbols-outlined text-[18px] text-text-secondary">file_download</span>
+<span>Ekspor Laporan Aset</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-surface-muted text-text-secondary">CSV/PDF</span>
+</button>
+<button class="h-[42px] w-[42px] bg-surface hover:bg-surface-muted text-on-surface-variant rounded-lg shadow-sm flex items-center justify-center transition-colors" onclick="triggerToast('Sinkronisasi data SIMBADA terbaru...')" title="Muat Ulang Data" type="button">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+</button>
+</div>
+</div>
+<!-- Metric / Overview Cards Bento -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Total Unit -->
+<div class="bg-surface rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-caption text-text-muted uppercase tracking-wider">TOTAL INVENTARIS</span>
+<span class="font-display text-display text-on-surface font-bold mt-1">846</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-muted flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between pt-space-sm bg-surface-container-low -mx-space-lg -mb-space-lg px-space-lg py-2.5">
+<span class="font-caption text-caption text-text-secondary">Unit Terdaftar Aktif</span>
+<span class="font-label-sm text-caption text-primary font-bold">100% Tercakup</span>
+</div>
+</div>
+<!-- Kondisi Baik -->
+<div class="bg-surface rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-caption text-status-completed-text uppercase tracking-wider font-semibold">KONDISI BAIK</span>
+<span class="font-display text-display text-on-surface font-bold mt-1">724</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-status-completed-bg text-status-completed-text flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">check_circle</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between pt-space-sm bg-status-completed-bg/40 -mx-space-lg -mb-space-lg px-space-lg py-2.5">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-status-completed-text"></span>
+<span class="font-caption text-caption text-status-completed-text font-medium">Siap Digunakan Penuh</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption font-bold">85.6%</span>
+</div>
+</div>
+<!-- Kondisi Rusak -->
+<div class="bg-surface rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-caption text-status-error-text uppercase tracking-wider font-semibold">KONDISI RUSAK</span>
+<span class="font-display text-display text-on-surface font-bold mt-1">36</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-status-error-bg text-status-error-text flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">report_problem</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between pt-space-sm bg-status-error-bg/40 -mx-space-lg -mb-space-lg px-space-lg py-2.5">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-status-error-text"></span>
+<span class="font-caption text-caption text-status-error-text font-medium">Butuh Penggantian/Afkir</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-status-error-bg text-status-error-text font-label-sm text-caption font-bold">4.2%</span>
+</div>
+</div>
+<!-- Perlu Perawatan -->
+<div class="bg-surface rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-caption text-status-waiting-text uppercase tracking-wider font-semibold">PERLU PERAWATAN</span>
+<span class="font-display text-display text-on-surface font-bold mt-1">86</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-status-waiting-bg text-status-waiting-text flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">build</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between pt-space-sm bg-status-waiting-bg/40 -mx-space-lg -mb-space-lg px-space-lg py-2.5">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-status-waiting-text"></span>
+<span class="font-caption text-caption text-status-waiting-text font-medium">Jadwal Servis Berkala</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-status-waiting-bg text-status-waiting-text font-label-sm text-caption font-bold">10.2%</span>
+</div>
+</div>
+</div>
+<!-- Search & Multi-Filter Control Hub -->
+<div class="bg-surface rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-sm items-center">
+<!-- Search Input -->
+<div class="md:col-span-4 relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-text-muted">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full h-[42px] pl-10 pr-4 bg-surface-muted text-on-surface placeholder:text-text-muted font-body-md text-body-md rounded-lg focus:outline-none focus:bg-surface focus:shadow-[0_0_0_2px_rgba(118,86,61,0.2)] transition-all" id="tableSearchInput" placeholder="Cari Kode atau Nama Barang (misal: BRG-001, AC Split)..." type="text"/>
+</div>
+<!-- Filter Dropdown Kategori -->
+<div class="md:col-span-2 relative">
+<select class="w-full h-[42px] px-3 bg-surface-muted text-on-surface font-body-md text-body-md rounded-lg focus:outline-none focus:bg-surface focus:shadow-[0_0_0_2px_rgba(118,86,61,0.2)] appearance-none cursor-pointer pr-8 transition-all" id="filterCategory">
+<option value="all">Semua Kategori</option>
+<option value="Elektronik">Elektronik</option>
+<option value="Furnitur">Furnitur</option>
+<option value="Sanitasi">Sanitasi</option>
+<option value="Jaringan">Jaringan</option>
+<option value="Lainnya">Lainnya</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-3 text-[18px] text-text-muted pointer-events-none">expand_more</span>
+</div>
+<!-- Filter Dropdown Lokasi -->
+<div class="md:col-span-2 relative">
+<select class="w-full h-[42px] px-3 bg-surface-muted text-on-surface font-body-md text-body-md rounded-lg focus:outline-none focus:bg-surface focus:shadow-[0_0_0_2px_rgba(118,86,61,0.2)] appearance-none cursor-pointer pr-8 transition-all" id="filterLocation">
+<option value="all">Semua Gedung &amp; Ruang</option>
+<option value="Gedung A">Gedung A</option>
+<option value="Gedung B">Gedung B</option>
+<option value="Gedung C">Gedung C</option>
+<option value="Lab Terpadu">Lab Terpadu</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-3 text-[18px] text-text-muted pointer-events-none">domain</span>
+</div>
+<!-- Filter Dropdown Kondisi -->
+<div class="md:col-span-2 relative">
+<select class="w-full h-[42px] px-3 bg-surface-muted text-on-surface font-body-md text-body-md rounded-lg focus:outline-none focus:bg-surface focus:shadow-[0_0_0_2px_rgba(118,86,61,0.2)] appearance-none cursor-pointer pr-8 transition-all" id="filterCondition">
+<option value="all">Semua Kondisi</option>
+<option value="Baik">Baik</option>
+<option value="Rusak">Rusak</option>
+<option value="Perlu Perawatan">Perlu Perawatan</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-3 text-[18px] text-text-muted pointer-events-none">tune</span>
+</div>
+<!-- Filter Dropdown Status -->
+<div class="md:col-span-2 relative">
+<select class="w-full h-[42px] px-3 bg-surface-muted text-on-surface font-body-md text-body-md rounded-lg focus:outline-none focus:bg-surface focus:shadow-[0_0_0_2px_rgba(118,86,61,0.2)] appearance-none cursor-pointer pr-8 transition-all" id="filterStatus">
+<option value="all">Semua Status</option>
+<option value="Aktif">Aktif</option>
+<option value="Nonaktif">Nonaktif</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-3 text-[18px] text-text-muted pointer-events-none">toggle_on</span>
+</div>
+</div>
+<!-- Active Filter Indicators & Quick Reset -->
+<div class="flex items-center justify-between text-caption font-caption text-text-muted pt-space-xs">
+<div class="flex items-center gap-space-sm flex-wrap" id="activeFilterTags">
+<span class="text-text-secondary font-body-strong">Filter Diterapkan:</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-muted text-text-secondary flex items-center gap-1">
+          Semua Fasilitas
+        </span>
+<span class="text-text-muted">| Terhubung dengan database inventaris terpusat</span>
+</div>
+<button class="text-primary hover:underline font-label-sm text-caption flex items-center gap-1" onclick="resetFilters()" type="button">
+<span class="material-symbols-outlined text-[14px]">restart_alt</span>
+        Reset Filter
+      </button>
+</div>
+</div>
+<!-- Master Data Table Container -->
+<div class="bg-surface rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Read-Only Banner Strip -->
+<div class="px-space-lg py-2.5 bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-primary">lock_clock</span>
+<span class="font-body-strong text-body-strong text-on-surface">Data Inventaris Resmi Sarana &amp; Prasarana</span>
+<span class="text-caption font-caption text-text-muted hidden sm:inline">(Hak akses edit dan penghapusan hanya dialokasikan untuk Operator Teknis Sarpras)</span>
+</div>
+<span class="font-label-sm text-caption px-2 py-0.5 rounded bg-surface text-text-secondary shadow-sm">
+        Realtime Sync 14:02 WIB
+      </span>
+</div>
+<!-- Table Responsive Wrapper -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left" id="inventoryTable">
+<thead>
+<tr class="bg-surface-muted text-text-muted font-label-sm text-caption uppercase tracking-wider h-11">
+<th class="px-space-lg py-space-sm font-semibold">Kode Barang</th>
+<th class="px-space-md py-space-sm font-semibold">Nama Barang</th>
+<th class="px-space-md py-space-sm font-semibold">Jenis Fasilitas</th>
+<th class="px-space-md py-space-sm font-semibold">Kategori</th>
+<th class="px-space-md py-space-sm font-semibold">Lokasi Ruang</th>
+<th class="px-space-md py-space-sm font-semibold text-center">Kondisi</th>
+<th class="px-space-md py-space-sm font-semibold text-center">Status</th>
+<th class="px-space-lg py-space-sm font-semibold">Petugas Penginput</th>
+</tr>
+</thead>
+<tbody class="divide-none" id="tableBody">
+<!-- Row 1 -->
+<tr class="h-[56px] hover:bg-canvas transition-colors group">
+<td class="px-space-lg py-space-sm font-mono font-bold text-primary text-body-strong whitespace-nowrap">
+              BRG-001
+            </td>
+<td class="px-space-md py-space-sm font-body-strong text-body-strong text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="material-span material-symbols-outlined text-text-muted text-[18px]">videocam</span>
+<span class="truncate max-w-[220px]">Proyektor Epson EB-X500</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm font-body-md text-body-md text-text-secondary whitespace-nowrap">
+              Proyektor
+            </td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<span class="px-2 py-0.5 rounded-full bg-surface-muted text-text-secondary font-label-sm text-caption">Elektronik</span>
+</td>
+<td class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant">
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-on-surface">Gedung A, Lt. 2</span>
+<span class="font-caption text-caption text-text-muted">Ruang Kelas 201</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
+<span class="w-1.5 h-1.5 rounded-full bg-status-completed-text"></span>
+                Baik
+              </span>
+</td>
+<td class="px-space-md py-space-sm text-center whitespace-nowrap">
+<span class="inline-block px-2 py-0.5 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
+                Aktif
+              </span>
+</td>
+<td class="px-space-lg py-space-sm font-body-md text-body-md text-text-secondary whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-[10px] font-bold">BS</div>
+<span>Bambang Sudarsono, S.T.</span>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="h-[56px] hover:bg-canvas transition-colors bg-surface-container-lowest">
+<td class="px-space-lg py-space-sm font-mono font-bold text-primary text-body-strong whitespace-nowrap">
+              AC-0102
+            </td>
+<td class="px-space-md py-space-sm font-body-strong text-body-strong text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-text-muted text-[18px]">ac_unit</span>
+<span class="truncate max-w-[220px]">AC Daikin 2PK Inverter</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm font-body-md text-body-md text-text-secondary whitespace-nowrap">
+              AC Split
+            </td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<span class="px-2 py-0.5 rounded-full bg-surface-muted text-text-secondary font-label-sm text-caption">Elektronik</span>
+</td>
+<td class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant">
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-on-surface">Gedung B, Lt. 1</span>
+<span class="font-caption text-caption text-text-muted">Ruang Seminar Utama</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-status-error-bg text-status-error-text font-label-sm text-caption">
+<span class="w-1.5 h-1.5 rounded-full bg-status-error-text"></span>
+                Rusak
+              </span>
+</td>
+<td class="px-space-md py-space-sm text-center whitespace-nowrap">
+<span class="inline-block px-2 py-0.5 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
+                Aktif
+              </span>
+</td>
+<td class="px-space-lg py-space-sm font-body-md text-body-md text-text-secondary whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center text-[10px] font-bold">DP</div>
+<span>Dedi Pratama</span>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="h-[56px] hover:bg-canvas transition-colors">
+<td class="px-space-lg py-space-sm font-mono font-bold text-primary text-body-strong whitespace-nowrap">
+              KOMP-042
+            </td>
+<td class="px-space-md py-space-sm font-body-strong text-body-strong text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-text-muted text-[18px]">computer</span>
+<span class="truncate max-w-[220px]">PC Desktop Dell OptiPlex 7080</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm font-body-md text-body-md text-text-secondary whitespace-nowrap">
+              Komputer PC
+            </td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<span class="px-2 py-0.5 rounded-full bg-surface-muted text-text-secondary font-label-sm text-caption">Elektronik</span>
+</td>
+<td class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant">
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-on-surface">Gedung A, Lt. 1</span>
+<span class="font-caption text-caption text-text-muted">Lab Komputer Jaringan</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-status-waiting-bg text-status-waiting-text font-label-sm text-caption">
+<span class="w-1.5 h-1.5 rounded-full bg-status-waiting-text"></span>
+                Perlu Perawatan
+              </span>
+</td>
+<td class="px-space-md py-space-sm text-center whitespace-nowrap">
+<span class="inline-block px-2 py-0.5 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
+                Aktif
+              </span>
+</td>
+<td class="px-space-lg py-space-sm font-body-md text-body-md text-text-secondary whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-[10px] font-bold">AF</div>
+<span>Ahmad Fauzi</span>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="h-[56px] hover:bg-canvas transition-colors bg-surface-container-lowest">
+<td class="px-space-lg py-space-sm font-mono font-bold text-primary text-body-strong whitespace-nowrap">
+              MEJA-019
+            </td>
+<td class="px-space-md py-space-sm font-body-strong text-body-strong text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-text-muted text-[18px]">chair_alt</span>
+<span class="truncate max-w-[220px]">Kursi Kuliah Futura FTR-747</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm font-body-md text-body-md text-text-secondary whitespace-nowrap">
+              Kursi Kuliah
+            </td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<span class="px-2 py-0.5 rounded-full bg-surface-muted text-text-secondary font-label-sm text-caption">Furnitur</span>
+</td>
+<td class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant">
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-on-surface">Gedung C, Lt. 3</span>
+<span class="font-caption text-caption text-text-muted">Ruang Teater C-302</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
+<span class="w-1.5 h-1.5 rounded-full bg-status-completed-text"></span>
+                Baik
+              </span>
+</td>
+<td class="px-space-md py-space-sm text-center whitespace-nowrap">
+<span class="inline-block px-2 py-0.5 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
+                Aktif
+              </span>
+</td>
+<td class="px-space-lg py-space-sm font-body-md text-body-md text-text-secondary whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-[10px] font-bold">BS</div>
+<span>Bambang Sudarsono, S.T.</span>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="h-[56px] hover:bg-canvas transition-colors">
+<td class="px-space-lg py-space-sm font-mono font-bold text-primary text-body-strong whitespace-nowrap">
+              ROUT-008
+            </td>
+<td class="px-space-md py-space-sm font-body-strong text-body-strong text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-text-muted text-[18px]">wifi</span>
+<span class="truncate max-w-[220px]">Access Point Cisco Catalyst 9115</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm font-body-md text-body-md text-text-secondary whitespace-nowrap">
+              Router/AP
+            </td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<span class="px-2 py-0.5 rounded-full bg-surface-muted text-text-secondary font-label-sm text-caption">Jaringan</span>
+</td>
+<td class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant">
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-on-surface">Lab Terpadu, Lt. 2</span>
+<span class="font-caption text-caption text-text-muted">Koridor Barat &amp; Server</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
+<span class="w-1.5 h-1.5 rounded-full bg-status-completed-text"></span>
+                Baik
+              </span>
+</td>
+<td class="px-space-md py-space-sm text-center whitespace-nowrap">
+<span class="inline-block px-2 py-0.5 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
+                Aktif
+              </span>
+</td>
+<td class="px-space-lg py-space-sm font-body-md text-body-md text-text-secondary whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-[10px] font-bold">AF</div>
+<span>Ahmad Fauzi</span>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="h-[56px] hover:bg-canvas transition-colors bg-surface-container-lowest">
+<td class="px-space-lg py-space-sm font-mono font-bold text-primary text-body-strong whitespace-nowrap">
+              SAN-045
+            </td>
+<td class="px-space-md py-space-sm font-body-strong text-body-strong text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-text-muted text-[18px]">water_drop</span>
+<span class="truncate max-w-[220px]">Dispenser Air Otomatis Modena</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm font-body-md text-body-md text-text-secondary whitespace-nowrap">
+              Dispenser
+            </td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<span class="px-2 py-0.5 rounded-full bg-surface-muted text-text-secondary font-label-sm text-caption">Sanitasi</span>
+</td>
+<td class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant">
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-on-surface">Gedung B, Lt. 2</span>
+<span class="font-caption text-caption text-text-muted">Pantry Dosen</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-status-waiting-bg text-status-waiting-text font-label-sm text-caption">
+<span class="w-1.5 h-1.5 rounded-full bg-status-waiting-text"></span>
+                Perlu Perawatan
+              </span>
+</td>
+<td class="px-space-md py-space-sm text-center whitespace-nowrap">
+<span class="inline-block px-2 py-0.5 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
+                Aktif
+              </span>
+</td>
+<td class="px-space-lg py-space-sm font-body-md text-body-md text-text-secondary whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center text-[10px] font-bold">DP</div>
+<span>Dedi Pratama</span>
+</div>
+</td>
+</tr>
+<!-- Row 7 -->
+<tr class="h-[56px] hover:bg-canvas transition-colors">
+<td class="px-space-lg py-space-sm font-mono font-bold text-primary text-body-strong whitespace-nowrap">
+              BRG-189
+            </td>
+<td class="px-space-md py-space-sm font-body-strong text-body-strong text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-text-muted text-[18px]">co_present</span>
+<span class="truncate max-w-[220px]">Smart TV Samsung 65" UHD</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm font-body-md text-body-md text-text-secondary whitespace-nowrap">
+              Smart Display
+            </td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<span class="px-2 py-0.5 rounded-full bg-surface-muted text-text-secondary font-label-sm text-caption">Elektronik</span>
+</td>
+<td class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant">
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-on-surface">Lab Terpadu, Lt. 1</span>
+<span class="font-caption text-caption text-text-muted">Ruang Rapat Senat</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
+<span class="w-1.5 h-1.5 rounded-full bg-status-completed-text"></span>
+                Baik
+              </span>
+</td>
+<td class="px-space-md py-space-sm text-center whitespace-nowrap">
+<span class="inline-block px-2 py-0.5 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
+                Aktif
+              </span>
+</td>
+<td class="px-space-lg py-space-sm font-body-md text-body-md text-text-secondary whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-[10px] font-bold">BS</div>
+<span>Bambang Sudarsono, S.T.</span>
+</div>
+</td>
+</tr>
+<!-- Row 8 (Nonaktif) -->
+<tr class="h-[56px] hover:bg-canvas transition-colors bg-surface-container-lowest opacity-80">
+<td class="px-space-lg py-space-sm font-mono font-bold text-text-muted text-body-strong whitespace-nowrap">
+              PRN-005
+            </td>
+<td class="px-space-md py-space-sm font-body-strong text-body-strong text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-text-muted text-[18px]">print_disabled</span>
+<span class="truncate max-w-[220px]">Printer Laser HP LaserJet M404</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm font-body-md text-body-md text-text-secondary whitespace-nowrap">
+              Printer Kantor
+            </td>
+<td class="px-space-md py-space-sm whitespace-nowrap">
+<span class="px-2 py-0.5 rounded-full bg-surface-muted text-text-secondary font-label-sm text-caption">Elektronik</span>
+</td>
+<td class="px-space-md py-space-sm font-body-md text-body-md text-on-surface-variant">
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-on-surface">Gedung A, Lt. 1</span>
+<span class="font-caption text-caption text-text-muted">Gudang Penyimpanan B-1</span>
+</div>
+</td>
+<td class="px-space-md py-space-sm text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-status-error-bg text-status-error-text font-label-sm text-caption">
+<span class="w-1.5 h-1.5 rounded-full bg-status-error-text"></span>
+                Rusak
+              </span>
+</td>
+<td class="px-space-md py-space-sm text-center whitespace-nowrap">
+<span class="inline-block px-2 py-0.5 rounded-full bg-surface-muted text-text-muted font-label-sm text-caption">
+                Nonaktif
+              </span>
+</td>
+<td class="px-space-lg py-space-sm font-body-md text-body-md text-text-secondary whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center text-[10px] font-bold">DP</div>
+<span>Dedi Pratama</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Empty State (hidden by default) -->
+<div class="hidden py-12 px-4 flex flex-col items-center justify-center text-center" id="noResultsNotice">
+<div class="w-12 h-12 rounded-full bg-surface-muted flex items-center justify-center text-text-muted mb-3">
+<span class="material-symbols-outlined text-[28px]">search_off</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Barang Tidak Ditemukan</h3>
+<p class="font-body-md text-body-md text-text-muted max-w-sm mt-1">Coba sesuaikan kata kunci pencarian atau bersihkan penyaring untuk melihat data barang lainnya.</p>
+<button class="mt-4 px-4 py-2 bg-primary-container text-on-primary rounded-lg font-body-strong text-body-strong" onclick="resetFilters()" type="button">Reset Filter</button>
+</div>
+<!-- Pagination Controls -->
+<div class="px-space-lg py-space-md bg-surface flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<span class="font-caption text-caption text-text-secondary">
+        Menampilkan <strong class="text-on-surface font-semibold">1 - 8</strong> dari <strong class="text-on-surface font-semibold">846</strong> unit barang
+      </span>
+<div class="flex items-center gap-space-xs">
+<button class="h-8 px-2.5 rounded-lg bg-surface-muted text-text-muted font-label-sm text-caption flex items-center gap-1 cursor-not-allowed opacity-60" disabled="" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+<span>Sebelumnya</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-label-sm text-caption font-bold shadow-sm" type="button">1</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-muted text-on-surface font-label-sm text-caption transition-colors" type="button">2</button>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-muted text-on-surface font-label-sm text-caption transition-colors" type="button">3</button>
+<span class="px-1 text-text-muted text-caption">...</span>
+<button class="w-8 h-8 rounded-lg hover:bg-surface-muted text-on-surface font-label-sm text-caption transition-colors" type="button">106</button>
+<button class="h-8 px-2.5 rounded-lg bg-surface hover:bg-surface-muted text-on-surface font-label-sm text-caption flex items-center gap-1 shadow-sm transition-colors" type="button">
+<span>Berikutnya</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Compliance & Regulatory Protocol Notice -->
+<div class="bg-surface-container rounded-xl p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-status-verified-bg text-status-verified-text flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-strong text-body-strong text-on-surface">Prosedur Pemisahan Wewenang (Segregation of Duties)</span>
+<span class="font-caption text-caption text-text-secondary">
+          Berdasarkan SOP Pengelolaan Aset Kampus No. 28/SK-SARPRAS/2024, administrator sistem memiliki hak <strong>Pemantauan Total</strong> tanpa izin mutasi langsung untuk menjamin integritas catatan audit internal SIMBADA.
+        </span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs text-text-muted font-caption text-caption shrink-0">
+<span class="material-symbols-outlined text-[16px] text-text-muted">help_outline</span>
+<span>Butuh bantuan mutasi? Hubungi Tim Sarpras Kampus</span>
+</div>
+</div>
+<!-- Interactive Toast Notification Component -->
+<div class="fixed bottom-6 right-6 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none z-50 flex items-center gap-space-sm px-space-md py- space-sm py-2.5 bg-inverse-surface text-inverse-on-surface rounded-lg shadow-xl" id="toastNotification">
+<span class="material-symbols-outlined text-[20px] text-primary-fixed">info</span>
+<span class="font-body-strong text-body-strong" id="toastMessage">Pemberitahuan Sistem</span>
+</div>
+<!-- Inline Script for Interactive Search & Filtering Simulation -->
+</div></main></div>
+</div>
+</div>
+<div class="layout-variant layout-variant--mobile" data-source-design="52_data_barang_mobile">
+<div class="bg-canvas text-[#292929] font-sans antialiased min-h-screen flex flex-col selection:bg-[#76563d]/20">
+1. TOP APP BAR KONSISTEN (SCREEN_32 Standard) 
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#FFFFFF] border-b border-[#E5E0D9] pt-safe shadow-[0_1px_4px_rgba(0,0,0,0.02)]">
+<div class="px-4 py-3 flex items-center justify-between">
+<!-- Sisi Kiri: Tombol Hamburger Menu -->
+<button aria-label="Menu Utama" class="w-10 h-10 flex items-center justify-center rounded-lg text-[#292929] hover:bg-[#F1EFEB] active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+<!-- Bagian Tengah: Brand Uppercase & Judul Halaman -->
+<div class="flex flex-col items-center justify-center text-center">
+<span class="text-[11px] font-semibold text-[#89837B] tracking-wider uppercase">SIPERUSAK ADMIN PORTAL</span>
+<h1 class="text-base font-bold text-[#292929] tracking-tight leading-none mt-0.5">Data Barang</h1>
+</div>
+<!-- Sisi Kanan: Notifikasi & Avatar HW -->
+<div class="flex items-center gap-2">
+<button aria-label="Notifikasi" class="relative w-10 h-10 flex items-center justify-center rounded-lg text-[#69645E] hover:bg-[#F1EFEB] active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#A4433A] ring-2 ring-white"></span>
+</button>
+<div class="w-8 h-8 rounded-full bg-[#5c3f28] text-white flex items-center justify-center font-bold text-xs select-none shadow-sm">
+          HW
+        </div>
+</div>
+</div>
+</header>
+ MAIN CONTENT CONTAINER 
+<div class="flex-1 flex flex-col pt-20 pb-28 px-4 space-y-4 max-w-lg mx-auto w-full">
+<!-- 2. BREADCRUMB & HEADER SECTION -->
+<div class="space-y-2 pt-1">
+<div class="flex items-center gap-1.5 text-xs text-[#89837B]">
+<span>Portal Admin</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-[#5c3f28] font-semibold">Data Barang</span>
+</div>
+<div>
+<h2 class="text-2xl font-bold text-[#292929] tracking-tight">Data Barang</h2>
+<p class="text-xs text-[#69645E] mt-0.5 leading-relaxed">
+          Pantau inventaris sarana dan prasarana kampus yang dikelola Petugas.
+        </p>
+</div>
+<!-- Badge Read-Only -->
+<div class="flex items-center gap-2 bg-[#F1EFEB] border border-[#E5E0D9] rounded-lg px-3 py-2 text-[11px] text-[#69645E]">
+<span class="material-symbols-outlined text-[16px] text-[#5c3f28] shrink-0">lock</span>
+<span><strong class="text-[#292929] font-medium">Mode Read-Only:</strong> Pengelolaan data barang merupakan kewenangan Petugas Sarpras.</span>
+</div>
+</div>
+<!-- 3. RINGKASAN METRIK KONDISI BARANG (Grid 2 Kolom) -->
+<div class="grid grid-cols-2 gap-2.5">
+<!-- Card 1: Total Inventaris -->
+<div class="bg-[#FFFFFF] rounded-xl p-3.5 border border-[#E5E0D9] shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1.5">
+<div class="w-7 h-7 rounded-lg bg-[#F1EFEB] flex items-center justify-center text-[#76563d]">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+</div>
+<span class="text-[10px] font-semibold text-[#356B4D] bg-[#E9F3EC] border border-[#D3E6D9] px-2 py-0.5 rounded-full">
+            100% Tercakup
+          </span>
+</div>
+<div>
+<span class="text-[11px] text-[#89837B] font-medium block">Total Inventaris</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="text-xl font-bold text-[#292929]">846</span>
+<span class="text-xs text-[#89837B]">Unit</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Kondisi Baik -->
+<div class="bg-[#FFFFFF] rounded-xl p-3.5 border border-[#E5E0D9] shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1.5">
+<div class="w-7 h-7 rounded-lg bg-[#E9F3EC] flex items-center justify-center text-[#356B4D]">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+<span class="text-[10px] font-semibold text-[#356B4D] bg-[#E9F3EC] border border-[#D3E6D9] px-2 py-0.5 rounded-full">
+            85.6%
+          </span>
+</div>
+<div>
+<span class="text-[11px] text-[#89837B] font-medium block">Kondisi Baik</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="text-xl font-bold text-[#356B4D]">724</span>
+<span class="text-xs text-[#89837B]">Unit</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Kondisi Rusak -->
+<div class="bg-[#FFFFFF] rounded-xl p-3.5 border border-[#E5E0D9] shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1.5">
+<div class="w-7 h-7 rounded-lg bg-[#F8EAE8] flex items-center justify-center text-[#A4433A]">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</div>
+<span class="text-[10px] font-semibold text-[#A4433A] bg-[#F8EAE8] border border-[#EED4D1] px-2 py-0.5 rounded-full">
+            4.2%
+          </span>
+</div>
+<div>
+<span class="text-[11px] text-[#89837B] font-medium block">Kondisi Rusak</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="text-xl font-bold text-[#A4433A]">36</span>
+<span class="text-xs text-[#89837B]">Unit</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Perlu Perawatan -->
+<div class="bg-[#FFFFFF] rounded-xl p-3.5 border border-[#E5E0D9] shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1.5">
+<div class="w-7 h-7 rounded-lg bg-[#FBF1DD] flex items-center justify-center text-[#8A5A13]">
+<span class="material-symbols-outlined text-[18px]">build_circle</span>
+</div>
+<span class="text-[10px] font-semibold text-[#8A5A13] bg-[#FBF1DD] border border-[#F0DDAF] px-2 py-0.5 rounded-full">
+            10.2%
+          </span>
+</div>
+<div>
+<span class="text-[11px] text-[#89837B] font-medium block">Perlu Perawatan</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="text-xl font-bold text-[#8A5A13]">86</span>
+<span class="text-xs text-[#89837B]">Unit</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 4. SEARCH BAR & QUICK FILTER PILLS -->
+<div class="space-y-2.5">
+<!-- Search Input Field -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#89837B] text-[20px]">search</span>
+<input class="w-full bg-[#FFFFFF] border border-[#E5E0D9] rounded-xl pl-10 pr-4 py-2.5 text-xs text-[#292929] placeholder:text-[#89837B] shadow-sm focus:outline-none focus:ring-1 focus:ring-[#76563d]" placeholder="Cari kode barang atau nama sarpras..." type="text"/>
+</div>
+<!-- Quick Filter Pills -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 py-0.5">
+<button class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#76563D] text-white shadow-sm shrink-0" type="button">
+          Semua (846)
+        </button>
+<button class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#FFFFFF] border border-[#E5E0D9] text-[#69645E] hover:bg-[#F1EFEB] transition-all shadow-sm shrink-0" type="button">
+          Elektronik (312)
+        </button>
+<button class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#FFFFFF] border border-[#E5E0D9] text-[#69645E] hover:bg-[#F1EFEB] transition-all shadow-sm shrink-0" type="button">
+          Furnitur (420)
+        </button>
+<button class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#FFFFFF] border border-[#E5E0D9] text-[#69645E] hover:bg-[#F1EFEB] transition-all shadow-sm shrink-0" type="button">
+          Sanitasi (68)
+        </button>
+<button class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#FFFFFF] border border-[#E5E0D9] text-[#69645E] hover:bg-[#F1EFEB] transition-all shadow-sm shrink-0" type="button">
+          Jaringan (46)
+        </button>
+</div>
+</div>
+<!-- 5. DAFTAR CARD BARANG -->
+<div class="space-y-3 pt-1">
+<!-- Card 1: Proyektor Epson EB-X500 -->
+<div class="bg-[#FFFFFF] rounded-xl p-4 border border-[#E5E0D9] shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-mono text-[11px] font-semibold bg-[#F1EFEB] border border-[#E5E0D9] px-2 py-0.5 rounded text-[#292929]">#BRG-001</span>
+<span class="text-[10px] font-semibold bg-[#76563D]/10 text-[#76563D] px-2 py-0.5 rounded-full">Elektronik</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-semibold text-[#A4433A] bg-[#F8EAE8] border border-[#EED4D1] px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#A4433A]"></span>
+              Rusak
+            </span>
+<span class="text-[10px] font-semibold text-[#356B4D] bg-[#E9F3EC] border border-[#D3E6D9] px-2 py-0.5 rounded-full">
+              Aktif
+            </span>
+</div>
+</div>
+<div>
+<h3 class="text-sm font-bold text-[#292929] leading-tight">Proyektor Epson EB-X500</h3>
+<div class="flex items-start gap-1.5 text-xs text-[#69645E] mt-1.5">
+<span class="material-symbols-outlined text-[16px] text-[#89837B] shrink-0">apartment</span>
+<span class="leading-snug">Gedung A, Lantai 2, Ruang Kelas 201</span>
+</div>
+<div class="flex items-center gap-1.5 text-[11px] text-[#A4433A] bg-[#F8EAE8] rounded-lg px-2.5 py-1.5 mt-2">
+<span class="material-symbols-outlined text-[14px]">info</span>
+<span>Lampu indikator merah (Mati Total)</span>
+</div>
+</div>
+<div class="pt-2 border-t border-[#F1EFEB] flex items-center justify-between text-[11px]">
+<span class="text-[#89837B]">Oleh: Bambang Sudarsono, S.T.</span>
+<button class="text-[#76563D] font-semibold flex items-center gap-0.5 hover:underline active:scale-95 transition-all" type="button">
+<span>Lihat Detail Inventaris</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 2: AC Daikin 2PK Inverter -->
+<div class="bg-[#FFFFFF] rounded-xl p-4 border border-[#E5E0D9] shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-mono text-[11px] font-semibold bg-[#F1EFEB] border border-[#E5E0D9] px-2 py-0.5 rounded text-[#292929]">#AC-0102</span>
+<span class="text-[10px] font-semibold bg-[#76563D]/10 text-[#76563D] px-2 py-0.5 rounded-full">Elektronik</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-semibold text-[#A4433A] bg-[#F8EAE8] border border-[#EED4D1] px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#A4433A]"></span>
+              Rusak
+            </span>
+<span class="text-[10px] font-semibold text-[#356B4D] bg-[#E9F3EC] border border-[#D3E6D9] px-2 py-0.5 rounded-full">
+              Aktif
+            </span>
+</div>
+</div>
+<div>
+<h3 class="text-sm font-bold text-[#292929] leading-tight">AC Daikin 2PK Inverter</h3>
+<div class="flex items-start gap-1.5 text-xs text-[#69645E] mt-1.5">
+<span class="material-symbols-outlined text-[16px] text-[#89837B] shrink-0">apartment</span>
+<span class="leading-snug">Gedung B, Lantai 1, Ruang Seminar Utama</span>
+</div>
+</div>
+<div class="pt-2 border-t border-[#F1EFEB] flex items-center justify-between text-[11px]">
+<span class="text-[#89837B]">Oleh: Bambang Sudarsono, S.T.</span>
+<button class="text-[#76563D] font-semibold flex items-center gap-0.5 hover:underline active:scale-95 transition-all" type="button">
+<span>Lihat Detail Inventaris</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 3: PC Desktop Dell OptiPlex -->
+<div class="bg-[#FFFFFF] rounded-xl p-4 border border-[#E5E0D9] shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-mono text-[11px] font-semibold bg-[#F1EFEB] border border-[#E5E0D9] px-2 py-0.5 rounded text-[#292929]">#KOM-042</span>
+<span class="text-[10px] font-semibold bg-[#76563D]/10 text-[#76563D] px-2 py-0.5 rounded-full">Elektronik</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-semibold text-[#8A5A13] bg-[#FBF1DD] border border-[#F0DDAF] px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#8A5A13]"></span>
+              Perlu Perawatan
+            </span>
+<span class="text-[10px] font-semibold text-[#356B4D] bg-[#E9F3EC] border border-[#D3E6D9] px-2 py-0.5 rounded-full">
+              Aktif
+            </span>
+</div>
+</div>
+<div>
+<h3 class="text-sm font-bold text-[#292929] leading-tight">PC Desktop Dell OptiPlex</h3>
+<div class="flex items-start gap-1.5 text-xs text-[#69645E] mt-1.5">
+<span class="material-symbols-outlined text-[16px] text-[#89837B] shrink-0">apartment</span>
+<span class="leading-snug">Gedung A, Lantai 1, Lab Komputer</span>
+</div>
+</div>
+<div class="pt-2 border-t border-[#F1EFEB] flex items-center justify-between text-[11px]">
+<span class="text-[#89837B]">Oleh: Bambang Sudarsono, S.T.</span>
+<button class="text-[#76563D] font-semibold flex items-center gap-0.5 hover:underline active:scale-95 transition-all" type="button">
+<span>Lihat Detail Inventaris</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 4: Kursi Kuliah Futura -->
+<div class="bg-[#FFFFFF] rounded-xl p-4 border border-[#E5E0D9] shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-mono text-[11px] font-semibold bg-[#F1EFEB] border border-[#E5E0D9] px-2 py-0.5 rounded text-[#292929]">#MEJA-019</span>
+<span class="text-[10px] font-semibold bg-[#76563D]/10 text-[#76563D] px-2 py-0.5 rounded-full">Furnitur</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-semibold text-[#356B4D] bg-[#E9F3EC] border border-[#D3E6D9] px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#356B4D]"></span>
+              Baik
+            </span>
+<span class="text-[10px] font-semibold text-[#356B4D] bg-[#E9F3EC] border border-[#D3E6D9] px-2 py-0.5 rounded-full">
+              Aktif
+            </span>
+</div>
+</div>
+<div>
+<h3 class="text-sm font-bold text-[#292929] leading-tight">Kursi Kuliah Futura</h3>
+<div class="flex items-start gap-1.5 text-xs text-[#69645E] mt-1.5">
+<span class="material-symbols-outlined text-[16px] text-[#89837B] shrink-0">apartment</span>
+<span class="leading-snug">Gedung C, Lantai 3, Ruang Teater</span>
+</div>
+</div>
+<div class="pt-2 border-t border-[#F1EFEB] flex items-center justify-between text-[11px]">
+<span class="text-[#89837B]">Oleh: Bambang Sudarsono, S.T.</span>
+<button class="text-[#76563D] font-semibold flex items-center gap-0.5 hover:underline active:scale-95 transition-all" type="button">
+<span>Lihat Detail Inventaris</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 6. PAGINATION (SCREEN_32 Standard) -->
+<div class="bg-[#FFFFFF] rounded-xl p-3 border border-[#E5E0D9] shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+<span class="text-[#89837B] text-[11px]">Menampilkan 1 - 4 dari 846 Sarpras</span>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1.5 rounded-lg bg-[#F1EFEB] text-[#89837B] opacity-50 cursor-not-allowed flex items-center gap-1 text-xs" disabled="" type="button">
+<span class="material-symbols-outlined text-[14px]">chevron_left</span>
+<span>Sebelumnya</span>
+</button>
+<span class="w-7 h-7 rounded-lg bg-[#5c3f28] text-white flex items-center justify-center font-bold text-xs">1</span>
+<span class="w-7 h-7 rounded-lg text-[#69645E] flex items-center justify-center hover:bg-[#F1EFEB] text-xs">2</span>
+<span class="text-[#89837B] px-1 text-xs">...</span>
+<span class="w-7 h-7 rounded-lg text-[#69645E] flex items-center justify-center hover:bg-[#F1EFEB] text-xs">85</span>
+<button class="px-2.5 py-1.5 rounded-lg bg-[#F1EFEB] text-[#292929] hover:bg-[#E5E0D9] transition-all flex items-center gap-1 text-xs font-medium" type="button">
+<span>Berikutnya</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+ 7. FIXED BOTTOM TAB NAVIGATION (Identik persis SCREEN_32) 
+<nav class="fixed bottom-0 left-0 right-0 z-50 bg-[#FFFFFF] border-t border-[#E5E0D9] px-2 py-2 pb-safe shadow-[0_-2px_10px_rgba(0,0,0,0.04)]">
+<div class="flex justify-around items-center max-w-lg mx-auto w-full">
+<!-- 1. Beranda -->
+<a class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[#89837B] hover:text-[#292929] transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-[10px] font-medium leading-tight">Beranda</span>
+</a>
+<!-- 2. Laporan -->
+<a class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[#89837B] hover:text-[#292929] transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment_late</span>
+<span class="text-[10px] font-medium leading-tight">Laporan</span>
+</a>
+<!-- 3. Sarpras [AKTIF: cokelat #76563D] -->
+<a aria-current="page" class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[#76563D] font-bold transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] font-bold">inventory_2</span>
+<span class="text-[10px] leading-tight">Sarpras</span>
+</a>
+<!-- 4. Master -->
+<a class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[#89837B] hover:text-[#292929] transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">category</span>
+<span class="text-[10px] font-medium leading-tight">Master</span>
+</a>
+<!-- 5. Profil -->
+<a class="flex-1 min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[#89837B] hover:text-[#292929] transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+<span class="text-[10px] font-medium leading-tight">Profil</span>
+</a>
+</div>
+</nav>
+</div>
+</div>
+</body>
+</html>
