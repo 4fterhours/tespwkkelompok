@@ -103,3 +103,43 @@
   .index-wrap { padding: 28px 16px 56px; }
   .index-title { font-size: 24px; }
 }
+
+/* ---------------------------------------------------------------------------
+   Penilaian kualitas barang (skala 1-5) — atribut tersendiri, terpisah dari
+   kondisi barang (Baik / Rusak / Perlu Perawatan). Dipakai oleh halaman
+   Data Barang, Daftar Fasilitas, Detail Laporan, Tambah/Edit Barang.
+   --------------------------------------------------------------------------- */
+.quality-rating { display: inline-flex; align-items: center; gap: .375rem; white-space: nowrap; }
+.quality-stars { display: inline-flex; gap: 1px; }
+.quality-star {
+  font-size: 16px; line-height: 1; color: #CFC8BC;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.quality-star.is-filled {
+  color: #B7791F;
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.quality-label { font-size: .8125rem; font-weight: 600; color: var(--color-text-secondary, #69645E); }
+
+.quality-input { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .5rem; }
+.quality-legend { font-size: .875rem; font-weight: 600; color: var(--color-on-surface, #1b1c1c); }
+.quality-options { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
+.quality-option {
+  display: flex; flex-direction: column; align-items: center; gap: .25rem;
+  padding: .625rem .25rem; border: 1px solid var(--color-border, #E5E0D9);
+  border-radius: .75rem; background: var(--color-surface, #FFFFFF);
+  cursor: pointer; text-align: center;
+  transition: border-color .15s ease, background .15s ease;
+}
+.quality-option:hover { border-color: var(--color-primary-container, #76563D); }
+.quality-option.is-selected {
+  border-color: var(--color-primary-container, #76563D);
+  background: var(--color-surface-muted, #F1EFEB);
+}
+.quality-option-stars { display: inline-flex; gap: 1px; }
+.quality-option-label { font-size: .75rem; font-weight: 600; color: var(--color-text-secondary, #69645E); }
+.quality-current-line { font-size: .8125rem; color: var(--color-text-muted, #89837B); }
+.quality-current-line strong { color: var(--color-on-surface, #1b1c1c); }
+@media (max-width: 480px) {
+  .quality-options { grid-template-columns: repeat(3, 1fr); }
+}

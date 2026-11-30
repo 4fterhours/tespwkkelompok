@@ -1,16 +1,17 @@
 <!DOCTYPE html>
+
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Data Barang — SIPERUSAK Admin — Sistem Pelaporan Kerusakan Fasilitas Kampus">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Data Barang — SIPERUSAK Admin — Sistem Pelaporan Kerusakan Fasilitas Kampus" name="description"/>
 <title>Data Barang — SIPERUSAK Admin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/variables.css"><link rel="stylesheet" href="../../css/global.css"><link rel="stylesheet" href="../../css/components.css"><link rel="stylesheet" href="../../css/pages/a-data-barang-desktop.css"><link rel="stylesheet" href="../../css/pages/a-data-barang-mobile.css">
-<script src="../../js/main.js" defer></script><script src="../../js/navigation.js" defer></script><script src="../../js/pages/a-data-barang.js" defer></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+<link href="../../css/variables.css" rel="stylesheet"/><link href="../../css/global.css" rel="stylesheet"/><link href="../../css/components.css" rel="stylesheet"/><link href="../../css/pages/a-data-barang-desktop.css" rel="stylesheet"/><link href="../../css/pages/a-data-barang-mobile.css" rel="stylesheet"/>
+<script defer="" src="../../js/main.js"></script><script defer="" src="../../js/navigation.js"></script><script defer="" src="../../js/pages/a-data-barang.js"></script>
 </head>
 <body>
 <div class="layout-variant layout-variant--desktop" data-source-design="46_data_barang_desktop">
@@ -29,9 +30,7 @@
 <span class="text-text-muted font-caption text-caption">SIMBADA Kampus Terintegrasi</span>
 </div>
 <h1 class="font-display text-display text-on-surface">Data Barang</h1>
-<p class="font-body-md text-body-md text-text-secondary max-w-2xl">
-        Lihat dan pantau seluruh data fasilitas yang terdaftar dalam sistem SIPERUSAK. Seluruh penambahan, perbaikan, dan mutasi aset dilakukan eksklusif oleh Unit Pelaksana Sarpras.
-      </p>
+<p class="font-body-md text-body-md text-text-secondary max-w-2xl">Data fasilitas dari Petugas.</p>
 </div>
 <!-- Action Bar (Read-only compliant: Export & Print Only) -->
 <div class="flex items-center gap-space-sm z-10 shrink-0">
@@ -196,7 +195,7 @@
 <div class="flex items-center gap-space-sm">
 <span class="material-symbols-outlined text-[18px] text-primary">lock_clock</span>
 <span class="font-body-strong text-body-strong text-on-surface">Data Inventaris Resmi Sarana &amp; Prasarana</span>
-<span class="text-caption font-caption text-text-muted hidden sm:inline">(Hak akses edit dan penghapusan hanya dialokasikan untuk Operator Teknis Sarpras)</span>
+
 </div>
 <span class="font-label-sm text-caption px-2 py-0.5 rounded bg-surface text-text-secondary shadow-sm">
         Realtime Sync 14:02 WIB
@@ -212,14 +211,14 @@
 <th class="px-space-md py-space-sm font-semibold">Jenis Fasilitas</th>
 <th class="px-space-md py-space-sm font-semibold">Kategori</th>
 <th class="px-space-md py-space-sm font-semibold">Lokasi Ruang</th>
-<th class="px-space-md py-space-sm font-semibold text-center">Kondisi</th>
+<th class="px-space-md py-space-sm font-semibold text-center">Kondisi</th><th>Kualitas</th>
 <th class="px-space-md py-space-sm font-semibold text-center">Status</th>
 <th class="px-space-lg py-space-sm font-semibold">Petugas Penginput</th>
 </tr>
 </thead>
 <tbody class="divide-none" id="tableBody">
 <!-- Row 1 -->
-<tr class="h-[56px] hover:bg-canvas transition-colors group">
+<tr class="h-[56px] hover:bg-canvas transition-colors group" data-kualitas="4">
 <td class="px-space-lg py-space-sm font-mono font-bold text-primary text-body-strong whitespace-nowrap">
               BRG-001
             </td>
@@ -246,7 +245,7 @@
 <span class="w-1.5 h-1.5 rounded-full bg-status-completed-text"></span>
                 Baik
               </span>
-</td>
+</td><td class="px-space-md py-space-sm text-center whitespace-nowrap"><span aria-label="Kualitas 4 dari 5: Baik" class="quality-rating" data-quality="4" role="img"><span aria-hidden="true" class="quality-stars"><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star">star</span></span><span class="quality-label">4 · Baik</span></span></td>
 <td class="px-space-md py-space-sm text-center whitespace-nowrap">
 <span class="inline-block px-2 py-0.5 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
                 Aktif
@@ -260,7 +259,7 @@
 </td>
 </tr>
 <!-- Row 2 -->
-<tr class="h-[56px] hover:bg-canvas transition-colors bg-surface-container-lowest">
+<tr class="h-[56px] hover:bg-canvas transition-colors bg-surface-container-lowest" data-kualitas="2">
 <td class="px-space-lg py-space-sm font-mono font-bold text-primary text-body-strong whitespace-nowrap">
               AC-0102
             </td>
@@ -287,7 +286,7 @@
 <span class="w-1.5 h-1.5 rounded-full bg-status-error-text"></span>
                 Rusak
               </span>
-</td>
+</td><td class="px-space-md py-space-sm text-center whitespace-nowrap"><span aria-label="Kualitas 2 dari 5: Kurang" class="quality-rating" data-quality="2" role="img"><span aria-hidden="true" class="quality-stars"><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star">star</span><span class="material-symbols-outlined quality-star">star</span><span class="material-symbols-outlined quality-star">star</span></span><span class="quality-label">2 · Kurang</span></span></td>
 <td class="px-space-md py-space-sm text-center whitespace-nowrap">
 <span class="inline-block px-2 py-0.5 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
                 Aktif
@@ -301,7 +300,7 @@
 </td>
 </tr>
 <!-- Row 3 -->
-<tr class="h-[56px] hover:bg-canvas transition-colors">
+<tr class="h-[56px] hover:bg-canvas transition-colors" data-kualitas="3">
 <td class="px-space-lg py-space-sm font-mono font-bold text-primary text-body-strong whitespace-nowrap">
               KOMP-042
             </td>
@@ -328,7 +327,7 @@
 <span class="w-1.5 h-1.5 rounded-full bg-status-waiting-text"></span>
                 Perlu Perawatan
               </span>
-</td>
+</td><td class="px-space-md py-space-sm text-center whitespace-nowrap"><span aria-label="Kualitas 3 dari 5: Cukup" class="quality-rating" data-quality="3" role="img"><span aria-hidden="true" class="quality-stars"><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star">star</span><span class="material-symbols-outlined quality-star">star</span></span><span class="quality-label">3 · Cukup</span></span></td>
 <td class="px-space-md py-space-sm text-center whitespace-nowrap">
 <span class="inline-block px-2 py-0.5 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
                 Aktif
@@ -342,7 +341,7 @@
 </td>
 </tr>
 <!-- Row 4 -->
-<tr class="h-[56px] hover:bg-canvas transition-colors bg-surface-container-lowest">
+<tr class="h-[56px] hover:bg-canvas transition-colors bg-surface-container-lowest" data-kualitas="5">
 <td class="px-space-lg py-space-sm font-mono font-bold text-primary text-body-strong whitespace-nowrap">
               MEJA-019
             </td>
@@ -369,7 +368,7 @@
 <span class="w-1.5 h-1.5 rounded-full bg-status-completed-text"></span>
                 Baik
               </span>
-</td>
+</td><td class="px-space-md py-space-sm text-center whitespace-nowrap"><span aria-label="Kualitas 5 dari 5: Sangat Baik" class="quality-rating" data-quality="5" role="img"><span aria-hidden="true" class="quality-stars"><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span></span><span class="quality-label">5 · Sangat Baik</span></span></td>
 <td class="px-space-md py-space-sm text-center whitespace-nowrap">
 <span class="inline-block px-2 py-0.5 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
                 Aktif
@@ -383,7 +382,7 @@
 </td>
 </tr>
 <!-- Row 5 -->
-<tr class="h-[56px] hover:bg-canvas transition-colors">
+<tr class="h-[56px] hover:bg-canvas transition-colors" data-kualitas="4">
 <td class="px-space-lg py-space-sm font-mono font-bold text-primary text-body-strong whitespace-nowrap">
               ROUT-008
             </td>
@@ -410,7 +409,7 @@
 <span class="w-1.5 h-1.5 rounded-full bg-status-completed-text"></span>
                 Baik
               </span>
-</td>
+</td><td class="px-space-md py-space-sm text-center whitespace-nowrap"><span aria-label="Kualitas 4 dari 5: Baik" class="quality-rating" data-quality="4" role="img"><span aria-hidden="true" class="quality-stars"><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star">star</span></span><span class="quality-label">4 · Baik</span></span></td>
 <td class="px-space-md py-space-sm text-center whitespace-nowrap">
 <span class="inline-block px-2 py-0.5 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
                 Aktif
@@ -424,7 +423,7 @@
 </td>
 </tr>
 <!-- Row 6 -->
-<tr class="h-[56px] hover:bg-canvas transition-colors bg-surface-container-lowest">
+<tr class="h-[56px] hover:bg-canvas transition-colors bg-surface-container-lowest" data-kualitas="3">
 <td class="px-space-lg py-space-sm font-mono font-bold text-primary text-body-strong whitespace-nowrap">
               SAN-045
             </td>
@@ -451,7 +450,7 @@
 <span class="w-1.5 h-1.5 rounded-full bg-status-waiting-text"></span>
                 Perlu Perawatan
               </span>
-</td>
+</td><td class="px-space-md py-space-sm text-center whitespace-nowrap"><span aria-label="Kualitas 3 dari 5: Cukup" class="quality-rating" data-quality="3" role="img"><span aria-hidden="true" class="quality-stars"><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star">star</span><span class="material-symbols-outlined quality-star">star</span></span><span class="quality-label">3 · Cukup</span></span></td>
 <td class="px-space-md py-space-sm text-center whitespace-nowrap">
 <span class="inline-block px-2 py-0.5 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
                 Aktif
@@ -465,7 +464,7 @@
 </td>
 </tr>
 <!-- Row 7 -->
-<tr class="h-[56px] hover:bg-canvas transition-colors">
+<tr class="h-[56px] hover:bg-canvas transition-colors" data-kualitas="5">
 <td class="px-space-lg py-space-sm font-mono font-bold text-primary text-body-strong whitespace-nowrap">
               BRG-189
             </td>
@@ -492,7 +491,7 @@
 <span class="w-1.5 h-1.5 rounded-full bg-status-completed-text"></span>
                 Baik
               </span>
-</td>
+</td><td class="px-space-md py-space-sm text-center whitespace-nowrap"><span aria-label="Kualitas 5 dari 5: Sangat Baik" class="quality-rating" data-quality="5" role="img"><span aria-hidden="true" class="quality-stars"><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span></span><span class="quality-label">5 · Sangat Baik</span></span></td>
 <td class="px-space-md py-space-sm text-center whitespace-nowrap">
 <span class="inline-block px-2 py-0.5 rounded-full bg-status-completed-bg text-status-completed-text font-label-sm text-caption">
                 Aktif
@@ -506,7 +505,7 @@
 </td>
 </tr>
 <!-- Row 8 (Nonaktif) -->
-<tr class="h-[56px] hover:bg-canvas transition-colors bg-surface-container-lowest opacity-80">
+<tr class="h-[56px] hover:bg-canvas transition-colors bg-surface-container-lowest opacity-80" data-kualitas="1">
 <td class="px-space-lg py-space-sm font-mono font-bold text-text-muted text-body-strong whitespace-nowrap">
               PRN-005
             </td>
@@ -533,7 +532,7 @@
 <span class="w-1.5 h-1.5 rounded-full bg-status-error-text"></span>
                 Rusak
               </span>
-</td>
+</td><td class="px-space-md py-space-sm text-center whitespace-nowrap"><span aria-label="Kualitas 1 dari 5: Buruk" class="quality-rating" data-quality="1" role="img"><span aria-hidden="true" class="quality-stars"><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star">star</span><span class="material-symbols-outlined quality-star">star</span><span class="material-symbols-outlined quality-star">star</span><span class="material-symbols-outlined quality-star">star</span></span><span class="quality-label">1 · Buruk</span></span></td>
 <td class="px-space-md py-space-sm text-center whitespace-nowrap">
 <span class="inline-block px-2 py-0.5 rounded-full bg-surface-muted text-text-muted font-label-sm text-caption">
                 Nonaktif
@@ -555,7 +554,7 @@
 <span class="material-symbols-outlined text-[28px]">search_off</span>
 </div>
 <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Barang Tidak Ditemukan</h3>
-<p class="font-body-md text-body-md text-text-muted max-w-sm mt-1">Coba sesuaikan kata kunci pencarian atau bersihkan penyaring untuk melihat data barang lainnya.</p>
+<p class="font-body-md text-body-md text-text-muted max-w-sm mt-1">Tidak ada hasil. Ubah pencarian atau filter.</p>
 <button class="mt-4 px-4 py-2 bg-primary-container text-on-primary rounded-lg font-body-strong text-body-strong" onclick="resetFilters()" type="button">Reset Filter</button>
 </div>
 <!-- Pagination Controls -->
@@ -588,9 +587,7 @@
 </div>
 <div class="flex flex-col">
 <span class="font-body-strong text-body-strong text-on-surface">Prosedur Pemisahan Wewenang (Segregation of Duties)</span>
-<span class="font-caption text-caption text-text-secondary">
-          Berdasarkan SOP Pengelolaan Aset Kampus No. 28/SK-SARPRAS/2024, administrator sistem memiliki hak <strong>Pemantauan Total</strong> tanpa izin mutasi langsung untuk menjamin integritas catatan audit internal SIMBADA.
-        </span>
+
 </div>
 </div>
 <div class="flex items-center gap-space-xs text-text-muted font-caption text-caption shrink-0">
@@ -651,7 +648,7 @@
 <!-- Badge Read-Only -->
 <div class="flex items-center gap-2 bg-[#F1EFEB] border border-[#E5E0D9] rounded-lg px-3 py-2 text-[11px] text-[#69645E]">
 <span class="material-symbols-outlined text-[16px] text-[#5c3f28] shrink-0">lock</span>
-<span><strong class="text-[#292929] font-medium">Mode Read-Only:</strong> Pengelolaan data barang merupakan kewenangan Petugas Sarpras.</span>
+
 </div>
 </div>
 <!-- 3. RINGKASAN METRIK KONDISI BARANG (Grid 2 Kolom) -->
@@ -785,7 +782,7 @@
 <span>Lampu indikator merah (Mati Total)</span>
 </div>
 </div>
-<div class="pt-2 border-t border-[#F1EFEB] flex items-center justify-between text-[11px]">
+<div class="flex items-center gap-1.5 text-[11px]"><span class="text-[#89837B]">Kualitas:</span><span aria-label="Kualitas 4 dari 5: Baik" class="quality-rating" data-quality="4" role="img"><span aria-hidden="true" class="quality-stars"><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star">star</span></span><span class="quality-label">4 · Baik</span></span></div><div class="pt-2 border-t border-[#F1EFEB] flex items-center justify-between text-[11px]">
 <span class="text-[#89837B]">Oleh: Bambang Sudarsono, S.T.</span>
 <button class="text-[#76563D] font-semibold flex items-center gap-0.5 hover:underline active:scale-95 transition-all" type="button">
 <span>Lihat Detail Inventaris</span>
@@ -817,7 +814,7 @@
 <span class="leading-snug">Gedung B, Lantai 1, Ruang Seminar Utama</span>
 </div>
 </div>
-<div class="pt-2 border-t border-[#F1EFEB] flex items-center justify-between text-[11px]">
+<div class="flex items-center gap-1.5 text-[11px]"><span class="text-[#89837B]">Kualitas:</span><span aria-label="Kualitas 2 dari 5: Kurang" class="quality-rating" data-quality="2" role="img"><span aria-hidden="true" class="quality-stars"><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star">star</span><span class="material-symbols-outlined quality-star">star</span><span class="material-symbols-outlined quality-star">star</span></span><span class="quality-label">2 · Kurang</span></span></div><div class="pt-2 border-t border-[#F1EFEB] flex items-center justify-between text-[11px]">
 <span class="text-[#89837B]">Oleh: Bambang Sudarsono, S.T.</span>
 <button class="text-[#76563D] font-semibold flex items-center gap-0.5 hover:underline active:scale-95 transition-all" type="button">
 <span>Lihat Detail Inventaris</span>
@@ -849,7 +846,7 @@
 <span class="leading-snug">Gedung A, Lantai 1, Lab Komputer</span>
 </div>
 </div>
-<div class="pt-2 border-t border-[#F1EFEB] flex items-center justify-between text-[11px]">
+<div class="flex items-center gap-1.5 text-[11px]"><span class="text-[#89837B]">Kualitas:</span><span aria-label="Kualitas 3 dari 5: Cukup" class="quality-rating" data-quality="3" role="img"><span aria-hidden="true" class="quality-stars"><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star">star</span><span class="material-symbols-outlined quality-star">star</span></span><span class="quality-label">3 · Cukup</span></span></div><div class="pt-2 border-t border-[#F1EFEB] flex items-center justify-between text-[11px]">
 <span class="text-[#89837B]">Oleh: Bambang Sudarsono, S.T.</span>
 <button class="text-[#76563D] font-semibold flex items-center gap-0.5 hover:underline active:scale-95 transition-all" type="button">
 <span>Lihat Detail Inventaris</span>
@@ -881,7 +878,7 @@
 <span class="leading-snug">Gedung C, Lantai 3, Ruang Teater</span>
 </div>
 </div>
-<div class="pt-2 border-t border-[#F1EFEB] flex items-center justify-between text-[11px]">
+<div class="flex items-center gap-1.5 text-[11px]"><span class="text-[#89837B]">Kualitas:</span><span aria-label="Kualitas 5 dari 5: Sangat Baik" class="quality-rating" data-quality="5" role="img"><span aria-hidden="true" class="quality-stars"><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span><span class="material-symbols-outlined quality-star is-filled">star</span></span><span class="quality-label">5 · Sangat Baik</span></span></div><div class="pt-2 border-t border-[#F1EFEB] flex items-center justify-between text-[11px]">
 <span class="text-[#89837B]">Oleh: Bambang Sudarsono, S.T.</span>
 <button class="text-[#76563D] font-semibold flex items-center gap-0.5 hover:underline active:scale-95 transition-all" type="button">
 <span>Lihat Detail Inventaris</span>

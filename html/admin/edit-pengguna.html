@@ -1,16 +1,17 @@
 <!DOCTYPE html>
+
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Edit Pengguna — SIPERUSAK — Sistem Pelaporan Kerusakan Fasilitas Kampus">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Edit Pengguna — SIPERUSAK — Sistem Pelaporan Kerusakan Fasilitas Kampus" name="description"/>
 <title>Edit Pengguna — SIPERUSAK</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/variables.css"><link rel="stylesheet" href="../../css/global.css"><link rel="stylesheet" href="../../css/components.css"><link rel="stylesheet" href="../../css/pages/a-edit-pengguna-desktop.css"><link rel="stylesheet" href="../../css/pages/a-edit-pengguna-mobile.css">
-<script src="../../js/main.js" defer></script><script src="../../js/navigation.js" defer></script><script src="../../js/pages/a-edit-pengguna.js" defer></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+<link href="../../css/variables.css" rel="stylesheet"/><link href="../../css/global.css" rel="stylesheet"/><link href="../../css/components.css" rel="stylesheet"/><link href="../../css/pages/a-edit-pengguna-desktop.css" rel="stylesheet"/><link href="../../css/pages/a-edit-pengguna-mobile.css" rel="stylesheet"/>
+<script defer="" src="../../js/main.js"></script><script defer="" src="../../js/navigation.js"></script><script defer="" src="../../js/pages/a-edit-pengguna.js"></script>
 </head>
 <body>
 <div class="layout-variant layout-variant--desktop" data-source-design="37_edit_pengguna_desktop">
@@ -30,7 +31,7 @@
 <h1 class="font-display text-display text-on-surface tracking-tight">Edit Pengguna</h1>
 <span class="font-caption text-caption text-text-muted">#USR-2026-0042</span>
 </div>
-<p class="font-body-md text-body-md text-text-secondary mt-1">Perbarui informasi data akun, validasi identitas institusi, dan alokasi hak akses pengguna terdaftar.</p>
+<p class="font-body-md text-body-md text-text-secondary mt-1">Ubah data akun pengguna.</p>
 </div>
 <div class="flex items-center gap-space-sm self-start md:self-auto">
 <a class="inline-flex items-center gap-space-xs h-[42px] px-4 rounded-lg bg-surface text-on-surface border border-border hover:bg-surface-muted transition-colors font-body-strong text-body-strong shadow-sm" href="#">
@@ -182,7 +183,7 @@
 <div class="pt-space-md border-t border-border mb-space-lg">
 <div class="mb-space-md">
 <h4 class="font-headline-sm text-headline-sm text-on-surface">Peran &amp; Otorisasi Sistem</h4>
-<p class="font-caption text-caption text-text-muted">Tentukan tingkat kewenangan tindakan pengguna dalam pelaporan maupun verifikasi logistik.</p>
+
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
 <!-- Pilihan Peran -->
@@ -351,9 +352,7 @@
 <span class="material-symbols-outlined text-[20px]">warning</span>
 <h3 class="font-headline-sm text-headline-sm">Tindakan Restriktif</h3>
 </div>
-<p class="font-caption text-caption text-text-secondary leading-normal mb-space-md">
-          Nonaktifkan akun jika sivitas telah lulus, terkena sanksi akademik, atau terindikasi menyalahgunakan sistem laporan sarpras.
-        </p>
+<p class="font-caption text-caption text-text-secondary leading-normal mb-space-md">Nonaktifkan untuk akun yang sudah tidak aktif.</p>
 <button class="w-full h-[40px] px-4 rounded-lg bg-status-error-bg text-status-error-text border border-status-error-border hover:bg-status-error-text hover:text-on-error transition-all font-body-strong text-body-strong flex items-center justify-center gap-space-xs" onclick="confirmDeactivation()" type="button">
 <span class="material-symbols-outlined text-[18px]">person_off</span>
 <span>Nonaktifkan Akun Ini</span>
@@ -365,9 +364,7 @@
 <span class="material-symbols-outlined text-[18px] text-primary-container">lightbulb</span>
 <span class="font-label-md text-label-md text-on-surface">Tips Administrator</span>
 </div>
-<p class="font-caption text-caption text-text-secondary leading-relaxed">
-          Mengubah peran menjadi <strong>Petugas</strong> akan memberikan akses ke formulir penugasan teknisi dan approval estimasi biaya sarpras.
-        </p>
+
 </div>
 </div>
 </div>
@@ -531,9 +528,7 @@
 </div>
 <div class="flex flex-col min-w-0">
 <h4 class="font-label-md text-label-md text-status-error-text">Zona Tindakan Akun</h4>
-<p class="font-caption text-caption text-on-surface-variant mt-0.5 leading-snug">
-            Menonaktifkan akan mencabut akses pelaporan sarana prasarana serta verifikasi tiket terbuka.
-          </p>
+
 </div>
 </div>
 <button class="mt-space-sm w-full py-2.5 px-3 rounded-lg bg-surface text-status-error-text font-label-sm text-label-sm shadow-sm active:bg-status-error-bg transition-colors flex items-center justify-center gap-2" onclick="m_confirmDeactivation()" type="button">

@@ -134,3 +134,32 @@ Semua halaman juga memakai `css/variables.css`, `css/global.css`, `css/component
 - Sebagai kelanjutan PRD (Tahap 2), file dapat diganti `.php` tanpa mengubah struktur folder, nama kelas, atau path aset.
 - Keduanya desktop dan mobile hadir dalam satu file dan dibedakan pada breakpoint 768px; tombol, kartu, tabel, dan timeline dari kedua versi tetap tersimpan di markup. Ini juga berlaku untuk desain tambahan Daftar Laporan Petugas.
 - Tombol **Lihat Detail** di desain tambahan mengarah ke `html/petugas/detail-laporan.html` (halaman Petugas), bukan ke halaman Admin.
+
+## Revisi frontend — penilaian kualitas & UI minimalis (2026-11-26)
+
+Revisi ini mempertahankan struktur 32 halaman, pembagian role, navigasi, komponen, dan pola desktop/mobile hasil konversi Stitch. Tidak ada halaman Detail Barang terpisah; informasi kualitas ditampilkan pada daftar barang/fasilitas dan bagian fasilitas di Detail Laporan.
+
+### Atribut kualitas barang
+
+- Skala dummy konsisten: **5 Sangat Baik, 4 Baik, 3 Cukup, 2 Kurang, 1 Buruk**. Tampilan memakai bintang terisi + nilai dan label.
+- Kolom/row Kualitas ditambahkan pada daftar Petugas dan Admin; Mahasiswa melihatnya di Daftar Fasilitas. Detail Laporan Petugas, Admin, dan Mahasiswa menampilkan kualitas fasilitas terkait.
+- Form Tambah/Edit Barang menyediakan radio 1–5, nilai awal 3 (Tambah) dan 2 (Edit), label pilihan aktif, serta sinkronisasi nilai desktop/mobile.
+- Kualitas tetap terpisah dari Kondisi (Baik, Rusak, Perlu Perawatan); tidak ada database/backend.
+- Implementasi bersama: `js/quality.js` dan gaya di `css/components.css`.
+
+### Penyederhanaan UI
+
+Audit ulang mencakup seluruh halaman Beranda/auth, Dashboard ketiga role, Data Barang, Daftar/Detail Laporan, Profil, serta halaman admin pengelolaan lain. Teks instruksi/deskripsi panjang, catatan tata kelola berulang, subtitle yang mengulang judul, dan label berlebihan dipangkas atau diringkas; informasi operasional penting tetap dipertahankan.
+
+Halaman yang menerima penyederhanaan teks: `html/beranda.html`, `html/login.html`, `html/login-institutional.html`, `html/registrasi.html`, seluruh 6 halaman `html/mahasiswa/`, seluruh 7 halaman `html/petugas/`, dan seluruh 15 halaman `html/admin/` (32 halaman total).
+
+### Perubahan file dan validasi
+
+- HTML: 32 halaman di `html/` untuk teks minimalis; delapan halaman terkait item/laporan juga memuat kolom, rating, atau pilihan kualitas.
+- CSS: `css/components.css` menambahkan gaya rating bintang dan pilihan kualitas.
+- JavaScript: `js/quality.js` baru; halaman Tambah/Edit Barang memuat skrip tersebut.
+- Dokumen sumber `README.md`, `PRD.md`, `design.md`, dan `design(1).md` tidak diubah. Tidak ada halaman Detail Barang khusus.
+- Validasi statis: 33 dokumen HTML (termasuk root), 60 CSS, 29 JS; pemeriksaan sintaks JS, referensi aset lokal, ID duplikat, dan batasan CDN/inline lolos.
+- jsdom: 32 halaman, 163 interaksi/handler, tanpa kegagalan. Uji kualitas memverifikasi nilai dan label pada kedua varian form, sinkronisasi desktop/mobile, rating per item, serta kondisi terpisah.
+- Audit navigasi membandingkan seluruh tujuan tautan lokal sebelum/sesudah; tidak ada tujuan berubah. HTTP lokal: 35 URL halaman/aset mengembalikan 200.
+- Responsivitas dipertahankan melalui varian CSS desktop/mobile dan breakpoint proyek (768px), serta kontrol kualitas paralel tersinkronisasi. Uji visual browser/headless tidak dijalankan.
