@@ -510,16 +510,206 @@
     flex-shrink: 0;
   }
 
-  .layout-variant--desktop header.fixed .rounded-full {
+  .layout-variant--desktop header.fixed .user-avatar {
     box-sizing: border-box;
     width: 32px !important;
     height: 32px !important;
     min-width: 32px;
+    border-radius: 50% !important;
+    flex: 0 0 32px;
   }
 
   .layout-variant--desktop header.fixed button {
     min-width: 36px;
     min-height: 36px;
     border-radius: 8px;
+  }
+}
+
+/* P0: adapt the existing six Student dashboard pages to mobile instead of
+   hiding their only layout. The current sidebar becomes an off-canvas drawer. */
+@media (max-width: 767px) {
+  .layout-variant--desktop.dashboard-mobile-adapted {
+    display: block !important;
+    width: 100%;
+    max-width: 100vw;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  .dashboard-mobile-adapted > div {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dashboard-mobile-adapted aside {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 100 !important;
+    display: block !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    padding: 0 !important;
+    overflow: hidden;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .dashboard-mobile-adapted aside::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: rgba(27, 28, 28, .42);
+    opacity: 0;
+    transition: opacity .2s ease;
+    pointer-events: none;
+  }
+
+  .dashboard-mobile-adapted aside > div:first-child {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    width: min(280px, calc(100vw - 48px));
+    height: 100%;
+    padding: 0 !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+    box-shadow: 12px 0 30px rgba(27, 28, 28, .12);
+    transform: translateX(-105%);
+    transition: transform .24s ease;
+  }
+
+  .dashboard-mobile-adapted aside.is-open {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .dashboard-mobile-adapted aside.is-open::before {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .dashboard-mobile-adapted aside.is-open > div:first-child {
+    transform: translateX(0);
+  }
+
+  .dashboard-mobile-adapted aside > div:first-child > div:first-child:has(.dashboard-brand-name) {
+    box-sizing: border-box;
+    height: 64px !important;
+    min-height: 64px;
+    padding: 0 16px !important;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .dashboard-mobile-adapted aside .dashboard-brand-mark {
+    box-sizing: border-box;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px;
+    border-radius: 8px !important;
+  }
+
+  .dashboard-mobile-adapted aside div:has(> nav) {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .dashboard-mobile-adapted aside nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px !important;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+  }
+
+  .dashboard-mobile-adapted aside nav a {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 12px !important;
+    gap: 10px !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    color: var(--color-text-secondary);
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 20px;
+    box-shadow: none !important;
+  }
+
+  .dashboard-mobile-adapted aside nav a > .material-symbols-outlined {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 20px;
+    width: 20px !important;
+    min-width: 20px;
+    font-size: 20px !important;
+    color: currentColor !important;
+  }
+
+  .dashboard-mobile-adapted aside nav a[aria-current="page"] {
+    background: var(--color-surface-muted) !important;
+    color: var(--color-primary) !important;
+    font-weight: 600 !important;
+  }
+
+  .dashboard-mobile-adapted header.fixed {
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 40 !important;
+    height: 64px !important;
+    min-height: 64px;
+    padding: 0 16px !important;
+    background: var(--color-surface) !important;
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: none !important;
+  }
+
+  .dashboard-mobile-adapted header.fixed button[aria-label="Menu Navigasi"] {
+    display: inline-flex !important;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  html.mobile-drawer-open,
+  html.mobile-drawer-open body {
+    overflow: hidden;
+  }
+}
+
+
+@media (max-width: 767px) {
+  .dashboard-mobile-adapted header.fixed > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    gap: 8px;
+  }
+
+  .dashboard-mobile-adapted header.fixed > div:first-child > span:last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dashboard-mobile-adapted header.fixed > div:last-child {
+    flex: 0 0 auto;
   }
 }
