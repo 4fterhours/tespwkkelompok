@@ -304,8 +304,7 @@ final class Auth
 
             $home = ROLE_HOME[(string) $user['nama_role']] ?? '/index.php';
 
-            // Dashboard Petugas/Admin belum tersedia pada fase ini. Jangan
-            // redirect ke halaman yang belum ada (menghindari 404).
+            // Jangan redirect ke halaman yang belum ada (menghindari 404).
             if ($home !== '/index.php' && !is_file(APP_ROOT . $home)) {
                 $home = '/index.php';
             }

@@ -1,6 +1,6 @@
 # Placeholder Script Admin
 
-Folder ini sengaja hanya berisi `README.md` pada **Fase 1**. Antarmuka role **Admin** belum dirancang, sehingga tidak boleh ada file `.js` (maupun `.php`/`.html`) yang dibuat di sini.
+Folder ini disiapkan untuk script khusus halaman Admin pada fase berikutnya. Antarmuka dasar sudah tersedia di `pages/admin/` dan saat ini memakai `assets/js/app.js`.
 
 ## Rencana pengisian (fase implementasi Admin)
 
