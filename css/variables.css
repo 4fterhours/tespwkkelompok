@@ -79,4 +79,14 @@
   --space-xl: 2rem;
   --gutter: 1rem;
   --gutter-desktop: 1.5rem;
+
+  /* Shared dashboard shell tokens (Mahasiswa, Petugas, Admin) */
+  --dashboard-sidebar-width: 260px;
+  --dashboard-topbar-height: 64px;
+  --dashboard-brand-height: 64px;
+  --dashboard-nav-height: 40px;
+  --dashboard-nav-gap: 4px;
+  --dashboard-nav-radius: 8px;
+  --dashboard-control-radius: 8px;
+  --dashboard-card-radius: 12px;
 }

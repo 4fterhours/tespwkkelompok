@@ -134,3 +134,63 @@ Semua halaman juga memakai `css/variables.css`, `css/global.css`, `css/component
 - Sebagai kelanjutan PRD (Tahap 2), file dapat diganti `.php` tanpa mengubah struktur folder, nama kelas, atau path aset.
 - Keduanya desktop dan mobile hadir dalam satu file dan dibedakan pada breakpoint 768px; tombol, kartu, tabel, dan timeline dari kedua versi tetap tersimpan di markup. Ini juga berlaku untuk desain tambahan Daftar Laporan Petugas.
 - Tombol **Lihat Detail** di desain tambahan mengarah ke `html/petugas/detail-laporan.html` (halaman Petugas), bukan ke halaman Admin.
+
+## Revisi frontend — penilaian kualitas & UI minimalis (2026-11-26)
+
+Revisi ini mempertahankan struktur 32 halaman, pembagian role, navigasi, komponen, dan pola desktop/mobile hasil konversi Stitch. Tidak ada halaman Detail Barang terpisah; informasi kualitas ditampilkan pada daftar barang/fasilitas dan bagian fasilitas di Detail Laporan.
+
+### Atribut kualitas barang
+
+- Skala dummy konsisten: **5 Sangat Baik, 4 Baik, 3 Cukup, 2 Kurang, 1 Buruk**. Tampilan memakai bintang terisi + nilai dan label.
+- Kolom/row Kualitas ditambahkan pada daftar Petugas dan Admin; Mahasiswa melihatnya di Daftar Fasilitas. Detail Laporan Petugas, Admin, dan Mahasiswa menampilkan kualitas fasilitas terkait.
+- Form Tambah/Edit Barang menyediakan radio 1–5, nilai awal 3 (Tambah) dan 2 (Edit), label pilihan aktif, serta sinkronisasi nilai desktop/mobile.
+- Kualitas tetap terpisah dari Kondisi (Baik, Rusak, Perlu Perawatan); tidak ada database/backend.
+- Implementasi bersama: `js/quality.js` dan gaya di `css/components.css`.
+
+### Penyederhanaan UI
+
+Audit ulang mencakup seluruh halaman Beranda/auth, Dashboard ketiga role, Data Barang, Daftar/Detail Laporan, Profil, serta halaman admin pengelolaan lain. Teks instruksi/deskripsi panjang, catatan tata kelola berulang, subtitle yang mengulang judul, dan label berlebihan dipangkas atau diringkas; informasi operasional penting tetap dipertahankan.
+
+Halaman yang menerima penyederhanaan teks: `html/beranda.html`, `html/login.html`, `html/login-institutional.html`, `html/registrasi.html`, seluruh 6 halaman `html/mahasiswa/`, seluruh 7 halaman `html/petugas/`, dan seluruh 15 halaman `html/admin/` (32 halaman total).
+
+### Perubahan file dan validasi
+
+- HTML: 32 halaman di `html/` untuk teks minimalis; delapan halaman terkait item/laporan juga memuat kolom, rating, atau pilihan kualitas.
+- CSS: `css/components.css` menambahkan gaya rating bintang dan pilihan kualitas.
+- JavaScript: `js/quality.js` baru; halaman Tambah/Edit Barang memuat skrip tersebut.
+- Dokumen sumber `README.md`, `PRD.md`, `design.md`, dan `design(1).md` tidak diubah. Tidak ada halaman Detail Barang khusus.
+- Validasi statis: 33 dokumen HTML (termasuk root), 60 CSS, 29 JS; pemeriksaan sintaks JS, referensi aset lokal, ID duplikat, dan batasan CDN/inline lolos.
+- jsdom: 32 halaman, 163 interaksi/handler, tanpa kegagalan. Uji kualitas memverifikasi nilai dan label pada kedua varian form, sinkronisasi desktop/mobile, rating per item, serta kondisi terpisah.
+- Audit navigasi membandingkan seluruh tujuan tautan lokal sebelum/sesudah; tidak ada tujuan berubah. HTTP lokal: 35 URL halaman/aset mengembalikan 200.
+- Responsivitas dipertahankan melalui varian CSS desktop/mobile dan breakpoint proyek (768px), serta kontrol kualitas paralel tersinkronisasi. Uji visual browser/headless tidak dijalankan.
+
+## Standardisasi shell dashboard — sidebar, navigasi, topbar (2026-11-26)
+
+### Audit sebelum revisi
+
+Audit meliputi 28 halaman dashboard (Mahasiswa 6, Petugas 7, Admin 15), semua sidebar desktop, variasi mobile yang tersedia, serta topbar dan navigasi aktif. Temuan awal:
+
+| Komponen | Inkonsistensi yang ditemukan |
+|---|---|
+| Lebar sidebar desktop | Mahasiswa 230px; Petugas 256px (`w-64`) dan 260px; Admin 260px. |
+| Brand/logo | Kotak mark 32px, 36px, dan 40px; Mahasiswa memakai ikon gedung sedangkan role lain memakai monogram “S”; padding area brand bervariasi. Tidak ada aset logo SIPERUSAK khusus dalam `assets/images/` (isinya hanya README dan `photo-placeholder.svg`). |
+| Tombol menu | Kombinasi tinggi/padding, gap ikon-teks, radius, font 14–16px, border kiri, shadow, dan warna active berbeda. Jarak menu juga bervariasi. |
+| Topbar | Tinggi memakai 64px, tetapi offset kiri 230/256/260px dan padding horizontal 16/24/32px; dekorasi shadow/blur dan alignment berbeda. |
+| Mobile | Drawer Petugas dan bottom navigation berbeda antar halaman dalam ukuran, bayangan, active state, dan spacing; menu tetap berbeda sesuai role. |
+| Active state | Ada halaman Profil Mahasiswa yang menandai Daftar Fasilitas; link Buat Laporan Mahasiswa belum memiliki `aria-current`. |
+
+### Standar bersama yang diterapkan
+
+- Token baru di `css/variables.css`: sidebar 260px, topbar/brand 64px, item menu 40px, gap menu 4px, radius menu/kontrol 8px, radius kartu 12px.
+- Satu stylesheet bersama `css/components.css` mengatur semua sidebar desktop: lebar dan alignment konten 260px, border sederhana, area brand 64px, mark 36×36px, menu 40px, padding 12px, gap ikon-teks 10px, ikon 20px, font 14px, radius 8px, serta hover/focus/active yang tidak mengubah dimensi.
+- Karena tidak ada file logo resmi, monogram “S” yang sudah dipakai proyek diseragamkan pada area brand Mahasiswa dan drawer mobile Petugas; wordmark dan sublabel juga diseragamkan. Tidak ada aset gambar/ikon alternatif yang dibuat.
+- Semua topbar dashboard memakai tinggi 64px, offset konten 260px, padding horizontal 24px, background dan border standar. Drawer mobile mempertahankan overlay/fungsi, tetapi lebar panel dibatasi dengan standar 280px/85vw.
+- Bottom navigation mobile memperoleh ukuran kontrol dan state aktif/fokus konsisten; menu/hak akses tiap role tidak digabung.
+- Baseline bersama juga merapikan padding tabel, fokus kontrol, radius kartu, tombol, dan shadow dekoratif yang tidak perlu. Input, halaman, role, dummy data, dan logika tetap menggunakan HTML/CSS/JS proyek.
+- Perbaikan active state Mahasiswa dilakukan tanpa mengubah tujuan tautan. Tidak ada tujuan navigasi yang diganti.
+
+### Validasi dan batasan visual
+
+- CSSOM/jsdom memeriksa seluruh 28 halaman desktop dan 178 link sidebar. Nilai computed CSS yang konsisten: lebar sidebar 260px; mark 36×36px; tinggi menu 40px; padding menu 0 12px; jarak ikon-teks 10px; radius 8px; font Plus Jakarta Sans 14px; gap antar menu 4px; topbar 64px dan offset kiri 260px. Setiap halaman memiliki tepat satu link aktif.
+- Audit tetap mencakup konfigurasi responsif proyek (breakpoint 768px), tetapi **screenshot comparison tidak berhasil dijalankan**. Chromium headless dicoba, namun runtime sandbox tidak memiliki `libnspr4.so`, `libnss3.so`, dan `libnssutil3.so`. Karena itu tidak ada klaim verifikasi visual screenshot; ukuran desktop/mobile yang disebut di atas adalah hasil pemeriksaan computed CSS, bukan visual browser.
+- Perubahan fitur rating sebelumnya tetap dipertahankan. Uji statis/jsdom, interaksi, validasi tautan/asset, serta HTTP lokal dijalankan kembali setelah perubahan ini; 36 URL halaman/aset merespons 200.
