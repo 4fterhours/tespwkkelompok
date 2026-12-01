@@ -1,3 +1,10 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/../../app/core/Auth.php';
+
+$currentUser = Auth::guard(['Petugas']);
+?>
 <!doctype html>
 <html lang="id">
 <head>
@@ -9,9 +16,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../../assets/css/style.css">
 </head>
-<body data-page="petugas-detail" data-base="../">
+<body data-page="petugas-detail" data-base="../../">
 <div class="app">
 <aside class="sidebar" id="sidebar" aria-label="Menu utama">
   <div class="brand">
@@ -19,13 +26,13 @@
     <div><div class="brand-name">SIPERUSAK</div><div class="t-caption muted">Petugas</div></div>
   </div>
   <nav style="display:flex;flex-direction:column;gap:4px">
-<a class="nav-item" href="dashboard.html"><span class="material-symbols-rounded " aria-hidden="true">dashboard</span>Dashboard</a>
-<a class="nav-item" href="data-barang.html"><span class="material-symbols-rounded " aria-hidden="true">inventory_2</span>Data Barang</a>
-<a class="nav-item active" href="daftar-laporan.html" aria-current="page"><span class="material-symbols-rounded " aria-hidden="true">assignment</span>Daftar Laporan</a>
-<a class="nav-item" href="profil.html"><span class="material-symbols-rounded " aria-hidden="true">person</span>Profil</a>
+<a class="nav-item" href="dashboard.php"><span class="material-symbols-rounded " aria-hidden="true">dashboard</span>Dashboard</a>
+<a class="nav-item" href="data-barang.php"><span class="material-symbols-rounded " aria-hidden="true">inventory_2</span>Data Barang</a>
+<a class="nav-item active" href="daftar-laporan.php" aria-current="page"><span class="material-symbols-rounded " aria-hidden="true">assignment</span>Daftar Laporan</a>
+<a class="nav-item" href="profil.php"><span class="material-symbols-rounded " aria-hidden="true">person</span>Profil</a>
   </nav>
   <div class="nav-spacer"></div>
-  <a class="nav-item" href="../login.html" data-logout><span class="material-symbols-rounded " aria-hidden="true">logout</span>Keluar</a>
+  <a class="nav-item" href="../auth/logout.php" data-logout><span class="material-symbols-rounded " aria-hidden="true">logout</span>Keluar</a>
 </aside>
 <div class="main">
   <header class="topbar">
@@ -42,7 +49,7 @@
   <main class="content">
     <div class="page-head">
       <div class="titles"><h1 class="t-display-m">LPR-2611-012</h1><p class="secondary">AC Split 2 PK · Gedung A, Ruang 201</p></div>
-      <div class="actions"><span id="head-badge" class="badge menunggu"><i></i>Menunggu</span><a class="btn btn-secondary" href="daftar-laporan.html" ><span class="material-symbols-rounded " aria-hidden="true">arrow_back</span>Kembali</a></div>
+      <div class="actions"><span id="head-badge" class="badge menunggu"><i></i>Menunggu</span><a class="btn btn-secondary" href="daftar-laporan.php" ><span class="material-symbols-rounded " aria-hidden="true">arrow_back</span>Kembali</a></div>
     </div>
 <div class="split wide-side">
 <div class="stack">
@@ -68,6 +75,7 @@
   </main>
 </div>
 </div>
-<script src="../js/app.js"></script>
+<?= Auth::userScript() ?>
+<script src="../../assets/js/app.js"></script>
 </body>
 </html>

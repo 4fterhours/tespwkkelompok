@@ -4,9 +4,9 @@
 
 Aplikasi web untuk melaporkan, memverifikasi, dan memantau penanganan kerusakan fasilitas kampus. Sistem memiliki tiga role: **Mahasiswa**, **Petugas**, dan **Admin**.
 
-Repositori ini sudah berada pada **Fase 2 — Core Backend PHP OOP & Modul Autentikasi**. Frontend statis telah dimigrasikan dari `.html` menjadi `.php`, dan halaman Mahasiswa sudah dilindungi `Auth::guard(['Mahasiswa'])`.
+Repositori ini sudah berada pada **Fase 2 — Core Backend PHP OOP, Modul Autentikasi & Antarmuka Petugas/Admin**. Frontend statis telah dimigrasikan dari `.html` menjadi `.php`, dan halaman Mahasiswa, Petugas, serta Admin sudah dilindungi `Auth::guard(...)` sesuai role.
 
-> **Status Fase 2:** Registrasi mandiri Mahasiswa, single login (redirect otomatis sesuai role), logout, CSRF, serta model PDO untuk master data, fasilitas, dan laporan sudah tersedia. Antarmuka **Petugas** dan **Admin** belum dirancang, sehingga folder terkait hanya berisi `README.md` sebagai placeholder. Data katalog fasilitas pada halaman Mahasiswa masih memakai `assets/js/data/facilities.js` sampai API Fase 3 tersedia.
+> **Status Fase 2:** Registrasi mandiri Mahasiswa, single login (redirect otomatis sesuai role), logout, CSRF, serta model PDO untuk master data, fasilitas, dan laporan sudah tersedia. Antarmuka **Petugas** dan **Admin** sudah dikonversi ke PHP dan dilindungi RBAC. Data katalog fasilitas pada halaman Mahasiswa masih memakai `assets/js/data/facilities.js` sampai API Fase 3 tersedia.
 
 ## Menjalankan Proyek
 
@@ -165,9 +165,9 @@ Tipografi utama: **Plus Jakarta Sans**. Token warna dan font didefinisikan di `a
 ## Rencana Fase
 
 1. **Fase 1 (selesai):** persiapan struktur direktori fullstack, migrasi `.html` → `.php`, dan pembaruan tautan internal.
-2. **Fase 2 (selesai — modul autentikasi):** `database/schema.sql` + `seed.sql`, koneksi PDO, core `Auth`/`Helper`/`Uploader`, model data, `AuthController`, register/login/logout, dan proteksi halaman Mahasiswa.
+2. **Fase 2 (selesai — modul autentikasi & antarmuka role):** `database/schema.sql` + `seed.sql`, koneksi PDO, core `Auth`/`Helper`/`Uploader`, model data, `AuthController`, register/login/logout, proteksi halaman Mahasiswa, serta konversi antarmuka Petugas dan Admin.
 3. **Fase 3 (berikutnya):** endpoint JSON di `api/`, `assets/js/services/api-client.js`, dan penggantian `facilities.js` serta data mock halaman Mahasiswa dengan data backend.
-4. **Fase 4 dan seterusnya:** implementasi antarmuka Petugas, Admin, unggah foto, serta pengujian end-to-end.
+4. **Fase 4 dan seterusnya:** integrasi data backend untuk antarmuka Petugas/Admin, unggah foto, serta pengujian end-to-end.
 
 ## Dokumen
 

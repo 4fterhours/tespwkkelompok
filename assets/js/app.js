@@ -1,10 +1,57 @@
-/* SIPERUSAK - interaksi sisi klien (demo tanpa backend) */
+/* SIPERUSAK - interaksi sisi klien untuk layout PHP */
 (function () {
   "use strict";
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const base = document.body.dataset.base || "";
+
+  /* ---------- Identitas user dari sesi PHP ---------- */
+  const sessionUser =
+    window.CURRENT_USER && typeof window.CURRENT_USER === "object"
+      ? window.CURRENT_USER
+      : null;
+
+  function initialsOf(name) {
+    return String(name || "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((part) => part.charAt(0))
+      .join("")
+      .slice(0, 2)
+      .toUpperCase() || "?";
+  }
+
+  if (sessionUser) {
+    const nama = String(sessionUser.nama || "Pengguna");
+    const nimNip = String(sessionUser.nim_nip || "");
+    const role = String(sessionUser.nama_role || "");
+    const identity = nimNip !== "" ? nimNip : role;
+
+    $$(".user-meta").forEach((meta) => {
+      const nameEl = $(".t-label-md", meta);
+      const metaEl = $(".t-caption", meta);
+      if (nameEl) nameEl.textContent = nama;
+      if (metaEl) metaEl.textContent = identity;
+    });
+
+    $$(".avatar").forEach((avatar) => {
+      avatar.textContent = initialsOf(nama);
+      avatar.setAttribute("title", nama);
+    });
+
+    $$(".sidebar .brand .t-caption").forEach((label) => {
+      if (role !== "") label.textContent = role;
+    });
+
+    $$("[data-user-greeting]").forEach((el) => {
+      const first = nama.split(/\s+/)[0] || nama;
+      el.textContent = el.dataset.userGreeting === "first"
+        ? first
+        : nama;
+    });
+  }
 
   /* ---------- Toast ---------- */
   function toast(message, type) {
@@ -159,48 +206,12 @@
 
   const page = document.body.dataset.page;
 
-  /* ---------- Masuk ---------- */
-  if (page === "login") {
-    const form = $("#login-form");
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      clearErrors(form);
-      const email = form.elements.email, pass = form.elements.password;
-      let ok = true;
-      if (!requireValue(email, "Email kampus wajib diisi.")) ok = false;
-      else if (!/^\S+@\S+\.\S+$/.test(email.value)) { setError(fieldOf(email), "Format email belum benar."); ok = false; }
-      if (!requireValue(pass, "Kata sandi wajib diisi.")) ok = false;
-      else if (pass.value.length < 8) { setError(fieldOf(pass), "Kata sandi minimal 8 karakter."); ok = false; }
-      if (!ok) { toast("Periksa kembali isian Anda.", "error"); return; }
-      const v = email.value.trim().toLowerCase();
-      const target = v.startsWith("admin") ? "admin/dashboard.html" : v.startsWith("petugas") ? "petugas/dashboard.html" : "mahasiswa/dashboard.html";
-      goWithFlash(base + target, "Berhasil masuk. Selamat datang kembali.");
-    });
-  }
-
-  /* ---------- Daftar mahasiswa ---------- */
-  if (page === "register") {
-    const form = $("#register-form");
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      clearErrors(form);
-      const f = form.elements;
-      let ok = true;
-      if (!requireValue(f.nama, "Nama lengkap wajib diisi.")) ok = false;
-      if (!requireValue(f.nim, "NIM wajib diisi.")) ok = false;
-      else if (!/^\d{8,12}$/.test(f.nim.value.trim())) { setError(fieldOf(f.nim), "NIM berupa 8 sampai 12 angka."); ok = false; }
-      if (!requireValue(f.email, "Email mahasiswa wajib diisi.")) ok = false;
-      else if (!/^\S+@\S+\.\S+$/.test(f.email.value)) { setError(fieldOf(f.email), "Format email belum benar."); ok = false; }
-      if (!requireValue(f.telepon, "Nomor telepon wajib diisi.")) ok = false;
-      else if (!/^[0-9+\-\s]{9,16}$/.test(f.telepon.value.trim())) { setError(fieldOf(f.telepon), "Nomor telepon belum benar."); ok = false; }
-      if (!requireValue(f.password, "Kata sandi wajib diisi.")) ok = false;
-      else if (f.password.value.length < 8) { setError(fieldOf(f.password), "Kata sandi minimal 8 karakter."); ok = false; }
-      if (f.konfirmasi.value !== f.password.value) { setError(fieldOf(f.konfirmasi), "Konfirmasi tidak sama dengan kata sandi."); ok = false; }
-      if (!f.aktif.checked) { toast("Centang pernyataan mahasiswa aktif untuk melanjutkan.", "error"); ok = false; }
-      if (!ok) return;
-      goWithFlash(base + "login.html", "Akun berhasil dibuat. Silakan masuk.");
-    });
-  }
+  /*
+   * Form login, register, dan profil sengaja TIDAK ditangani di sini.
+   * Semua form tersebut dikirim sebagai POST biasa ke controller PHP
+   * (AuthController / ProfileController) agar validasi dan CSRF tetap
+   * diproses oleh backend.
+   */
 
   /* ---------- Buat laporan ---------- */
   if (page === "buat-laporan") {
@@ -256,7 +267,7 @@
       if (!barang.value) { setError(fieldOf(barang), "Pilih barang yang rusak."); ok = false; }
       if (form.elements.deskripsi.value.trim().length < 15) { setError(fieldOf(form.elements.deskripsi), "Jelaskan kerusakan minimal 15 karakter."); ok = false; }
       if (!ok) { toast("Lengkapi formulir terlebih dahulu.", "error"); return; }
-      goWithFlash("riwayat.html", "Laporan terkirim. Status awal: Menunggu.");
+      goWithFlash("riwayat-laporan.php", "Laporan terkirim. Status awal: Menunggu.");
     });
   }
 
@@ -274,7 +285,7 @@
       if (!requireValue(f.nama, "Nama barang wajib diisi.")) ok = false;
       if (!f.kondisi.value) { setError(fieldOf(f.kondisi), "Pilih kondisi barang."); ok = false; }
       if (!ok) { toast("Lengkapi formulir terlebih dahulu.", "error"); return; }
-      goWithFlash("data-barang.html", form.dataset.done);
+      goWithFlash("data-barang.php", form.dataset.done);
     });
   }
 
@@ -331,35 +342,15 @@
   }
 
   /* ---------- Profil ---------- */
-  $$("form[data-profile]").forEach((form) => {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      clearErrors(form);
-      let ok = true;
-      $$("[required]", form).forEach((input) => { if (!requireValue(input, "Kolom ini wajib diisi.")) ok = false; });
-      if (!ok) { toast("Lengkapi isian yang wajib.", "error"); return; }
-      toast("Profil berhasil diperbarui.");
-    });
-  });
-  $$("form[data-password]").forEach((form) => {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      clearErrors(form);
-      const f = form.elements;
-      let ok = true;
-      if (!requireValue(f.lama, "Masukkan kata sandi lama.")) ok = false;
-      if (!requireValue(f.baru, "Masukkan kata sandi baru.")) ok = false;
-      else if (f.baru.value.length < 8) { setError(fieldOf(f.baru), "Kata sandi minimal 8 karakter."); ok = false; }
-      if (f.konfirmasi.value !== f.baru.value) { setError(fieldOf(f.konfirmasi), "Konfirmasi tidak sama dengan kata sandi baru."); ok = false; }
-      if (!ok) { toast("Periksa kembali isian Anda.", "error"); return; }
-      toast("Kata sandi berhasil diperbarui.");
-      form.reset();
-    });
-  });
+  /*
+   * Form profil dan ganti kata sandi dikirim langsung (POST) ke
+   * pages/mahasiswa/profil.php -> ProfileController. Tidak ada
+   * preventDefault atau simulasi sukses di sisi klien.
+   */
 
   /* ---------- Keluar ---------- */
-  $$("[data-logout]").forEach((a) => a.addEventListener("click", (e) => {
-    e.preventDefault();
-    goWithFlash(base + "login.html", "Anda sudah keluar.");
-  }));
+  /*
+   * Tombol Keluar memakai tautan asli ../auth/logout.php sehingga sesi
+   * dihancurkan oleh AuthController::logout() di server.
+   */
 })();

@@ -1,3 +1,10 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/../../app/core/Auth.php';
+
+$currentUser = Auth::guard(['Petugas']);
+?>
 <!doctype html>
 <html lang="id">
 <head>
@@ -9,35 +16,34 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../../assets/css/style.css">
 </head>
-<body data-page="profil" data-base="../">
+<body data-page="profil" data-base="../../">
 <div class="app">
 <aside class="sidebar" id="sidebar" aria-label="Menu utama">
   <div class="brand">
     <span class="icon-box sm"><span class="material-symbols-rounded " aria-hidden="true">apartment</span></span>
-    <div><div class="brand-name">SIPERUSAK</div><div class="t-caption muted">Mahasiswa</div></div>
+    <div><div class="brand-name">SIPERUSAK</div><div class="t-caption muted">Petugas</div></div>
   </div>
   <nav style="display:flex;flex-direction:column;gap:4px">
-<a class="nav-item" href="dashboard.html"><span class="material-symbols-rounded " aria-hidden="true">dashboard</span>Dashboard</a>
-<a class="nav-item" href="fasilitas.html"><span class="material-symbols-rounded " aria-hidden="true">inventory_2</span>Daftar Fasilitas</a>
-<a class="nav-item" href="buat-laporan.html"><span class="material-symbols-rounded " aria-hidden="true">add_circle</span>Buat Laporan</a>
-<a class="nav-item" href="riwayat.html"><span class="material-symbols-rounded " aria-hidden="true">history</span>Riwayat Laporan</a>
-<a class="nav-item active" href="profil.html" aria-current="page"><span class="material-symbols-rounded " aria-hidden="true">person</span>Profil</a>
+<a class="nav-item" href="dashboard.php"><span class="material-symbols-rounded " aria-hidden="true">dashboard</span>Dashboard</a>
+<a class="nav-item" href="data-barang.php"><span class="material-symbols-rounded " aria-hidden="true">inventory_2</span>Data Barang</a>
+<a class="nav-item" href="daftar-laporan.php"><span class="material-symbols-rounded " aria-hidden="true">assignment</span>Daftar Laporan</a>
+<a class="nav-item active" href="profil.php" aria-current="page"><span class="material-symbols-rounded " aria-hidden="true">person</span>Profil</a>
   </nav>
   <div class="nav-spacer"></div>
-  <a class="nav-item" href="../login.html" data-logout><span class="material-symbols-rounded " aria-hidden="true">logout</span>Keluar</a>
+  <a class="nav-item" href="../auth/logout.php" data-logout><span class="material-symbols-rounded " aria-hidden="true">logout</span>Keluar</a>
 </aside>
 <div class="main">
   <header class="topbar">
     <div class="topbar-left">
       <button class="icon-btn menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar"><span class="material-symbols-rounded " aria-hidden="true">menu</span></button>
-      <span class="crumb">Mahasiswa / Profil</span>
+      <span class="crumb">Petugas / Profil</span>
     </div>
     <div class="userbar">
       <button class="circle-btn" type="button" aria-label="Notifikasi"><span class="material-symbols-rounded " aria-hidden="true">notifications</span></button>
-      <span class="avatar" aria-hidden="true">A</span>
-      <div class="user-meta"><span class="t-label-md">Aulia Rahma</span><span class="t-caption muted">Mahasiswa</span></div>
+      <span class="avatar" aria-hidden="true">B</span>
+      <div class="user-meta"><span class="t-label-md">Budi Santoso</span><span class="t-caption muted">Petugas</span></div>
     </div>
   </header>
   <main class="content">
@@ -47,12 +53,11 @@
     </div>
 <div class="split profile">
 <form class="card" data-profile novalidate>
-  <div style="display:flex;align-items:center;gap:16px"><span class="avatar lg" aria-hidden="true">A</span><div><div class="t-headline-sm">Aulia Rahma</div><div class="t-caption muted">Mahasiswa aktif</div></div></div>
+  <div style="display:flex;align-items:center;gap:16px"><span class="avatar lg" aria-hidden="true">B</span><div><div class="t-headline-sm">Budi Santoso</div><div class="t-caption muted">Petugas Sarana & Prasarana</div></div></div>
   <div class="field"><label for="f-nama">Nama Lengkap</label>
-<input class="input" id="f-nama" name="nama" type="text" placeholder="" value="Aulia Rahma" required></div><div class="field"><label for="f-nim">NIM</label>
-<input class="input" id="f-nim" name="nim" type="text" placeholder="" value="2411102001" readonly></div><div class="field"><label for="f-email">Email Mahasiswa</label>
-<input class="input" id="f-email" name="email" type="email" placeholder="" value="aulia@student.kampus.ac.id" required></div><div class="field"><label for="f-telepon">Nomor Telepon / WA</label>
-<input class="input" id="f-telepon" name="telepon" type="tel" placeholder="" value="0812-3456-7801" required></div>
+<input class="input" id="f-nama" name="nama" type="text" placeholder="" value="Budi Santoso" required></div><div class="field"><label for="f-email">Email</label>
+<input class="input" id="f-email" name="email" type="email" placeholder="" value="budi.santoso@kampus.ac.id" required></div><div class="field"><label for="f-telepon">Nomor Telepon / WA</label>
+<input class="input" id="f-telepon" name="telepon" type="tel" placeholder="" value="0813-2000-1101" required></div>
   <div class="form-actions"><button class="btn btn-primary" type="submit">Simpan Perubahan</button></div>
 </form>
 <form class="card" data-password novalidate>
@@ -72,6 +77,7 @@
   </main>
 </div>
 </div>
-<script src="../js/app.js"></script>
+<?= Auth::userScript() ?>
+<script src="../../assets/js/app.js"></script>
 </body>
 </html>

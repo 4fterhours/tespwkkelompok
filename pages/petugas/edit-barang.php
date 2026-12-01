@@ -1,3 +1,10 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/../../app/core/Auth.php';
+
+$currentUser = Auth::guard(['Petugas']);
+?>
 <!doctype html>
 <html lang="id">
 <head>
@@ -9,9 +16,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../../assets/css/style.css">
 </head>
-<body data-page="form-barang" data-base="../">
+<body data-page="form-barang" data-base="../../">
 <div class="app">
 <aside class="sidebar" id="sidebar" aria-label="Menu utama">
   <div class="brand">
@@ -19,13 +26,13 @@
     <div><div class="brand-name">SIPERUSAK</div><div class="t-caption muted">Petugas</div></div>
   </div>
   <nav style="display:flex;flex-direction:column;gap:4px">
-<a class="nav-item" href="dashboard.html"><span class="material-symbols-rounded " aria-hidden="true">dashboard</span>Dashboard</a>
-<a class="nav-item active" href="data-barang.html" aria-current="page"><span class="material-symbols-rounded " aria-hidden="true">inventory_2</span>Data Barang</a>
-<a class="nav-item" href="daftar-laporan.html"><span class="material-symbols-rounded " aria-hidden="true">assignment</span>Daftar Laporan</a>
-<a class="nav-item" href="profil.html"><span class="material-symbols-rounded " aria-hidden="true">person</span>Profil</a>
+<a class="nav-item" href="dashboard.php"><span class="material-symbols-rounded " aria-hidden="true">dashboard</span>Dashboard</a>
+<a class="nav-item active" href="data-barang.php" aria-current="page"><span class="material-symbols-rounded " aria-hidden="true">inventory_2</span>Data Barang</a>
+<a class="nav-item" href="daftar-laporan.php"><span class="material-symbols-rounded " aria-hidden="true">assignment</span>Daftar Laporan</a>
+<a class="nav-item" href="profil.php"><span class="material-symbols-rounded " aria-hidden="true">person</span>Profil</a>
   </nav>
   <div class="nav-spacer"></div>
-  <a class="nav-item" href="../login.html" data-logout><span class="material-symbols-rounded " aria-hidden="true">logout</span>Keluar</a>
+  <a class="nav-item" href="../auth/logout.php" data-logout><span class="material-symbols-rounded " aria-hidden="true">logout</span>Keluar</a>
 </aside>
 <div class="main">
   <header class="topbar">
@@ -53,8 +60,8 @@
 <input class="input" id="f-nama" name="nama" type="text" placeholder="" value="AC Split 2 PK"></div></div>
   <div class="field"><label for="f-kondisi">Kondisi Barang</label><select class="select" id="f-kondisi" name="kondisi"><option value="">Pilih salah satu</option><option value="Baik">Baik</option><option value="Rusak" selected>Rusak</option><option value="Dalam Perbaikan">Dalam Perbaikan</option></select></div>
   <div class="form-actions split">
-    <button type="button" class="btn btn-danger" data-confirm="Barang yang pernah memiliki laporan tidak dihapus permanen, hanya dinonaktifkan agar riwayat tetap terjaga." data-confirm-title="Nonaktifkan barang AC-002?" data-redirect="data-barang.html" data-done="Barang AC-002 dinonaktifkan."><span class="material-symbols-rounded " aria-hidden="true">block</span>Nonaktifkan Barang</button>
-    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-secondary" href="data-barang.html">Batal</a><button class="btn btn-primary" type="submit"><span class="material-symbols-rounded " aria-hidden="true">save</span>Simpan Perubahan</button></div>
+    <button type="button" class="btn btn-danger" data-confirm="Barang yang pernah memiliki laporan tidak dihapus permanen, hanya dinonaktifkan agar riwayat tetap terjaga." data-confirm-title="Nonaktifkan barang AC-002?" data-redirect="data-barang.php" data-done="Barang AC-002 dinonaktifkan."><span class="material-symbols-rounded " aria-hidden="true">block</span>Nonaktifkan Barang</button>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-secondary" href="data-barang.php">Batal</a><button class="btn btn-primary" type="submit"><span class="material-symbols-rounded " aria-hidden="true">save</span>Simpan Perubahan</button></div>
   </div>
 </form>
 <aside class="card"><h2 class="t-headline-sm">Riwayat Laporan Barang</h2><div class="stack-sm"><div class="mini-item"><div><div class="t-body-strong">LPR-2611-012</div><div class="t-caption muted">29 Nov 2026</div></div><span class="badge menunggu"><i></i>Menunggu</span></div>
@@ -72,6 +79,7 @@
     <button type="button" class="btn btn-danger" data-dialog-ok>Ya, lanjutkan</button>
   </div>
 </dialog>
-<script src="../js/app.js"></script>
+<?= Auth::userScript() ?>
+<script src="../../assets/js/app.js"></script>
 </body>
 </html>

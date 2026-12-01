@@ -175,18 +175,25 @@ final class AuthController
             Helper::redirect('/pages/mahasiswa/dashboard.php');
         }
 
+        if ($role === ROLE_PETUGAS) {
+            Helper::redirect('/pages/petugas/dashboard.php');
+        }
+
+        if ($role === ROLE_ADMIN) {
+            Helper::redirect('/pages/admin/dashboard.php');
+        }
+
+        // Role tak dikenal: gunakan pemetaan ROLE_HOME bila tersedia.
         $dashboard = ROLE_HOME[$role] ?? null;
 
         if ($dashboard !== null && file_exists(APP_ROOT . $dashboard)) {
             Helper::redirect($dashboard);
         }
 
-        // Dashboard Petugas/Admin belum dibuat pada fase ini.
         Helper::flash(
             'info',
             'Login berhasil sebagai ' . $role
-            . '. Dashboard ' . $role
-            . ' belum tersedia, sementara Anda diarahkan ke beranda.'
+            . '. Dashboard untuk peran tersebut belum tersedia, sementara Anda diarahkan ke beranda.'
         );
         Helper::redirect('/index.php');
     }
