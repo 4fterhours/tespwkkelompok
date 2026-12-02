@@ -4,13 +4,15 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../app/core/Auth.php';
 
 $currentUser = Auth::guard(['Petugas']);
+$pageTitle = 'Edit Barang';
+$activeMenu = 'data-barang';
 ?>
 <!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Edit Barang | SIPERUSAK</title>
+<title><?= $pageTitle ?> | SIPERUSAK</title>
 <meta name="description" content="SIPERUSAK: portal pelaporan kerusakan fasilitas kampus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,36 +22,12 @@ $currentUser = Auth::guard(['Petugas']);
 </head>
 <body data-page="form-barang" data-base="../../">
 <div class="app">
-<aside class="sidebar" id="sidebar" aria-label="Menu utama">
-  <div class="brand">
-    <span class="icon-box sm"><span class="material-symbols-rounded " aria-hidden="true">apartment</span></span>
-    <div><div class="brand-name">SIPERUSAK</div><div class="t-caption muted">Petugas</div></div>
-  </div>
-  <nav style="display:flex;flex-direction:column;gap:4px">
-<a class="nav-item" href="dashboard.php"><span class="material-symbols-rounded " aria-hidden="true">dashboard</span>Dashboard</a>
-<a class="nav-item active" href="data-barang.php" aria-current="page"><span class="material-symbols-rounded " aria-hidden="true">inventory_2</span>Data Barang</a>
-<a class="nav-item" href="daftar-laporan.php"><span class="material-symbols-rounded " aria-hidden="true">assignment</span>Daftar Laporan</a>
-<a class="nav-item" href="profil.php"><span class="material-symbols-rounded " aria-hidden="true">person</span>Profil</a>
-  </nav>
-  <div class="nav-spacer"></div>
-  <a class="nav-item" href="../auth/logout.php" data-logout><span class="material-symbols-rounded " aria-hidden="true">logout</span>Keluar</a>
-</aside>
+<?php require __DIR__ . '/../../app/views/layouts/sidebar.php'; ?>
 <div class="main">
-  <header class="topbar">
-    <div class="topbar-left">
-      <button class="icon-btn menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar"><span class="material-symbols-rounded " aria-hidden="true">menu</span></button>
-      <span class="crumb">Petugas / Data Barang / Edit</span>
-    </div>
-    <div class="userbar">
-      <button class="circle-btn" type="button" aria-label="Notifikasi"><span class="material-symbols-rounded " aria-hidden="true">notifications</span></button>
-      <span class="avatar" aria-hidden="true">B</span>
-      <div class="user-meta"><span class="t-label-md">Budi Santoso</span><span class="t-caption muted">Petugas</span></div>
-    </div>
-  </header>
+  <?php require __DIR__ . '/../../app/views/layouts/topbar.php'; ?>
   <main class="content">
     <div class="page-head">
       <div class="titles"><h1 class="t-display-m">Edit Barang</h1><p class="secondary">Perbarui identitas, lokasi, atau kondisi barang AC-002.</p></div>
-      
     </div>
 <div class="split">
 <form class="card" id="item-form" data-done="Perubahan barang berhasil disimpan." novalidate style="gap:18px;padding:28px">
@@ -60,13 +38,13 @@ $currentUser = Auth::guard(['Petugas']);
 <input class="input" id="f-nama" name="nama" type="text" placeholder="" value="AC Split 2 PK"></div></div>
   <div class="field"><label for="f-kondisi">Kondisi Barang</label><select class="select" id="f-kondisi" name="kondisi"><option value="">Pilih salah satu</option><option value="Baik">Baik</option><option value="Rusak" selected>Rusak</option><option value="Dalam Perbaikan">Dalam Perbaikan</option></select></div>
   <div class="form-actions split">
-    <button type="button" class="btn btn-danger" data-confirm="Barang yang pernah memiliki laporan tidak dihapus permanen, hanya dinonaktifkan agar riwayat tetap terjaga." data-confirm-title="Nonaktifkan barang AC-002?" data-redirect="data-barang.php" data-done="Barang AC-002 dinonaktifkan."><span class="material-symbols-rounded " aria-hidden="true">block</span>Nonaktifkan Barang</button>
-    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-secondary" href="data-barang.php">Batal</a><button class="btn btn-primary" type="submit"><span class="material-symbols-rounded " aria-hidden="true">save</span>Simpan Perubahan</button></div>
+    <button type="button" class="btn btn-danger" data-confirm="Barang yang pernah memiliki laporan tidak dihapus permanen, hanya dinonaktifkan agar riwayat tetap terjaga." data-confirm-title="Nonaktifkan barang AC-002?" data-redirect="data-barang.php" data-done="Barang AC-002 dinonaktifkan."><span class="material-symbols-rounded" aria-hidden="true">block</span>Nonaktifkan Barang</button>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-secondary" href="data-barang.php">Batal</a><button class="btn btn-primary" type="submit"><span class="material-symbols-rounded" aria-hidden="true">save</span>Simpan Perubahan</button></div>
   </div>
 </form>
 <aside class="card"><h2 class="t-headline-sm">Riwayat Laporan Barang</h2><div class="stack-sm"><div class="mini-item"><div><div class="t-body-strong">LPR-2611-012</div><div class="t-caption muted">29 Nov 2026</div></div><span class="badge menunggu"><i></i>Menunggu</span></div>
 <div class="mini-item"><div><div class="t-body-strong">LPR-2610-002</div><div class="t-caption muted">28 Okt 2026</div></div><span class="badge selesai"><i></i>Selesai</span></div></div>
-<div class="note verified"><span class="material-symbols-rounded " aria-hidden="true">info</span><span>Barang yang pernah memiliki laporan tidak dapat dihapus permanen. Gunakan Nonaktifkan agar riwayat tetap terjaga.</span></div></aside>
+<div class="note verified"><span class="material-symbols-rounded" aria-hidden="true">info</span><span>Barang yang pernah memiliki laporan tidak dapat dihapus permanen. Gunakan Nonaktifkan agar riwayat tetap terjaga.</span></div></aside>
 </div>
   </main>
 </div>

@@ -23,9 +23,8 @@ if (!defined('APP_ROOT')) {
 // ---------------------------------------------------------------------
 // Base URL
 // ---------------------------------------------------------------------
-// Prioritas: environment APP_URL, lalu deteksi otomatis dari DOCUMENT_ROOT.
-// Path proyek yang mengandung spasi (mis. "projek uas web") di-encode
-// menjadi %20 agar aman dipakai pada header Location.
+// Prioritas: environment APP_URL, lalu deteksi otomatis dari REQUEST_URI / SCRIPT_NAME.
+// Menghasilkan URL root tanpa trailing slash (mis. http://localhost/projek%20uas%20web).
 if (!defined('BASE_URL')) {
     $appUrl = getenv('APP_URL');
     if ($appUrl === false || $appUrl === '') {
@@ -40,18 +39,29 @@ if (!defined('BASE_URL')) {
             : 'http';
         $host = (string) ($_SERVER['HTTP_HOST'] ?? 'localhost');
 
+        // Deteksi subfolder proyek secara dinamis dari SCRIPT_NAME atau DOCUMENT_ROOT/APP_ROOT
         $basePath = '';
-        $documentRoot = isset($_SERVER['DOCUMENT_ROOT'])
-            ? realpath((string) $_SERVER['DOCUMENT_ROOT'])
-            : false;
-        $appRoot = realpath(APP_ROOT);
-
-        if ($documentRoot !== false && $appRoot !== false) {
-            $normalizedDoc = str_replace('\\', '/', $documentRoot);
-            $normalizedApp = str_replace('\\', '/', $appRoot);
-
-            if (str_starts_with($normalizedApp, $normalizedDoc)) {
-                $basePath = substr($normalizedApp, strlen($normalizedDoc));
+        $scriptName = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? ''));
+        // Cari posisi folder induk proyek (mis. /projek uas web/app/config/Constants.php -> /projek uas web)
+        if ($scriptName !== '') {
+            $parts = explode('/', trim($scriptName, '/'));
+            // Jika struktur penempatan standar di bawah htdocs: project_folder/app/config/Constants.php
+            if (count($parts) >= 3 && $parts[count($parts)-3] === 'app' && $parts[count($parts)-2] === 'config') {
+                $basePath = '/' . $parts[count($parts)-4];
+            } elseif (count($parts) >= 2 && $parts[count($parts)-2] === 'config' && $parts[count($parts)-1] === 'Constants.php') {
+                // fallback
+                $basePath = '';
+            } else {
+                // Metode perbandingan realpath APP_ROOT vs DOCUMENT_ROOT
+                $documentRoot = isset($_SERVER['DOCUMENT_ROOT']) ? realpath((string) $_SERVER['DOCUMENT_ROOT']) : false;
+                $appRoot = realpath(APP_ROOT);
+                if ($documentRoot !== false && $appRoot !== false) {
+                    $normalizedDoc = rtrim(str_replace('\\', '/', $documentRoot), '/');
+                    $normalizedApp = rtrim(str_replace('\\', '/', $appRoot), '/');
+                    if (str_starts_with($normalizedApp, $normalizedDoc)) {
+                        $basePath = substr($normalizedApp, strlen($normalizedDoc));
+                    }
+                }
             }
         }
 
@@ -135,9 +145,9 @@ if (!defined('ROLE_LIST')) {
 
 if (!defined('ROLE_HOME')) {
     define('ROLE_HOME', [
-        ROLE_MAHASISWA => '/pages/mahasiswa/dashboard.php',
-        ROLE_PETUGAS   => '/pages/petugas/dashboard.php',
-        ROLE_ADMIN     => '/pages/admin/dashboard.php',
+        ROLE_MAHASISWA => 'pages/mahasiswa/dashboard.php',
+        ROLE_PETUGAS   => 'pages/petugas/dashboard.php',
+        ROLE_ADMIN     => 'pages/admin/dashboard.php',
     ]);
 }
 

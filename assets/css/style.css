@@ -27,6 +27,12 @@
   --processing-bg: #f1ecf8; --processing-text: #68518b; --processing-border: #e0d7ef;
   --completed-bg: #e9f3ec;  --completed-text: #356b4d;  --completed-border: #d3e6d9;
   --error-bg: #f8eae8;      --error-text: #a4433a;      --error-border: #eed4d1;
+  /* Kualitas Barang (5 tingkatan) */
+  --quality-1-bg: #fce8e6;  --quality-1-text: #b3261e;  --quality-1-border: #f5c6c3;  /* Sangat Buruk */
+  --quality-2-bg: #fff0e0;  --quality-2-text: #b45309;  --quality-2-border: #fde68a;  /* Buruk */
+  --quality-3-bg: #fefce8;  --quality-3-text: #854d0e;  --quality-3-border: #fef08a;  /* Cukup */
+  --quality-4-bg: #e9f3ec;  --quality-4-text: #356b4d;  --quality-4-border: #d3e6d9;  /* Baik */
+  --quality-5-bg: #eaf1f7;  --quality-5-text: #315e82;  --quality-5-border: #d4e2ef;  /* Sangat Baik */
   /* Spasi dan radius */
   --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px;
   --radius-sm: 4px; --radius-lg: 8px; --radius-xl: 12px; --radius-2xl: 16px; --radius-full: 9999px;
@@ -131,6 +137,86 @@ button { cursor: pointer; }
   background: var(--surface-muted); color: var(--text-secondary);
 }
 .pill.aktif { background: var(--completed-bg); color: var(--completed-text); border-color: var(--completed-border); }
+
+/* ---------- Kualitas Barang (Quality Indicator) ---------- */
+.quality {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.quality i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  display: block;
+}
+.quality--dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px;
+}
+.quality--dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid;
+  background: transparent;
+  flex-shrink: 0;
+}
+.quality--dots span.filled {
+  background: currentColor;
+}
+.quality.sangat-buruk    { background: var(--quality-1-bg); color: var(--quality-1-text); border-color: var(--quality-1-border); }
+.quality.buruk           { background: var(--quality-2-bg); color: var(--quality-2-text); border-color: var(--quality-2-border); }
+.quality.cukup           { background: var(--quality-3-bg); color: var(--quality-3-text); border-color: var(--quality-3-border); }
+.quality.baik            { background: var(--quality-4-bg); color: var(--quality-4-text); border-color: var(--quality-4-border); }
+.quality.sangat-baik     { background: var(--quality-5-bg); color: var(--quality-5-text); border-color: var(--quality-5-border); }
+.quality--dots.sangat-buruk    { color: var(--quality-1-text); }
+.quality--dots.buruk           { color: var(--quality-2-text); }
+.quality--dots.cukup           { color: var(--quality-3-text); }
+.quality--dots.baik            { color: var(--quality-4-text); }
+.quality--dots.sangat-baik     { color: var(--quality-5-text); }
+
+/* ---------- Utility Classes for Inline Style Replacement ---------- */
+.nav-col { display: flex; flex-direction: column; gap: 4px; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.flex-center-gap { display: flex; align-items: center; gap: 12px; }
+.flex-wrap-gap { display: flex; gap: 12px; flex-wrap: wrap; }
+.mt-4 { margin-top: 4px; }
+.mt-14 { margin-top: 14px; }
+.mt-2 { margin-top: 2px; }
+.gap-14 { gap: 14px; }
+.gap-10 { gap: 10px; }
+.gap-16 { gap: 16px; }
+.text-center-py { text-align: center; padding: 32px 16px; color: var(--text-muted); }
+.gap-18-p-28 { gap: 18px; padding: 28px; }
+.gap-12-flex-wrap { display: flex; gap: 12px; flex-wrap: wrap; }
+.justify-start { justify-content: flex-start; }
+.opacity-1 { opacity: 1; }
+.min-w-760 { min-width: 760px; }
+.min-w-820 { min-width: 820px; }
+.min-w-860 { min-width: 860px; }
+.min-w-980 { min-width: 980px; }
+.min-w-600 { min-width: 600px; }
+.min-w-640 { min-width: 640px; }
+.pad-0 { padding: 0; }
+.justify-start { justify-content: flex-start; }
+.opacity-1 { opacity: 1; }
+.gap-18-p-28 { gap: 18px; padding: 28px; }
+.min-w-860 { min-width: 860px; }
+.min-w-600 { min-width: 600px; }
+.min-w-640 { min-width: 640px; }
+.min-w-980 { min-width: 980px; }
+.min-w-760 { min-width: 760px; }
 
 /* ---------- Form ---------- */
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -250,6 +336,7 @@ td.actions .row { display: flex; gap: 8px; }
 .page-head .titles { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 320px; }
 .page-head .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
 .split.wide-side { grid-template-columns: minmax(0, 1fr) 400px; }
 .split.profile { grid-template-columns: minmax(0, 1fr) 380px; }
@@ -323,6 +410,13 @@ dialog p { color: var(--text-secondary); margin-bottom: 20px; }
 .section-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: 20px; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--primary-container); color: var(--on-primary); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
+
+/* Role selection cards */
+.role-card { display: flex; flex-direction: column; align-items: flex-start; text-decoration: none; color: inherit; }
+.role-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12); }
+.role-card .icon-box.lg { width: 56px; height: 56px; border-radius: var(--radius-xl); }
+.role-card .mt-14 { margin-top: 14px; width: 100%; }
+
 .cta-banner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 40px; border-radius: var(--radius-2xl); background: var(--primary-container); color: var(--on-primary); }
 .cta-banner p { opacity: .85; margin-top: 6px; }
 .footer { padding: 24px 0 32px; text-align: center; color: var(--text-muted); font-size: 12px; }

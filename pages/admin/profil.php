@@ -4,13 +4,15 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../app/core/Auth.php';
 
 $currentUser = Auth::guard(['Admin']);
+$pageTitle = 'Profil Saya';
+$activeMenu = 'profil';
 ?>
 <!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Profil Saya | SIPERUSAK</title>
+<title><?= $pageTitle ?> | SIPERUSAK</title>
 <meta name="description" content="SIPERUSAK: portal pelaporan kerusakan fasilitas kampus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,39 +22,12 @@ $currentUser = Auth::guard(['Admin']);
 </head>
 <body data-page="profil" data-base="../../">
 <div class="app">
-<aside class="sidebar" id="sidebar" aria-label="Menu utama">
-  <div class="brand">
-    <span class="icon-box sm"><span class="material-symbols-rounded " aria-hidden="true">apartment</span></span>
-    <div><div class="brand-name">SIPERUSAK</div><div class="t-caption muted">Admin</div></div>
-  </div>
-  <nav style="display:flex;flex-direction:column;gap:4px">
-<a class="nav-item" href="dashboard.php"><span class="material-symbols-rounded " aria-hidden="true">dashboard</span>Dashboard</a>
-<a class="nav-item" href="manajemen-laporan.php"><span class="material-symbols-rounded " aria-hidden="true">assignment</span>Manajemen Laporan</a>
-<a class="nav-item" href="data-mahasiswa.php"><span class="material-symbols-rounded " aria-hidden="true">school</span>Data Mahasiswa</a>
-<a class="nav-item" href="data-petugas.php"><span class="material-symbols-rounded " aria-hidden="true">engineering</span>Data Petugas</a>
-<a class="nav-item" href="kategori.php"><span class="material-symbols-rounded " aria-hidden="true">category</span>Kategori Fasilitas</a>
-<a class="nav-item" href="lokasi.php"><span class="material-symbols-rounded " aria-hidden="true">location_on</span>Lokasi Kampus</a>
-<a class="nav-item active" href="profil.php" aria-current="page"><span class="material-symbols-rounded " aria-hidden="true">person</span>Profil</a>
-  </nav>
-  <div class="nav-spacer"></div>
-  <a class="nav-item" href="../auth/logout.php" data-logout><span class="material-symbols-rounded " aria-hidden="true">logout</span>Keluar</a>
-</aside>
+<?php require __DIR__ . '/../../app/views/layouts/sidebar.php'; ?>
 <div class="main">
-  <header class="topbar">
-    <div class="topbar-left">
-      <button class="icon-btn menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar"><span class="material-symbols-rounded " aria-hidden="true">menu</span></button>
-      <span class="crumb">Admin / Profil</span>
-    </div>
-    <div class="userbar">
-      <button class="circle-btn" type="button" aria-label="Notifikasi"><span class="material-symbols-rounded " aria-hidden="true">notifications</span></button>
-      <span class="avatar" aria-hidden="true">D</span>
-      <div class="user-meta"><span class="t-label-md">Dewi Lestari</span><span class="t-caption muted">Admin</span></div>
-    </div>
-  </header>
+  <?php require __DIR__ . '/../../app/views/layouts/topbar.php'; ?>
   <main class="content">
     <div class="page-head">
       <div class="titles"><h1 class="t-display-m">Profil Saya</h1><p class="secondary">Kelola informasi akun Anda.</p></div>
-      
     </div>
 <div class="split profile">
 <form class="card" data-profile novalidate>
@@ -67,13 +42,13 @@ $currentUser = Auth::guard(['Admin']);
   <h2 class="t-headline-sm">Ubah Kata Sandi</h2>
   <div class="field"><label for="f-lama">Kata Sandi Lama</label>
 <div class="input-wrap"><input class="input" id="f-lama" name="lama" type="password" placeholder="Masukkan kata sandi lama" autocomplete="current-password">
-<button type="button" class="toggle-pass" aria-label="Tampilkan kata sandi"><span class="material-symbols-rounded " aria-hidden="true">visibility</span></button></div></div>
+<button type="button" class="toggle-pass" aria-label="Tampilkan kata sandi"><span class="material-symbols-rounded" aria-hidden="true">visibility</span></button></div></div>
   <div class="field"><label for="f-baru">Kata Sandi Baru</label>
 <div class="input-wrap"><input class="input" id="f-baru" name="baru" type="password" placeholder="Minimal 8 karakter" autocomplete="new-password">
-<button type="button" class="toggle-pass" aria-label="Tampilkan kata sandi"><span class="material-symbols-rounded " aria-hidden="true">visibility</span></button></div></div>
+<button type="button" class="toggle-pass" aria-label="Tampilkan kata sandi"><span class="material-symbols-rounded" aria-hidden="true">visibility</span></button></div></div>
   <div class="field"><label for="f-konfirmasi">Konfirmasi Kata Sandi Baru</label>
 <div class="input-wrap"><input class="input" id="f-konfirmasi" name="konfirmasi" type="password" placeholder="Ulangi kata sandi baru" autocomplete="new-password">
-<button type="button" class="toggle-pass" aria-label="Tampilkan kata sandi"><span class="material-symbols-rounded " aria-hidden="true">visibility</span></button></div></div>
+<button type="button" class="toggle-pass" aria-label="Tampilkan kata sandi"><span class="material-symbols-rounded" aria-hidden="true">visibility</span></button></div></div>
   <button class="btn btn-secondary btn-block" type="submit">Perbarui Kata Sandi</button>
 </form>
 </div>
