@@ -18,7 +18,7 @@ $activeMenu = 'data-barang';
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/style.css?v=2">
 </head>
 <body data-page="form-barang" data-base="../../">
 <div class="app">
@@ -36,7 +36,7 @@ $activeMenu = 'data-barang';
   <div class="form-row"><div class="field"><label for="f-kode">Kode Inventaris</label>
 <input class="input" id="f-kode" name="kode" type="text" placeholder="mis. AC-003" value=""></div><div class="field"><label for="f-nama">Nama / Identitas Barang</label>
 <input class="input" id="f-nama" name="nama" type="text" placeholder="mis. AC Split 2 PK" value=""></div></div>
-  <div class="field"><label for="f-kondisi">Kondisi Barang</label><select class="select" id="f-kondisi" name="kondisi"><option value="">Pilih kondisi (Baik, Rusak, Dalam Perbaikan)</option><option value="Baik">Baik</option><option value="Rusak">Rusak</option><option value="Dalam Perbaikan">Dalam Perbaikan</option></select></div>
+  <div class="field"><label for="f-kondisi">Kondisi Barang</label><select class="select" id="f-kondisi" name="kondisi"><option value="">Pilih kondisi (Sangat Baik, Baik, Cukup, Buruk)</option><option value="sangat-baik">Sangat Baik</option><option value="baik">Baik</option><option value="cukup">Cukup</option><option value="buruk">Buruk</option></select></div>
   <div class="form-actions"><a class="btn btn-secondary" href="data-barang.php">Batal</a><button class="btn btn-primary" type="submit"><span class="material-symbols-rounded" aria-hidden="true">save</span>Simpan Barang</button></div>
 </form>
 <aside class="card"><h2 class="t-headline-sm">Alur Pendataan Barang</h2><div class="hint-list"><div class="hint-item"><span class="num">1</span><span>Pilih jenis fasilitas yang tersedia.</span></div><div class="hint-item"><span class="num">2</span><span>Tentukan lokasi penempatan barang.</span></div><div class="hint-item"><span class="num">3</span><span>Masukkan kode inventaris dan identitas barang.</span></div><div class="hint-item"><span class="num">4</span><span>Simpan. Barang langsung dapat dipilih mahasiswa.</span></div></div></aside>

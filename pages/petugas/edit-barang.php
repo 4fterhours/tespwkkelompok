@@ -18,7 +18,7 @@ $activeMenu = 'data-barang';
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/style.css?v=2">
 </head>
 <body data-page="form-barang" data-base="../../">
 <div class="app">
@@ -36,7 +36,7 @@ $activeMenu = 'data-barang';
   <div class="form-row"><div class="field"><label for="f-kode">Kode Inventaris</label>
 <input class="input" id="f-kode" name="kode" type="text" placeholder="" value="AC-002"></div><div class="field"><label for="f-nama">Nama / Identitas Barang</label>
 <input class="input" id="f-nama" name="nama" type="text" placeholder="" value="AC Split 2 PK"></div></div>
-  <div class="field"><label for="f-kondisi">Kondisi Barang</label><select class="select" id="f-kondisi" name="kondisi"><option value="">Pilih salah satu</option><option value="Baik">Baik</option><option value="Rusak" selected>Rusak</option><option value="Dalam Perbaikan">Dalam Perbaikan</option></select></div>
+  <div class="field"><label for="f-kondisi">Kondisi Barang</label><select class="select" id="f-kondisi" name="kondisi"><option value="">Pilih kondisi (Sangat Baik, Baik, Cukup, Buruk)</option><option value="sangat-baik">Sangat Baik</option><option value="baik">Baik</option><option value="cukup">Cukup</option><option value="buruk">Buruk</option></select></div>
   <div class="form-actions split">
     <button type="button" class="btn btn-danger" data-confirm="Barang yang pernah memiliki laporan tidak dihapus permanen, hanya dinonaktifkan agar riwayat tetap terjaga." data-confirm-title="Nonaktifkan barang AC-002?" data-redirect="data-barang.php" data-done="Barang AC-002 dinonaktifkan."><span class="material-symbols-rounded" aria-hidden="true">block</span>Nonaktifkan Barang</button>
     <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-secondary" href="data-barang.php">Batal</a><button class="btn btn-primary" type="submit"><span class="material-symbols-rounded" aria-hidden="true">save</span>Simpan Perubahan</button></div>
