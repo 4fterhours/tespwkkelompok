@@ -55,6 +55,7 @@ projek-uas-web/
 ├── index.php                      # Beranda publik (entry point)
 ├── README.md
 ├── .gitignore                     # Mengabaikan uploads/reports/*, .env, file OS
+├── AGENTS.md                      # Pedoman pengembangan proyek
 ├── docs/
 │   ├── prd.md                     # Kebutuhan produk
 │   └── design.md                  # Design system
@@ -69,13 +70,15 @@ projek-uas-web/
 │   │   ├── Auth.php               # Session, attempt/login, logout, user(), guard(), userScript()
 │   │   ├── Helper.php             # htmlspecialchars escaper, CSRF, flash, generator kode laporan
 │   │   └── Uploader.php           # Validasi MIME & ukuran foto (maks 5 MB)
+│   ├── controllers/
+│   │   ├── AdminController.php    # Handler POST Admin: CRUD kategori (store/update/deactivate/activate), guard ROLE_ADMIN, CSRF, try/catch, PRG redirect
+│   │   ├── AuthController.php     # Register Mahasiswa (id_role=1 hardcode), single login + redirect per role, logout
+│   │   └── ProfileController.php  # Handler POST profil Mahasiswa: update profil & ganti password
 │   ├── models/
 │   │   ├── UserModel.php          # CRUD user, role, password tidak pernah dikembalikan, soft delete (nonaktif)
-│   │   ├── MasterDataModel.php    # CRUD kategori, jenis fasilitas, lokasi dengan toggle status
+│   │   ├── MasterDataModel.php    # CRUD kategori, jenis fasilitas, lokasi dengan toggle status; countItemsByCategory()
 │   │   ├── FacilityItemModel.php  # Katalog barang fasilitas (kode, kondisi, lokasi, soft delete/restore)
 │   │   └── ReportModel.php        # CRUD laporan, transaksi, kode retry, stats by status/kategori, history
-│   ├── controllers/
-│   │   └── AuthController.php     # Register Mahasiswa (id_role=1 hardcode), single login + redirect per role, logout
 │   └── views/
 │       └── layouts/
 │           ├── sidebar.php        # Sidebar terpusat (digunakan semua halaman role)
@@ -86,11 +89,11 @@ projek-uas-web/
 │   │   └── style.css              # CSS global terpusat (scroll, safe-area, font, badge status)
 │   ├── img/                       # Aset gambar/ikon SVG
 │   └── js/
-│        ├── config/tailwind-config.js
-│        ├── data/facilities.js     # Data dummy (diganti API Fase 3)
-│        ├── services/              # api-client (belum ada — Fase 3)
-│        ├── components/layout.js   # App shell (sidebar + topbar)
-│        └── pages/                 # JS per halaman (mahasiswa/petugas/admin)
+│       ├── config/tailwind-config.js
+│       ├── data/facilities.js     # Data dummy (diganti API Fase 3)
+│       ├── services/              # api-client (belum ada — Fase 3)
+│       ├── components/layout.js   # App shell (sidebar + topbar)
+│       └── pages/                 # JS per halaman (mahasiswa/petugas/admin)
 ├── pages/
 │   ├── auth/                      # login.php, register.php, logout.php (3 halaman)
 │   ├── mahasiswa/                 # dashboard, daftar-fasilitas, buat-laporan, riwayat-laporan, detail-laporan, profil (6 halaman)
@@ -162,7 +165,27 @@ Mahasiswa dapat melakukan registrasi mandiri melalui `pages/auth/register.php`. 
 - Profil & ganti password (Mahasiswa guard)
 - Model PDO: `UserModel`, `MasterDataModel`, `FacilityItemModel`, `ReportModel`
 - `AuthController`: register, login, logout
+- `AdminController`: handler POST operasi Admin (CRUD kategori) dengan guard `ROLE_ADMIN`, CSRF, try/catch, dan PRG redirect
+- `MasterDataModel::countItemsByCategory()` untuk kolom jumlah barang per kategori
+- `app.js`: handler `data-confirm` untuk dialog konfirmasi sudah dibuat, tetapi interaksi di browser masih memerlukan perbaikan dan pengujian
+- `AGENTS.md`: pedoman permanen pengembangan proyek
 - Security: PDO Prepared Statements, `htmlspecialchars()`, bcrypt, CSRF, soft delete
+
+### CRUD Kategori: Backend Terimplementasi, UX Belum Selesai
+
+Integrasi database CRUD Kategori sudah diimplementasikan, tetapi **belum dinyatakan selesai** sampai masalah UX berikut diperbaiki dan diuji di browser:
+
+- [x] **Backend** READ kategori (tabel dari `MasterDataModel::allCategories()`)
+- [x] **Backend** CREATE kategori
+- [x] **Backend** UPDATE kategori (mode edit `?edit=`)
+- [x] **Backend** Soft deactivate kategori
+- [x] **Backend** Activate kembali kategori
+- [x] CSRF dan RBAC (`ROLE_ADMIN`) pada operasi kategori
+- [ ] Dialog konfirmasi Nonaktifkan Kategori belum muncul saat diuji melalui browser
+- [ ] Tombol Tambah Kategori di header masih redundan dan perlu dihapus
+- [ ] Pengujian browser CRUD kategori masih perlu dilanjutkan
+
+> Catatan: implementasi backend sudah teruji lewat request HTTP langsung, namun alur UX di browser (khususnya dialog konfirmasi) belum lolos pengujian pengguna.
 
 ### ❌ Belum Dikerjakan
 
@@ -179,13 +202,25 @@ Mahasiswa dapat melakukan registrasi mandiri melalui `pages/auth/register.php`. 
 
 #### Modul Admin
 - [ ] Manajemen pengguna (data mahasiswa, data petugas, toggle aktif/nonaktif)
-- [ ] Manajemen kategori dan lokasi fasilitas (`MasterDataModel` sudah ada, belum dihubungkan UI admin)
+- [ ] Manajemen lokasi fasilitas (`MasterDataModel` sudah ada, belum dihubungkan UI admin)
+- [ ] Manajemen jenis fasilitas (halaman kategori saat ini hanya menampilkan jenis secara read-only)
 - [ ] Manajemen laporan menyeluruh (lihat semua laporan semua user)
 
 #### Lainnya (Fase 3+)
 - [ ] Endpoint JSON di `api/` dan `assets/js/services/api-client.js`
 - [ ] Penggantian `facilities.js` dan data mock halaman Mahasiswa dengan data dari backend API
 - [ ] Pengujian end-to-end
+
+### 🧭 Roadmap Pekerjaan Berikutnya
+
+1. Perbaiki UX dialog konfirmasi Nonaktifkan Kategori agar muncul di browser.
+2. Hapus tombol Tambah Kategori redundan di header.
+3. Lanjutkan dan selesaikan pengujian browser CRUD kategori, lalu tandai modul selesai.
+4. Hubungkan manajemen lokasi dan jenis fasilitas ke UI admin.
+5. Manajemen pengguna (mahasiswa & petugas) oleh Admin.
+6. Modul Petugas: verifikasi laporan dan update status.
+7. Modul Mahasiswa: integrasi backend laporan dan upload foto.
+8. Endpoint JSON `api/` dan `api-client.js` (Fase 3).
 
 ---
 
