@@ -12,32 +12,38 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
   - CRUD Kategori (Store, Update, Delete Permanen, Deactivate/Activate).
   - CRUD Jenis Fasilitas (Store, Update, Delete Permanen, Deactivate/Activate).
   - Dialog konfirmasi dinamis dengan proteksi tombol (tidak mengirim form sebelum konfirmasi).
+- **CRUD Lokasi Kampus:** Backend, integrasi UI, dan pengujian (Lolos).
+  - Implementasi:
+    - READ lokasi dari database, termasuk lokasi aktif dan nonaktif.
+    - CREATE lokasi.
+    - UPDATE lokasi.
+    - DEACTIVATE dan ACTIVATE.
+    - DELETE permanen dengan perlindungan foreign key.
+    - Penghitungan barang aktif per lokasi.
+    - Validasi kombinasi gedung, lantai, dan ruangan agar tidak duplikat.
+    - RBAC Admin dan CSRF.
+    - Validasi server-side, validasi ID, status lokasi, dan escaping output.
+    - Flash message dan Post/Redirect/Get.
+  - Pengujian fungsional:
+    - READ: PASS.
+    - CREATE: PASS.
+    - Validasi duplikasi: PASS.
+    - UPDATE: PASS.
+    - DEACTIVATE: PASS.
+    - Pembatalan dialog Nonaktifkan: PASS.
+    - ACTIVATE: PASS.
+    - DELETE lokasi tanpa relasi: PASS.
+    - Dialog konfirmasi penghapusan: PASS.
+  - Pengujian integritas dan keamanan:
+    - Penghapusan lokasi yang memiliki barang ditolak: PASS.
+    - Penghapusan lokasi yang memiliki laporan ditolak: PASS.
+    - POST tanpa token CSRF ditolak: PASS.
+    - GET halaman Admin oleh pengguna non-Admin ditolak: PASS.
+    - POST controller oleh pengguna non-Admin ditolak: PASS.
 
 ## B. Sedang Dikerjakan
 
-- **CRUD Lokasi Kampus:** Backend dan integrasi UI selesai; pengujian browser masih perlu.
-  - Sudah diimplementasikan:
-    - READ lokasi dari database, termasuk lokasi aktif dan nonaktif.
-    - CREATE lokasi baru.
-    - UPDATE data lokasi.
-    - DEACTIVATE dan ACTIVATE lokasi.
-    - DELETE permanen dengan perlindungan foreign key.
-    - Penghitungan jumlah barang aktif per lokasi.
-    - Validasi duplikasi kombinasi gedung, lantai, dan ruangan.
-    - CSRF, RBAC Admin, validasi server-side, PRG, dan escaping output.
-    - Validasi ID dan status lokasi.
-  - Pemeriksaan kode:
-    - PHP lint ketiga file: berhasil.
-    - Node syntax check: berhasil.
-    - Git diff check: berhasil.
-  - Belum diuji melalui browser:
-    - READ dan tampilan tabel.
-    - CREATE dan validasi duplikasi.
-    - UPDATE.
-    - DEACTIVATE dan ACTIVATE serta dialog konfirmasi.
-    - DELETE lokasi tanpa relasi.
-    - Perlindungan FK untuk lokasi yang mempunyai barang atau laporan.
-    - CSRF dan RBAC.
+_Tidak ada fitur yang sedang dikerjakan._
 
 ## C. Belum Dikerjakan
 
