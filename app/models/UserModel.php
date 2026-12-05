@@ -374,6 +374,10 @@ final class UserModel
 
     public function updateStatus(int $id, string $status): bool
     {
+        if ($id <= 0) {
+            throw new InvalidArgumentException('User tidak valid.');
+        }
+
         if (!in_array($status, STATUS_AKUN_LIST, true)) {
             throw new InvalidArgumentException('Status akun tidak valid.');
         }
@@ -382,7 +386,9 @@ final class UserModel
             'UPDATE users SET status_akun = :status WHERE id_user = :id'
         );
 
-        return $statement->execute([':status' => $status, ':id' => $id]);
+        $statement->execute([':status' => $status, ':id' => $id]);
+
+        return $statement->rowCount() > 0;
     }
 
     /**

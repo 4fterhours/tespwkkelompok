@@ -6,6 +6,7 @@ require_once __DIR__ . '/../config/Database.php';
 require_once __DIR__ . '/../core/Helper.php';
 require_once __DIR__ . '/../core/Auth.php';
 require_once __DIR__ . '/../models/MasterDataModel.php';
+require_once __DIR__ . '/../models/UserModel.php';
 
 /**
  * Handler aksi POST modul Admin.
@@ -23,9 +24,14 @@ final class AdminController
 {
     private MasterDataModel $master;
 
-    public function __construct(?MasterDataModel $master = null)
+    private UserModel $users;
+
+    private ?string $redirectTarget = null;
+
+    public function __construct(?MasterDataModel $master = null, ?UserModel $users = null)
     {
         $this->master = $master ?? new MasterDataModel();
+        $this->users = $users ?? new UserModel();
     }
 
     /**
@@ -63,6 +69,8 @@ final class AdminController
                 'deactivate_facility_type' => $this->setFacilityTypeStatus(false),
                 'activate_facility_type'   => $this->setFacilityTypeStatus(true),
                 'delete_facility_type'     => $this->deleteFacilityType(),
+                'deactivate_user'          => $this->setUserStatus(false),
+                'activate_user'            => $this->setUserStatus(true),
                 default               => throw new InvalidArgumentException('Aksi tidak dikenal.'),
             };
         } catch (PDOException $exception) {
@@ -299,6 +307,73 @@ final class AdminController
         Helper::flash('success', 'Jenis fasilitas dihapus secara permanen.');
     }
 
+    // =================================================================
+    // Manajemen pengguna (aktivasi / penonaktifan akun)
+    // =================================================================
+
+    /**
+     * Nonaktifkan/aktifkan akun Mahasiswa atau Petugas.
+     *
+     * Operasi target dibatasi pada role Mahasiswa dan Petugas (PRD 4.3).
+     * Admin tidak dapat menonaktifkan akunnya sendiri, dan target role
+     * Admin ditolak sekalipun POST dimanipulasi manual.
+     */
+    private function setUserStatus(bool $active): void
+    {
+        $targetId = $this->userId();
+        $target = $this->users->findById($targetId);
+
+        if ($target === null) {
+            throw new InvalidArgumentException('Akun tidak ditemukan.');
+        }
+
+        $targetRole = (string) ($target['nama_role'] ?? '');
+        if (!in_array($targetRole, [ROLE_MAHASISWA, ROLE_PETUGAS], true)) {
+            throw new InvalidArgumentException('Hanya akun Mahasiswa atau Petugas yang dapat dikelola.');
+        }
+
+        if (!$active && Auth::id() === $targetId) {
+            throw new InvalidArgumentException('Anda tidak dapat menonaktifkan akun sendiri.');
+        }
+
+        // Tentukan halaman redirect berdasarkan role target yang sudah divalidasi
+        $this->redirectTarget = ($targetRole === ROLE_PETUGAS)
+            ? '/pages/admin/data-petugas.php'
+            : '/pages/admin/data-mahasiswa.php';
+
+        $desiredStatus = $active ? STATUS_AKUN_AKTIF : STATUS_AKUN_NONAKTIF;
+        $currentStatus = (string) ($target['status_akun'] ?? '');
+
+        if ($currentStatus === $desiredStatus) {
+            $label = (string) ($target['nama'] ?? '');
+            Helper::flash('info', 'Akun ' . $label . ' sudah ' . ($active ? 'aktif' : 'nonaktif') . '.');
+            return;
+        }
+
+        $updated = $this->users->updateStatus($targetId, $desiredStatus);
+
+        if (!$updated) {
+            throw new RuntimeException('Gagal memperbarui status akun.');
+        }
+
+        $label = (string) ($target['nama'] ?? '');
+        Helper::flash('success', $active
+            ? 'Akun ' . $label . ' diaktifkan.'
+            : 'Akun ' . $label . ' dinonaktifkan.');
+    }
+
+    private function userId(): int
+    {
+        $raw = $_POST['id_user'] ?? '';
+        $id = filter_var($raw, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+        if ($id === false || $id === null) {
+            throw new InvalidArgumentException('ID pengguna tidak valid.');
+        }
+
+        return $id;
+    }
+
     /**
      * Halaman asal aksi untuk redirect Post/Redirect/Get.
      *
@@ -307,6 +382,10 @@ final class AdminController
      */
     private function redirectFor(string $action): string
     {
+        if ($this->redirectTarget !== null) {
+            return $this->redirectTarget;
+        }
+
         if (str_contains($action, 'location')) {
             return '/pages/admin/lokasi.php';
         }
