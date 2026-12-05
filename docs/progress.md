@@ -15,7 +15,29 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
 
 ## B. Sedang Dikerjakan
 
-- Saat ini tidak ada fitur aktif yang sedang dikerjakan.
+- **CRUD Lokasi Kampus:** Backend dan integrasi UI selesai; pengujian browser masih perlu.
+  - Sudah diimplementasikan:
+    - READ lokasi dari database, termasuk lokasi aktif dan nonaktif.
+    - CREATE lokasi baru.
+    - UPDATE data lokasi.
+    - DEACTIVATE dan ACTIVATE lokasi.
+    - DELETE permanen dengan perlindungan foreign key.
+    - Penghitungan jumlah barang aktif per lokasi.
+    - Validasi duplikasi kombinasi gedung, lantai, dan ruangan.
+    - CSRF, RBAC Admin, validasi server-side, PRG, dan escaping output.
+    - Validasi ID dan status lokasi.
+  - Pemeriksaan kode:
+    - PHP lint ketiga file: berhasil.
+    - Node syntax check: berhasil.
+    - Git diff check: berhasil.
+  - Belum diuji melalui browser:
+    - READ dan tampilan tabel.
+    - CREATE dan validasi duplikasi.
+    - UPDATE.
+    - DEACTIVATE dan ACTIVATE serta dialog konfirmasi.
+    - DELETE lokasi tanpa relasi.
+    - Perlindungan FK untuk lokasi yang mempunyai barang atau laporan.
+    - CSRF dan RBAC.
 
 ## C. Belum Dikerjakan
 
@@ -31,7 +53,6 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
 - [ ] Assign petugas.
 
 ### Modul Admin
-- [ ] CRUD Lokasi.
 - [ ] Manajemen pengguna (mahasiswa & petugas).
 - [ ] Manajemen laporan menyeluruh.
 - [ ] Dashboard Admin dinamis.

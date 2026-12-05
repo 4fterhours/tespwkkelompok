@@ -53,6 +53,11 @@ final class AdminController
                 'deactivate_category' => $this->setCategoryStatus(false),
                 'activate_category'   => $this->setCategoryStatus(true),
                 'delete_category'     => $this->deleteCategory(),
+                'store_location'      => $this->storeLocation(),
+                'update_location'     => $this->updateLocation(),
+                'deactivate_location' => $this->setLocationStatus(false),
+                'activate_location'   => $this->setLocationStatus(true),
+                'delete_location'     => $this->deleteLocation(),
                 'store_facility_type'      => $this->storeFacilityType(),
                 'update_facility_type'     => $this->updateFacilityType(),
                 'deactivate_facility_type' => $this->setFacilityTypeStatus(false),
@@ -133,6 +138,78 @@ final class AdminController
         $this->master->deleteCategory($id);
 
         Helper::flash('success', 'Kategori dihapus secara permanen.');
+    }
+
+    private function storeLocation(): void
+    {
+        $this->master->createLocation([
+            'gedung'       => (string) ($_POST['gedung'] ?? ''),
+            'lantai'       => (string) ($_POST['lantai'] ?? ''),
+            'nama_ruangan' => (string) ($_POST['nama_ruangan'] ?? ''),
+            'keterangan'   => (string) ($_POST['keterangan'] ?? ''),
+            'status_aktif' => (string) ($_POST['status'] ?? 'Aktif'),
+        ]);
+
+        Helper::flash('success', 'Lokasi baru disimpan.');
+    }
+
+    private function updateLocation(): void
+    {
+        $id = $this->locationId();
+
+        if ($this->master->findLocation($id) === null) {
+            throw new InvalidArgumentException('Lokasi tidak ditemukan.');
+        }
+
+        $this->master->updateLocation($id, [
+            'gedung'       => (string) ($_POST['gedung'] ?? ''),
+            'lantai'       => (string) ($_POST['lantai'] ?? ''),
+            'nama_ruangan' => (string) ($_POST['nama_ruangan'] ?? ''),
+            'keterangan'   => (string) ($_POST['keterangan'] ?? ''),
+            'status_aktif' => (string) ($_POST['status'] ?? 'Aktif'),
+        ]);
+
+        Helper::flash('success', 'Lokasi berhasil diperbarui.');
+    }
+
+    private function setLocationStatus(bool $active): void
+    {
+        $id = $this->locationId();
+        $loc = $this->master->findLocation($id);
+
+        if ($loc === null) {
+            throw new InvalidArgumentException('Lokasi tidak ditemukan.');
+        }
+
+        $this->master->setLocationStatus($id, $active);
+
+        $label = $loc['gedung'] . ' - ' . $loc['nama_ruangan'];
+        Helper::flash('success', 'Lokasi ' . $label . ($active ? ' diaktifkan.' : ' dinonaktifkan.'));
+    }
+
+    private function deleteLocation(): void
+    {
+        $id = $this->locationId();
+
+        if ($this->master->findLocation($id) === null) {
+            throw new InvalidArgumentException('Lokasi tidak ditemukan.');
+        }
+
+        $this->master->deleteLocation($id);
+
+        Helper::flash('success', 'Lokasi dihapus secara permanen.');
+    }
+
+    private function locationId(): int
+    {
+        $raw = $_POST['id_lokasi'] ?? '';
+        $id = filter_var($raw, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+        if ($id === false || $id === null) {
+            throw new InvalidArgumentException('ID lokasi tidak valid.');
+        }
+
+        return $id;
     }
 
     /**
@@ -230,6 +307,10 @@ final class AdminController
      */
     private function redirectFor(string $action): string
     {
+        if (str_contains($action, 'location')) {
+            return '/pages/admin/lokasi.php';
+        }
+
         return str_contains($action, 'category') || str_contains($action, 'facility_type')
             ? '/pages/admin/kategori.php'
             : '/pages/admin/dashboard.php';

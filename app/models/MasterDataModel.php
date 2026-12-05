@@ -176,6 +176,29 @@ final class MasterDataModel
         return $counts;
     }
 
+    /**
+     * Jumlah barang aktif per lokasi (kolom "Barang" halaman lokasi).
+     *
+     * @return array<int, int> id_lokasi => jumlah barang
+     */
+    public function countItemsByLocation(): array
+    {
+        $statement = $this->pdo->query(
+            'SELECT l.id_lokasi, COUNT(i.id_barang) AS jumlah
+             FROM locations l
+             LEFT JOIN facility_items i ON i.id_lokasi = l.id_lokasi AND i.status_aktif = 1
+             GROUP BY l.id_lokasi'
+        );
+
+        $counts = [];
+
+        foreach ($statement->fetchAll() as $row) {
+            $counts[(int) $row['id_lokasi']] = (int) $row['jumlah'];
+        }
+
+        return $counts;
+    }
+
     // =================================================================
     // facility_types
     // =================================================================
@@ -420,7 +443,7 @@ final class MasterDataModel
         $lantai = trim((string) ($data['lantai'] ?? ''));
         $ruangan = trim((string) ($data['nama_ruangan'] ?? ''));
         $keterangan = trim((string) ($data['keterangan'] ?? ''));
-        $status = $this->normalizeActive($data['status_aktif'] ?? 1);
+        $status = $this->normalizeLocationStatus($data['status_aktif'] ?? 1);
 
         $this->assertLength($gedung, 1, 80, 'Gedung');
         $this->assertLength($lantai, 1, 20, 'Lantai');
@@ -485,7 +508,7 @@ final class MasterDataModel
 
         if (array_key_exists('status_aktif', $data)) {
             $sets[] = 'status_aktif = :status';
-            $params[':status'] = $this->normalizeActive($data['status_aktif']);
+            $params[':status'] = $this->normalizeLocationStatus($data['status_aktif']);
         }
 
         if ($sets === []) {
@@ -541,6 +564,33 @@ final class MasterDataModel
         }
 
         return ((int) (bool) $value) === 1 ? 1 : 0;
+    }
+
+    private function normalizeLocationStatus(mixed $value): int
+    {
+        if (is_bool($value)) {
+            return $value ? 1 : 0;
+        }
+
+        if (is_int($value)) {
+            if ($value === 1 || $value === 0) {
+                return $value;
+            }
+            throw new InvalidArgumentException('Status lokasi tidak valid.');
+        }
+
+        if (is_string($value)) {
+            $normalized = strtolower(trim($value));
+            if (in_array($normalized, ['1', 'aktif'], true)) {
+                return 1;
+            }
+            if (in_array($normalized, ['0', 'nonaktif'], true)) {
+                return 0;
+            }
+            throw new InvalidArgumentException('Status lokasi tidak valid.');
+        }
+
+        throw new InvalidArgumentException('Status lokasi tidak valid.');
     }
 
     private function normalizeIcon(string $icon): string
