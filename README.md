@@ -58,7 +58,8 @@ projek-uas-web/
 ├── AGENTS.md                      # Pedoman pengembangan proyek
 ├── docs/
 │   ├── prd.md                     # Kebutuhan produk
-│   └── design.md                  # Design system
+│   ├── design.md                  # Design system
+│   └── progress.md                # Progres pengembangan
 ├── database/
 │   ├── schema.sql                 # 9 tabel + 4 view (database pelaporan_fasilitas)
 │   └── seed.sql                   # Role, akun staf bawaan, dan master data sampel
@@ -120,7 +121,17 @@ Jangan menambahkan elemen `<aside>` atau `<header>` baru di dalam file page. Sem
 
 ---
 
-## 3. Panduan Instalasi
+## 3. Dokumentasi Tambahan
+
+Informasi detail mengenai pengembangan sistem dapat ditemukan pada dokumen berikut:
+
+- **[PRD (Product Requirements Document)](docs/prd.md)**: Kebutuhan produk.
+- **[Design System](docs/design.md)**: Panduan desain.
+- **[Progress Log](docs/progress.md)**: Catatan perkembangan implementasi fitur.
+
+---
+
+## 4. Panduan Instalasi
 
 1. **Clone / pindahkan proyek** ke direktori web server lokal (`htdocs` untuk XAMPP atau `www` untuk Laragon), mis. `C:\laragon\www\projek uas web`.
 
@@ -151,76 +162,6 @@ Jangan menambahkan elemen `<aside>` atau `<header>` baru di dalam file page. Sem
 ### Registrasi Mahasiswa
 
 Mahasiswa dapat melakukan registrasi mandiri melalui `pages/auth/register.php`. Backend selalu menetapkan `id_role = 1` (Mahasiswa), sehingga akun Petugas/Admin **tidak dapat dibuat** dari form publik. Petugas dan Admin hanya dibuat melalui seed.sql atau oleh Admin melalui halaman manajemen pengguna.
-
----
-
-## 4. Status Progres
-
-### ✅ Sudah Selesai
-
-- 9 tabel + 4 view dalam `database/schema.sql` (database `pelaporan_fasilitas`)
-- 24 halaman UI Frontend v2 (3 auth + 6 mahasiswa + 7 petugas + 8 admin)
-- Layout terpusat: `app/views/layouts/sidebar.php` dan `topbar.php`
-- Auth: Register Mahasiswa (self-registration), Single Login dengan redirect otomatis per role, Logout, `Auth::guard()` proteksi halaman per role
-- Profil & ganti password (Mahasiswa guard)
-- Model PDO: `UserModel`, `MasterDataModel`, `FacilityItemModel`, `ReportModel`
-- `AuthController`: register, login, logout
-- `AdminController`: handler POST operasi Admin (CRUD kategori) dengan guard `ROLE_ADMIN`, CSRF, try/catch, dan PRG redirect
-- `MasterDataModel::countItemsByCategory()` untuk kolom jumlah barang per kategori
-- `app.js`: handler `data-confirm` untuk dialog konfirmasi berfungsi (form tidak langsung terkirim, dialog muncul, POST dengan CSRF terkirim setelah konfirmasi)
-- `AGENTS.md`: pedoman permanen pengembangan proyek
-- Security: PDO Prepared Statements, `htmlspecialchars()`, bcrypt, CSRF, soft delete
-
-### ✅ CRUD Kategori: SELESAI
-
-CRUD Kategori (backend + UX) sudah selesai dan **lolos pengujian browser**:
-
-- [x] **Backend** READ kategori (tabel dari `MasterDataModel::allCategories()`)
-- [x] **Backend** CREATE kategori
-- [x] **Backend** UPDATE kategori (mode edit `?edit=`)
-- [x] **Backend** Soft deactivate kategori
-- [x] **Backend** Activate kembali kategori
-- [x] CSRF dan RBAC (`ROLE_ADMIN`) pada operasi kategori
-- [x] Dialog konfirmasi Nonaktifkan berfungsi (tombol `type="button"`, form tidak langsung terkirim, POST dengan CSRF terkirim setelah konfirmasi, status berubah menjadi Nonaktif)
-- [x] Tombol Tambah Kategori redundan di header sudah dihapus (form Tambah Kategori di sebelah kanan tabel dipertahankan)
-- [x] Pengujian browser CRUD kategori berhasil (Nonaktifkan → dialog → Batal tidak mengubah database / "Ya, lanjutkan" mengirim POST, dan Aktifkan kembali berhasil)
-
-> Catatan: tombol header yang mengarah ke form samping dihapus karena form Tambah Kategori sudah tersedia di sebelah kanan tabel. Dialog konfirmasi memakai tombol `type="button"` agar konsisten dengan halaman admin lain sehingga form tidak terkirim sebelum konfirmasi.
-
-### ❌ Belum Dikerjakan
-
-#### Modul Mahasiswa
-- [ ] Halaman mahasiswa masih menggunakan data dummy / statis (`facilities.js`), belum terhubung ke `ReportModel` / `FacilityItemModel`
-- [ ] Upload foto bukti kerusakan belum terintegrasi ke backend (`Uploader` belum dipakai pada `buat-laporan.php`)
-- [ ] Dashboard statistik masih hardcoded (angka statis), belum dari `ReportModel::statsSummary()`
-
-#### Modul Petugas
-- [ ] Verifikasi laporan (ubah status Menunggu → Diverifikasi / Ditolak)
-- [ ] Update status laporan ke Diproses / Selesai
-- [ ] Manajemen data barang fasilitas (tambah, edit, nonaktifkan/restore via `FacilityItemModel`)
-- [ ] Assign petugas ke laporan
-
-#### Modul Admin
-- [ ] CRUD Jenis Fasilitas (`facility_types`; saat ini hanya ditampilkan read-only di halaman kategori)
-- [ ] CRUD Lokasi (`MasterDataModel` sudah ada, belum dihubungkan UI admin)
-- [ ] Manajemen pengguna (data mahasiswa, data petugas, toggle aktif/nonaktif)
-- [ ] Manajemen laporan menyeluruh (lihat semua laporan semua user)
-- [ ] Dashboard Admin dinamis (statistik dari database, belum dari model)
-- [ ] Halaman pemantauan Data Barang Admin (melihat katalog barang fasilitas)
-
-#### Lainnya (Fase 3+)
-- [ ] Endpoint JSON di `api/` dan `assets/js/services/api-client.js`
-- [ ] Penggantian `facilities.js` dan data mock halaman Mahasiswa dengan data dari backend API
-- [ ] Pengujian end-to-end
-
-### 🧭 Roadmap Modul Admin Berikutnya
-
-1. CRUD Jenis Fasilitas (`facility_types`).
-2. CRUD Lokasi.
-3. Manajemen pengguna (mahasiswa & petugas).
-4. Manajemen laporan.
-5. Dashboard Admin dinamis.
-6. Data Barang Admin.
 
 ---
 
