@@ -52,6 +52,12 @@ final class AdminController
                 'update_category'     => $this->updateCategory(),
                 'deactivate_category' => $this->setCategoryStatus(false),
                 'activate_category'   => $this->setCategoryStatus(true),
+                'delete_category'     => $this->deleteCategory(),
+                'store_facility_type'      => $this->storeFacilityType(),
+                'update_facility_type'     => $this->updateFacilityType(),
+                'deactivate_facility_type' => $this->setFacilityTypeStatus(false),
+                'activate_facility_type'   => $this->setFacilityTypeStatus(true),
+                'delete_facility_type'     => $this->deleteFacilityType(),
                 default               => throw new InvalidArgumentException('Aksi tidak dikenal.'),
             };
         } catch (PDOException $exception) {
@@ -116,6 +122,19 @@ final class AdminController
             : 'Kategori ' . $label . ' dinonaktifkan.');
     }
 
+    private function deleteCategory(): void
+    {
+        $id = $this->categoryId();
+
+        if ($this->master->findCategory($id) === null) {
+            throw new InvalidArgumentException('Kategori tidak ditemukan.');
+        }
+
+        $this->master->deleteCategory($id);
+
+        Helper::flash('success', 'Kategori dihapus secara permanen.');
+    }
+
     /**
      * Validasi ID dari POST: wajib angka positif.
      */
@@ -130,6 +149,79 @@ final class AdminController
         return $id;
     }
 
+    private function storeFacilityType(): void
+    {
+        $this->master->createFacilityType([
+            'id_kategori'  => (int) ($_POST['id_kategori'] ?? 0),
+            'nama_fasilitas' => (string) ($_POST['nama'] ?? ''),
+            'deskripsi'    => (string) ($_POST['deskripsi'] ?? ''),
+            'icon'         => (string) ($_POST['icon'] ?? 'build'),
+            'status_aktif' => (string) ($_POST['status'] ?? 'Aktif'),
+        ]);
+
+        Helper::flash('success', 'Jenis fasilitas baru disimpan.');
+    }
+
+    private function updateFacilityType(): void
+    {
+        $id = $this->facilityTypeId();
+
+        if ($this->master->findFacilityType($id) === null) {
+            throw new InvalidArgumentException('Jenis fasilitas tidak ditemukan.');
+        }
+
+        $this->master->updateFacilityType($id, [
+            'id_kategori'  => (int) ($_POST['id_kategori'] ?? 0),
+            'nama_fasilitas' => (string) ($_POST['nama'] ?? ''),
+            'deskripsi'    => (string) ($_POST['deskripsi'] ?? ''),
+            'icon'         => (string) ($_POST['icon'] ?? 'build'),
+            'status_aktif' => (string) ($_POST['status'] ?? 'Aktif'),
+        ]);
+
+        Helper::flash('success', 'Jenis fasilitas berhasil diperbarui.');
+    }
+
+    private function setFacilityTypeStatus(bool $active): void
+    {
+        $id = $this->facilityTypeId();
+        $type = $this->master->findFacilityType($id);
+
+        if ($type === null) {
+            throw new InvalidArgumentException('Jenis fasilitas tidak ditemukan.');
+        }
+
+        $this->master->setFacilityTypeStatus($id, $active);
+
+        $label = (string) ($type['nama_fasilitas'] ?? '');
+        Helper::flash('success', $active
+            ? 'Jenis ' . $label . ' diaktifkan.'
+            : 'Jenis ' . $label . ' dinonaktifkan.');
+    }
+
+    private function facilityTypeId(): int
+    {
+        $id = (int) ($_POST['id_jenis'] ?? 0);
+
+        if ($id <= 0) {
+            throw new InvalidArgumentException('ID jenis fasilitas tidak valid.');
+        }
+
+        return $id;
+    }
+
+    private function deleteFacilityType(): void
+    {
+        $id = $this->facilityTypeId();
+
+        if ($this->master->findFacilityType($id) === null) {
+            throw new InvalidArgumentException('Jenis fasilitas tidak ditemukan.');
+        }
+
+        $this->master->deleteFacilityType($id);
+
+        Helper::flash('success', 'Jenis fasilitas dihapus secara permanen.');
+    }
+
     /**
      * Halaman asal aksi untuk redirect Post/Redirect/Get.
      *
@@ -138,7 +230,7 @@ final class AdminController
      */
     private function redirectFor(string $action): string
     {
-        return str_contains($action, 'category')
+        return str_contains($action, 'category') || str_contains($action, 'facility_type')
             ? '/pages/admin/kategori.php'
             : '/pages/admin/dashboard.php';
     }

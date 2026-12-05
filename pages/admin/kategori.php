@@ -26,9 +26,18 @@ $editCategory = null;
 $editId = (int) ($_GET['edit'] ?? 0);
 if ($editId > 0) {
     $editCategory = $master->findCategory($editId);
-
     if ($editCategory === null) {
         Helper::flash('error', 'Kategori yang akan diedit tidak ditemukan.');
+    }
+}
+
+// Mode edit jenis: ?edit_jenis=<id>
+$editJenis = null;
+$editJenisId = (int) ($_GET['edit_jenis'] ?? 0);
+if ($editJenisId > 0) {
+    $editJenis = $master->findFacilityType($editJenisId);
+    if ($editJenis === null) {
+        Helper::flash('error', 'Jenis fasilitas tidak ditemukan.');
     }
 }
 
@@ -91,11 +100,34 @@ $flashes = Helper::allFlash();
     $idKategori = (int) $category['id_kategori'];
     $namaKategori = (string) $category['nama_kategori'];
     $aktif = (int) $category['status_aktif'] === 1;
-    $jenis = implode(', ', $typesByCategory[$idKategori] ?? []);
+    $jenisList = $master->allFacilityTypes($idKategori);
   ?>
 <tr data-item data-cat="<?= $aktif ? 'Aktif' : 'Nonaktif' ?>">
     <td><?= Helper::e($namaKategori) ?></td>
-    <td><?= Helper::e($jenis === '' ? '-' : $jenis) ?></td>
+    <td>
+      <ul style="padding-left: 1.2rem; margin: 0;">
+        <?php foreach ($jenisList as $jenis): ?>
+          <li style="margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between;">
+            <span><?= Helper::e($jenis['nama_fasilitas']) ?> <?= ((int)$jenis['status_aktif'] !== 1) ? '<span class="pill" style="font-size:10px; padding:2px 6px; margin-left:4px;">Nonaktif</span>' : '' ?></span>
+            <div style="display:inline-flex; gap: 4px; align-items: center;">
+               <a href="kategori.php?edit_jenis=<?= $jenis['id_jenis'] ?>" class="icon-btn" style="width:24px;height:24px;" title="Edit"><span class="material-symbols-rounded" style="font-size:14px;">edit</span></a>
+               <form method="post" action="kategori.php" style="display:inline;">
+                 <?= Helper::csrfField() ?>
+                 <input type="hidden" name="action" value="<?= ((int)$jenis['status_aktif'] === 1) ? 'deactivate_facility_type' : 'activate_facility_type' ?>">
+                 <input type="hidden" name="id_jenis" value="<?= (int)$jenis['id_jenis'] ?>">
+                 <button type="submit" class="icon-btn" style="width:24px;height:24px;" title="<?= ((int)$jenis['status_aktif'] === 1) ? 'Nonaktifkan' : 'Aktifkan' ?>"<?php if ((int)$jenis['status_aktif'] === 1): ?> data-confirm="Jenis fasilitas <?= Helper::e($jenis['nama_fasilitas']) ?> tidak akan bisa dipilih." data-confirm-title="Nonaktifkan jenis fasilitas?"<?php endif; ?>><span class="material-symbols-rounded" style="font-size:14px;"><?= ((int)$jenis['status_aktif'] === 1) ? 'block' : 'check_circle' ?></span></button>
+               </form>
+               <form method="post" action="kategori.php" style="display:inline;">
+                 <?= Helper::csrfField() ?>
+                 <input type="hidden" name="action" value="delete_facility_type">
+                 <input type="hidden" name="id_jenis" value="<?= (int)$jenis['id_jenis'] ?>">
+                 <button type="button" class="icon-btn" style="width:24px;height:24px;" aria-label="Hapus <?= Helper::e($jenis['nama_fasilitas']) ?>" title="Hapus" data-confirm="Jenis fasilitas ini akan dihapus secara permanen dan tidak dapat dikembalikan. Pastikan data ini belum digunakan oleh barang atau laporan." data-confirm-title="Hapus Jenis Fasilitas?" data-confirm-ok="Ya, Hapus Permanen"><span class="material-symbols-rounded" style="font-size:14px;">delete</span></button>
+               </form>
+            </div>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+    </td>
     <td><?= (int) ($itemsByCategory[$idKategori] ?? 0) ?></td>
     <td><?= $aktif ? '<span class="pill aktif">Aktif</span>' : '<span class="pill">Nonaktif</span>' ?></td>
     <td class="actions"><div class="row">
@@ -105,6 +137,12 @@ $flashes = Helper::allFlash();
         <input type="hidden" name="action" value="<?= $aktif ? 'deactivate_category' : 'activate_category' ?>">
         <input type="hidden" name="id_kategori" value="<?= $idKategori ?>">
         <button type="submit" class="icon-btn" aria-label="<?= $aktif ? 'Nonaktifkan' : 'Aktifkan' ?> <?= Helper::e($namaKategori) ?>" title="<?= $aktif ? 'Nonaktifkan' : 'Aktifkan' ?>"<?php if ($aktif): ?> data-confirm="Kategori <?= Helper::e($namaKategori) ?> tidak akan tampil saat petugas menambah barang." data-confirm-title="Nonaktifkan kategori?"<?php endif; ?>><span class="material-symbols-rounded" aria-hidden="true"><?= $aktif ? 'block' : 'check_circle' ?></span></button>
+      </form>
+      <form method="post" action="kategori.php">
+        <?= Helper::csrfField() ?>
+        <input type="hidden" name="action" value="delete_category">
+        <input type="hidden" name="id_kategori" value="<?= $idKategori ?>">
+        <button type="button" class="icon-btn" aria-label="Hapus <?= Helper::e($namaKategori) ?>" title="Hapus" data-confirm="Kategori ini akan dihapus secara permanen dan tidak dapat dikembalikan. Pastikan tidak ada jenis fasilitas yang masih terhubung." data-confirm-title="Hapus Kategori?" data-confirm-ok="Ya, Hapus Permanen"><span class="material-symbols-rounded" aria-hidden="true">delete</span></button>
       </form>
     </div></td>
 </tr>
@@ -126,6 +164,32 @@ $flashes = Helper::allFlash();
   <div class="field"><label for="f-status">Status</label><select class="select" id="f-status" name="status"><option value="">Pilih status</option><option value="Aktif"<?php if (($editCategory['status_aktif'] ?? 1) == 1): ?> selected<?php endif; ?>>Aktif</option><option value="Nonaktif"<?php if ($editCategory !== null && (int) $editCategory['status_aktif'] !== 1): ?> selected<?php endif; ?>>Nonaktif</option></select></div>
   <div class="form-actions"><?php if ($editCategory !== null): ?><a class="btn btn-secondary" href="kategori.php">Batal</a><?php else: ?><button class="btn btn-secondary" type="reset">Batal</button><?php endif; ?><button class="btn btn-primary" type="submit"><?= $editCategory !== null ? 'Simpan Perubahan' : 'Simpan' ?></button></div>
 </form>
+
+<form class="card" id="form-jenis" method="post" action="kategori.php" novalidate>
+  <h2 class="t-headline-sm"><?= $editJenis !== null ? 'Edit Jenis Fasilitas' : 'Tambah Jenis Fasilitas' ?></h2>
+  <?= Helper::csrfField() ?>
+  <?php if ($editJenis !== null): ?>
+  <input type="hidden" name="action" value="update_facility_type">
+  <input type="hidden" name="id_jenis" value="<?= (int) $editJenis['id_jenis'] ?>">
+  <?php else: ?>
+  <input type="hidden" name="action" value="store_facility_type">
+  <?php endif; ?>
+  <div class="field"><label for="f-id-kategori">Kategori</label>
+  <select class="select" id="f-id-kategori" name="id_kategori" required>
+    <option value="">Pilih kategori</option>
+    <?php foreach ($categories as $cat): ?>
+      <option value="<?= (int)$cat['id_kategori'] ?>" <?= (($editJenis['id_kategori'] ?? 0) == $cat['id_kategori']) ? 'selected' : '' ?>><?= Helper::e($cat['nama_kategori']) ?></option>
+    <?php endforeach; ?>
+  </select></div>
+  <div class="field"><label for="f-jenis-nama">Nama Jenis Fasilitas</label>
+<input class="input" id="f-jenis-nama" name="nama" type="text" placeholder="mis. AC" value="<?= Helper::e($editJenis['nama_fasilitas'] ?? '') ?>" required></div>
+  <div class="field"><label for="f-jenis-deskripsi">Deskripsi</label>
+<input class="input" id="f-jenis-deskripsi" name="deskripsi" type="text" placeholder="Keterangan singkat" value="<?= Helper::e($editJenis['deskripsi'] ?? '') ?>"></div>
+  <div class="field"><label for="f-jenis-icon">Ikon (Material Symbols)</label>
+<input class="input" id="f-jenis-icon" name="icon" type="text" placeholder="mis. build" value="<?= Helper::e($editJenis['icon'] ?? 'build') ?>"></div>
+  <div class="field"><label for="f-jenis-status">Status</label><select class="select" id="f-jenis-status" name="status"><option value="Aktif"<?php if (($editJenis['status_aktif'] ?? 1) == 1): ?> selected<?php endif; ?>>Aktif</option><option value="Nonaktif"<?php if ($editJenis !== null && (int) $editJenis['status_aktif'] !== 1): ?> selected<?php endif; ?>>Nonaktif</option></select></div>
+  <div class="form-actions"><?php if ($editJenis !== null): ?><a class="btn btn-secondary" href="kategori.php">Batal</a><?php else: ?><button class="btn btn-secondary" type="reset">Batal</button><?php endif; ?><button class="btn btn-primary" type="submit"><?= $editJenis !== null ? 'Simpan Perubahan' : 'Simpan' ?></button></div>
+</form>
 </div>
   </main>
 </div>
@@ -135,7 +199,7 @@ $flashes = Helper::allFlash();
   <p data-dialog-text></p>
   <div class="form-actions">
     <button type="button" class="btn btn-secondary" data-dialog-cancel>Batal</button>
-    <button type="button" class="btn btn-danger" data-dialog-ok>Ya, lanjutkan</button>
+    <button type="button" class="btn btn-danger" data-dialog-ok data-dialog-ok-label>Ya, lanjutkan</button>
   </div>
 </dialog>
 <?= Auth::userScript() ?>

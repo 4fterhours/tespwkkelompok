@@ -115,6 +115,9 @@
         pendingForm = form;
         titleEl.textContent = btn.dataset.confirmTitle || "Konfirmasi tindakan";
         textEl.textContent = btn.dataset.confirm || "";
+        if (okBtn) {
+          okBtn.textContent = btn.dataset.confirmOk || "Ya, lanjutkan";
+        }
         dialog.showModal();
       });
     });
