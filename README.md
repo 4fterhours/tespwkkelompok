@@ -167,13 +167,13 @@ Mahasiswa dapat melakukan registrasi mandiri melalui `pages/auth/register.php`. 
 - `AuthController`: register, login, logout
 - `AdminController`: handler POST operasi Admin (CRUD kategori) dengan guard `ROLE_ADMIN`, CSRF, try/catch, dan PRG redirect
 - `MasterDataModel::countItemsByCategory()` untuk kolom jumlah barang per kategori
-- `app.js`: handler `data-confirm` untuk dialog konfirmasi sudah dibuat, tetapi interaksi di browser masih memerlukan perbaikan dan pengujian
+- `app.js`: handler `data-confirm` untuk dialog konfirmasi berfungsi (form tidak langsung terkirim, dialog muncul, POST dengan CSRF terkirim setelah konfirmasi)
 - `AGENTS.md`: pedoman permanen pengembangan proyek
 - Security: PDO Prepared Statements, `htmlspecialchars()`, bcrypt, CSRF, soft delete
 
-### CRUD Kategori: Backend Terimplementasi, UX Belum Selesai
+### ✅ CRUD Kategori: SELESAI
 
-Integrasi database CRUD Kategori sudah diimplementasikan, tetapi **belum dinyatakan selesai** sampai masalah UX berikut diperbaiki dan diuji di browser:
+CRUD Kategori (backend + UX) sudah selesai dan **lolos pengujian browser**:
 
 - [x] **Backend** READ kategori (tabel dari `MasterDataModel::allCategories()`)
 - [x] **Backend** CREATE kategori
@@ -181,11 +181,11 @@ Integrasi database CRUD Kategori sudah diimplementasikan, tetapi **belum dinyata
 - [x] **Backend** Soft deactivate kategori
 - [x] **Backend** Activate kembali kategori
 - [x] CSRF dan RBAC (`ROLE_ADMIN`) pada operasi kategori
-- [ ] Dialog konfirmasi Nonaktifkan Kategori belum muncul saat diuji melalui browser
-- [ ] Tombol Tambah Kategori di header masih redundan dan perlu dihapus
-- [ ] Pengujian browser CRUD kategori masih perlu dilanjutkan
+- [x] Dialog konfirmasi Nonaktifkan berfungsi (tombol `type="button"`, form tidak langsung terkirim, POST dengan CSRF terkirim setelah konfirmasi, status berubah menjadi Nonaktif)
+- [x] Tombol Tambah Kategori redundan di header sudah dihapus (form Tambah Kategori di sebelah kanan tabel dipertahankan)
+- [x] Pengujian browser CRUD kategori berhasil (Nonaktifkan → dialog → Batal tidak mengubah database / "Ya, lanjutkan" mengirim POST, dan Aktifkan kembali berhasil)
 
-> Catatan: implementasi backend sudah teruji lewat request HTTP langsung, namun alur UX di browser (khususnya dialog konfirmasi) belum lolos pengujian pengguna.
+> Catatan: tombol header yang mengarah ke form samping dihapus karena form Tambah Kategori sudah tersedia di sebelah kanan tabel. Dialog konfirmasi memakai tombol `type="button"` agar konsisten dengan halaman admin lain sehingga form tidak terkirim sebelum konfirmasi.
 
 ### ❌ Belum Dikerjakan
 
@@ -201,26 +201,26 @@ Integrasi database CRUD Kategori sudah diimplementasikan, tetapi **belum dinyata
 - [ ] Assign petugas ke laporan
 
 #### Modul Admin
+- [ ] CRUD Jenis Fasilitas (`facility_types`; saat ini hanya ditampilkan read-only di halaman kategori)
+- [ ] CRUD Lokasi (`MasterDataModel` sudah ada, belum dihubungkan UI admin)
 - [ ] Manajemen pengguna (data mahasiswa, data petugas, toggle aktif/nonaktif)
-- [ ] Manajemen lokasi fasilitas (`MasterDataModel` sudah ada, belum dihubungkan UI admin)
-- [ ] Manajemen jenis fasilitas (halaman kategori saat ini hanya menampilkan jenis secara read-only)
 - [ ] Manajemen laporan menyeluruh (lihat semua laporan semua user)
+- [ ] Dashboard Admin dinamis (statistik dari database, belum dari model)
+- [ ] Halaman pemantauan Data Barang Admin (melihat katalog barang fasilitas)
 
 #### Lainnya (Fase 3+)
 - [ ] Endpoint JSON di `api/` dan `assets/js/services/api-client.js`
 - [ ] Penggantian `facilities.js` dan data mock halaman Mahasiswa dengan data dari backend API
 - [ ] Pengujian end-to-end
 
-### 🧭 Roadmap Pekerjaan Berikutnya
+### 🧭 Roadmap Modul Admin Berikutnya
 
-1. Perbaiki UX dialog konfirmasi Nonaktifkan Kategori agar muncul di browser.
-2. Hapus tombol Tambah Kategori redundan di header.
-3. Lanjutkan dan selesaikan pengujian browser CRUD kategori, lalu tandai modul selesai.
-4. Hubungkan manajemen lokasi dan jenis fasilitas ke UI admin.
-5. Manajemen pengguna (mahasiswa & petugas) oleh Admin.
-6. Modul Petugas: verifikasi laporan dan update status.
-7. Modul Mahasiswa: integrasi backend laporan dan upload foto.
-8. Endpoint JSON `api/` dan `api-client.js` (Fase 3).
+1. CRUD Jenis Fasilitas (`facility_types`).
+2. CRUD Lokasi.
+3. Manajemen pengguna (mahasiswa & petugas).
+4. Manajemen laporan.
+5. Dashboard Admin dinamis.
+6. Data Barang Admin.
 
 ---
 
