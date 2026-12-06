@@ -40,10 +40,26 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
     - POST tanpa token CSRF ditolak: PASS.
     - GET halaman Admin oleh pengguna non-Admin ditolak: PASS.
     - POST controller oleh pengguna non-Admin ditolak: PASS.
+- **Fase 2: Manajemen Pengguna (Backend & Code Review):** Selesai.
+  - CREATE Mahasiswa & Petugas (`store_user`).
+  - UPDATE profil Mahasiswa & Petugas (`update_user` — nama, email, NIM/NIP, no_hp; tanpa password/role/status).
+  - Aktivasi & Penonaktifan akun (`activate_user`, `deactivate_user`) dengan batasan: hanya Mahasiswa/Petugas, Admin tidak bisa nonaktifkan diri sendiri.
+  - Validasi ketat: `postString()` menolak array/objek, trim kondisional (password `trim=false`), UTF-8 validation (`isValidUtf8`, `utf8Strlen`), panjang kolom sesuai schema (nama 100, email 120, nim_nip 20, no_hp 20).
+  - Penanganan duplikasi email & NIM/NIP via `translateDuplicate` → `RuntimeException` user-friendly.
+  - Role fallback lazy: baca `role` dulu, fallback ke `nama_role` jika kosong.
+  - `updateManagedProfile()` mengembalikan `bool`; controller menangkap `false` → flash error.
+  - CSRF & redirect aman: `return_to` divalidasi allowlist 5 halaman sebelum CSRF check; gagal CSRF redirect aman.
 
 ## B. Sedang Dikerjakan
 
-_Tidak ada fitur yang sedang dikerjakan._
+- **Fase 3: Integrasi Frontend Manajemen Pengguna** (Data Mahasiswa & Data Petugas):
+  - Halaman `pages/admin/data-mahasiswa.php` & `pages/admin/data-petugas.php` terhubung ke database via `UserModel::getByRole()`.
+  - Pencarian (GET `search`) & filter status (GET `status`) berfungsi; parameter divalidasi & pertahankan filter via `http_build_query`.
+  - Form CREATE & UPDATE (inline split layout, konsisten `lokasi.php`/`kategori.php`): field lengkap, CSRF, `return_to`, hidden `role` (Mahasiswa/Petugas), password hanya CREATE.
+  - Aktivasi/Nonaktifkan via form POST + CSRF + `return_to` + dialog konfirmasi (existing JS).
+  - Flash message ditampilkan via `Helper::allFlash()` + escape.
+  - Validasi GET: `search` string trim, `status` dalam `STATUS_AKUN_LIST`, `edit` validasi int positif + pembatasan role.
+  - **Pengujian browser BELUM dilakukan** (CREATE, UPDATE, aktivasi, search, filter, flash, redirect CSRF gagal, persist filter).
 
 ## C. Belum Dikerjakan
 
@@ -59,7 +75,6 @@ _Tidak ada fitur yang sedang dikerjakan._
 - [ ] Assign petugas.
 
 ### Modul Admin
-- [ ] Manajemen pengguna (mahasiswa & petugas).
 - [ ] Manajemen laporan menyeluruh.
 - [ ] Dashboard Admin dinamis.
 - [ ] Halaman pemantauan Data Barang Admin.
@@ -71,7 +86,7 @@ _Tidak ada fitur yang sedang dikerjakan._
 ## D. Roadmap Pengembangan
 
 1. CRUD Lokasi.
-2. Manajemen pengguna.
+2. Manajemen pengguna (backend selesai, frontend integrasi berlangsung).
 3. Manajemen laporan.
 4. Dashboard Admin dinamis.
 5. Halaman pemantauan Data Barang Admin.

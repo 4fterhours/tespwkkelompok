@@ -45,9 +45,16 @@ final class AdminController
 
         Auth::guard([ROLE_ADMIN]);
 
+        // Validasi redirectTarget aman (Allowlist)
+        $allowed = ['/pages/admin/data-mahasiswa.php', '/pages/admin/data-petugas.php', '/pages/admin/lokasi.php', '/pages/admin/kategori.php', '/pages/admin/dashboard.php'];
+        $returnTo = (string) ($_POST['return_to'] ?? '');
+        if (in_array($returnTo, $allowed, true)) {
+            $this->redirectTarget = $returnTo;
+        }
+
         if (!Helper::verifyCsrf($_POST['csrf_token'] ?? null)) {
             Helper::flash('error', 'Sesi formulir kedaluwarsa. Muat ulang halaman lalu coba lagi.');
-            Helper::redirect($this->redirectFor((string) ($_POST['action'] ?? '')));
+            Helper::redirect($this->redirectTarget ?? '/pages/admin/dashboard.php');
         }
 
         $action = (string) ($_POST['action'] ?? '');
@@ -71,6 +78,8 @@ final class AdminController
                 'delete_facility_type'     => $this->deleteFacilityType(),
                 'deactivate_user'          => $this->setUserStatus(false),
                 'activate_user'            => $this->setUserStatus(true),
+                'store_user'               => $this->storeUser(),
+                'update_user'              => $this->updateUser(),
                 default               => throw new InvalidArgumentException('Aksi tidak dikenal.'),
             };
         } catch (PDOException $exception) {
@@ -208,6 +217,32 @@ final class AdminController
         Helper::flash('success', 'Lokasi dihapus secara permanen.');
     }
 
+    /**
+     * Membaca dan memvalidasi input string POST secara ketat (menolak array, objek, non-scalar).
+     */
+    private function postString(string $key, string $default = '', bool $trim = true): string
+    {
+        if (!isset($_POST[$key])) {
+            return $default;
+        }
+
+        $value = $_POST[$key];
+
+        if (is_array($value) || is_object($value) || is_resource($value)) {
+            throw new InvalidArgumentException('Format input tidak valid.');
+        }
+
+        if (is_bool($value)) {
+            $value = $value ? '1' : '0';
+        }
+
+        if (!is_scalar($value)) {
+            throw new InvalidArgumentException('Format input tidak valid.');
+        }
+
+        $str = (string) $value;
+        return $trim ? trim($str) : $str;
+    }
     private function locationId(): int
     {
         $raw = $_POST['id_lokasi'] ?? '';
@@ -372,6 +407,115 @@ final class AdminController
         }
 
         return $id;
+    }
+
+    private function storeUser(): void
+    {
+        $nama = $this->postString('nama');
+        $email = strtolower($this->postString('email'));
+        $nimNip = $this->postString('nim_nip');
+        $noHp = $this->postString('no_hp');
+        $password = $this->postString('password', '', false);
+
+        $roleName = $this->postString('role');
+        if ($roleName === '') {
+            $roleName = $this->postString('nama_role');
+        }
+
+        if ($roleName === '' || !in_array($roleName, [ROLE_MAHASISWA, ROLE_PETUGAS], true)) {
+            throw new InvalidArgumentException('Role wajib dikirim dan hanya boleh Mahasiswa atau Petugas.');
+        }
+
+        if ($nama === '' || $email === '' || $nimNip === '' || $password === '') {
+            throw new InvalidArgumentException('Nama, email, NIM/NIP, dan password wajib diisi.');
+        }
+
+        if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+            throw new InvalidArgumentException('Format email tidak valid.');
+        }
+
+        $roles = $this->users->roles();
+        $idRole = 0;
+        foreach ($roles as $r) {
+            if (($r['nama_role'] ?? '') === $roleName) {
+                $idRole = (int) ($r['id_role'] ?? 0);
+                break;
+            }
+        }
+
+        if ($idRole <= 0) {
+            throw new InvalidArgumentException('Role yang dipilih tidak valid.');
+        }
+
+        $this->redirectTarget = ($roleName === ROLE_PETUGAS)
+            ? '/pages/admin/data-petugas.php'
+            : '/pages/admin/data-mahasiswa.php';
+
+        if ($this->users->emailExists($email)) {
+            throw new RuntimeException('Email sudah terdaftar.');
+        }
+
+        if ($this->users->nimNipExists($nimNip)) {
+            throw new RuntimeException('NIM/NIP sudah terdaftar.');
+        }
+
+        $this->users->create([
+            'id_role'     => $idRole,
+            'nama'        => $nama,
+            'email'       => $email,
+            'password'    => $password,
+            'nim_nip'     => $nimNip,
+            'no_hp'       => $noHp,
+            'status_akun' => STATUS_AKUN_AKTIF,
+        ]);
+
+        Helper::flash('success', 'Akun ' . $nama . ' berhasil ditambahkan.');
+    }
+
+    private function updateUser(): void
+    {
+        $targetId = $this->userId();
+        $target = $this->users->findById($targetId);
+
+        if ($target === null) {
+            throw new InvalidArgumentException('Akun tidak ditemukan.');
+        }
+
+        $targetRole = (string) ($target['nama_role'] ?? '');
+        if (!in_array($targetRole, [ROLE_MAHASISWA, ROLE_PETUGAS], true)) {
+            throw new InvalidArgumentException('Hanya akun Mahasiswa atau Petugas yang dapat dikelola.');
+        }
+
+        $this->redirectTarget = ($targetRole === ROLE_PETUGAS)
+            ? '/pages/admin/data-petugas.php'
+            : '/pages/admin/data-mahasiswa.php';
+
+        $nama = $this->postString('nama');
+        $email = strtolower($this->postString('email'));
+        $nimNip = $this->postString('nim_nip');
+        $noHp = $this->postString('no_hp');
+
+        if ($nama === '' || $email === '' || $nimNip === '') {
+            throw new InvalidArgumentException('Nama, email, dan NIM/NIP wajib diisi.');
+        }
+
+        if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+            throw new InvalidArgumentException('Format email tidak valid.');
+        }
+
+        $updated = $this->users->updateManagedProfile($targetId, [
+            'nama'    => $nama,
+            'email'   => $email,
+            'nim_nip' => $nimNip,
+            'no_hp'   => $noHp,
+        ]);
+
+        if (!$updated) {
+            Helper::flash('error', 'Gagal memperbarui data akun.');
+            return;
+        }
+
+        Helper::flash('success', 'Data akun ' . $nama . ' berhasil diperbarui.');
     }
 
     /**
