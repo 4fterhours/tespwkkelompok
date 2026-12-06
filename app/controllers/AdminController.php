@@ -52,14 +52,16 @@ final class AdminController
             $this->redirectTarget = $returnTo;
         }
 
-        if (!Helper::verifyCsrf($_POST['csrf_token'] ?? null)) {
-            Helper::flash('error', 'Sesi formulir kedaluwarsa. Muat ulang halaman lalu coba lagi.');
-            Helper::redirect($this->redirectTarget ?? '/pages/admin/dashboard.php');
-        }
-
         $action = (string) ($_POST['action'] ?? '');
 
         try {
+            // Validasi CSRF sebelum dispatch action
+            $csrfToken = $_POST['csrf_token'] ?? null;
+            if (!is_string($csrfToken)) {
+                throw new RuntimeException('Token CSRF tidak valid.');
+            }
+            Helper::requireCsrf($csrfToken);
+
             match ($action) {
                 'store_category'      => $this->storeCategory(),
                 'update_category'     => $this->updateCategory(),

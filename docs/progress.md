@@ -60,17 +60,49 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
   - Role fallback lazy: baca `role` dulu, fallback ke `nama_role` jika kosong.
   - `updateManagedProfile()` mengembalikan `bool`; controller menangkap `false` → flash error.
   - CSRF & redirect aman: `return_to` divalidasi allowlist 5 halaman sebelum CSRF check; gagal CSRF redirect aman.
+- **Fase 3: Manajemen Pengguna — Integrasi Frontend (Data Mahasiswa & Data Petugas):**
+  - Halaman `pages/admin/data-mahasiswa.php` & `pages/admin/data-petugas.php` terhubung ke database via `UserModel::getByRole()`.
+  - Pencarian (GET `search`) & filter status (GET `status`) berfungsi; parameter divalidasi & pertahankan filter via `http_build_query` dengan callback eksplisit mempertahankan string `"0"`.
+  - Form CREATE & UPDATE (inline split layout, konsisten `lokasi.php`/`kategori.php`): field lengkap, CSRF, `return_to`, hidden `role` (Mahasiswa/Petugas), password hanya CREATE.
+  - Aktivasi/Nonaktifkan via form POST + CSRF + `return_to` + dialog konfirmasi (existing JS).
+  - Flash message ditampilkan via `Helper::allFlash()` + escape dengan fallback tipe aman (`$rawFlashType = $flash['type'] ?? 'info'`).
+  - Validasi GET: `search` string trim, `status` dalam `STATUS_AKUN_LIST`, `edit` validasi int positif + pembatasan role.
+  - **Pengujian Browser (terkonfirmasi):**
+    - CREATE Mahasiswa: **PASS**
+    - CREATE Petugas: **PASS**
+    - UPDATE Mahasiswa: **PASS**
+    - UPDATE Petugas: **PASS**
+    - Persistensi data setelah refresh: **PASS**
+    - Flash success (CREATE/UPDATE): **PASS**
+    - Flash error (validasi/duplikat): **PASS**
+    - Search Mahasiswa dan Petugas: **PASS**
+    - Filter status: **PASS**
+    - Pencarian dengan keyword `"0"` pada Data Mahasiswa: **PASS**
+    - Pencarian dengan keyword `"0"` pada Data Petugas: **PASS**
+    - Keyword `"0"` tetap dipertahankan ketika filter Semua, Aktif, dan Nonaktif dipilih: **PASS**
+    - Parameter search dan status tetap dipertahankan dengan benar pada URL: **PASS**
+    - CSRF token valid: **PASS**
+    - CSRF token palsu (`invalid-token-test`): **PASS** (ditolak, flash error, redirect aman)
+    - CSRF token tidak disertakan: **PASS** (ditolak, flash error, redirect aman)
+    - CSRF token kosong: **PASS** (ditolak, flash error, redirect aman)
+    - CSRF token array (`csrf_token[]=array-token-test`): **PASS** (ditolak, flash error "Token CSRF tidak valid.", redirect ke daftar mahasiswa, data ID 4 tidak berubah)
+    - RBAC tanpa login: **PASS** (redirect login + flash error)
+    - RBAC sebagai Mahasiswa: **PASS** (redirect dashboard Mahasiswa + flash error)
+    - RBAC sebagai Petugas: **PASS** (redirect dashboard Petugas + flash error)
+    - Edit menggunakan ID Admin: **PASS** (pesan penolakan "Hanya akun Mahasiswa atau Petugas yang dapat dikelola.")
+    - Aktivasi dan penonaktifan akun Mahasiswa/Petugas: **PASS**
+  - **Rekapitulasi pengujian CSRF (seluruh skenario PASS):**
+    | Skenario | Status |
+    | --- | --- |
+    | Token CSRF valid | PASS |
+    | Token CSRF tidak valid | PASS |
+    | Token CSRF tidak disertakan | PASS |
+    | Token CSRF kosong | PASS |
+    | Token CSRF berbentuk array | PASS |
 
 ## B. Sedang Dikerjakan
 
-- **Fase 3: Integrasi Frontend Manajemen Pengguna** (Data Mahasiswa & Data Petugas):
-  - Halaman `pages/admin/data-mahasiswa.php` & `pages/admin/data-petugas.php` terhubung ke database via `UserModel::getByRole()`.
-  - Pencarian (GET `search`) & filter status (GET `status`) berfungsi; parameter divalidasi & pertahankan filter via `http_build_query`.
-  - Form CREATE & UPDATE (inline split layout, konsisten `lokasi.php`/`kategori.php`): field lengkap, CSRF, `return_to`, hidden `role` (Mahasiswa/Petugas), password hanya CREATE.
-  - Aktivasi/Nonaktifkan via form POST + CSRF + `return_to` + dialog konfirmasi (existing JS).
-  - Flash message ditampilkan via `Helper::allFlash()` + escape.
-  - Validasi GET: `search` string trim, `status` dalam `STATUS_AKUN_LIST`, `edit` validasi int positif + pembatasan role.
-  - **Pengujian browser BELUM dilakukan** (CREATE, UPDATE, aktivasi, search, filter, flash, redirect CSRF gagal, persist filter).
+*(Belum ada pekerjaan yang sedang dikerjakan.)*
 
 ## C. Belum Dikerjakan
 
@@ -97,7 +129,7 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
 ## D. Roadmap Pengembangan
 
 1. CRUD Lokasi.
-2. Manajemen pengguna (backend selesai, frontend integrasi berlangsung).
+2. Manajemen pengguna (backend selesai, frontend integrasi selesai).
 3. Manajemen laporan.
 4. Dashboard Admin dinamis.
 5. Halaman pemantauan Data Barang Admin.

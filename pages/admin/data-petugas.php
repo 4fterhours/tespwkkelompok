@@ -59,6 +59,8 @@ if (is_string($editRaw) || is_int($editRaw)) {
 }
 
 $petugasList = $usersModel->getByRole(ROLE_PETUGAS, $status, $search);
+
+$flashes = Helper::allFlash();
 ?>
 <!doctype html>
 <html lang="id">
@@ -78,17 +80,38 @@ $petugasList = $usersModel->getByRole(ROLE_PETUGAS, $status, $search);
 <?php require __DIR__ . '/../../app/views/layouts/sidebar.php'; ?>
 <div class="main">
   <?php require __DIR__ . '/../../app/views/layouts/topbar.php'; ?>
-  <main class="content">
-    <?php $flashes = Helper::allFlash(); foreach ($flashes as $flash): ?>
-    <div class="note" role="alert" style="margin-bottom:12px">
-        <?= Helper::e($flash['message']) ?>
-    </div>
-    <?php endforeach; ?>
+<main class="content">
+    <?php if ($flashes !== []): ?>
+      <div class="stack-sm">
+        <?php foreach ($flashes as $flash): ?>
+          <?php
+            $rawFlashType = $flash['type'] ?? 'info';
+            $flashType = in_array($rawFlashType, ['success', 'error', 'info'], true)
+                ? $rawFlashType
+                : 'info';
+            $flashStyle = match ($flashType) {
+                'success' => 'background:var(--completed-bg);color:var(--completed-text);border-color:var(--completed-border)',
+                'error'   => 'background:var(--error-bg);color:var(--error-text);border-color:var(--error-border)',
+                default   => 'background:var(--verified-bg);color:var(--verified-text);border-color:var(--verified-border)',
+            };
+            $flashIcon = match ($flashType) {
+                'success' => 'check_circle',
+                'error'   => 'error',
+                default   => 'info',
+            };
+          ?>
+          <div class="note" role="alert" style="<?= $flashStyle ?>; margin-bottom:12px">
+            <span class="material-symbols-rounded" aria-hidden="true"><?= $flashIcon ?></span>
+            <span><?= Helper::e($flash['message'] ?? '') ?></span>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    <?php endif; ?>
     <div class="page-head">
       <div class="titles"><h1 class="t-display-m">Data Petugas</h1><p class="secondary">Kelola akun petugas sarana dan prasarana.</p></div>
     </div>
 <div data-filter-scope class="stack">
-<div class="filters"><form method="GET" class="searchbox"><span class="material-symbols-rounded" aria-hidden="true">search</span><input class="input" name="search" type="search" placeholder="Cari ID, nama, atau email" value="<?= Helper::e((string)($search ?? '')) ?>" aria-label="Cari ID, nama, atau email"></form><div class="chips"><a href="<?= Helper::e($baseQuery) ?>" class="chip <?= $status === null ? 'active' : '' ?>">Semua</a><a href="<?= Helper::e($baseQuery . ($baseQuery !== '?' ? '&' : '?') . 'status=' . Helper::e(STATUS_AKUN_AKTIF)) ?>" class="chip <?= $status === STATUS_AKUN_AKTIF ? 'active' : '' ?>">Aktif</a><a href="<?= Helper::e($baseQuery . ($baseQuery !== '?' ? '&' : '?') . 'status=' . Helper::e(STATUS_AKUN_NONAKTIF)) ?>" class="chip <?= $status === STATUS_AKUN_NONAKTIF ? 'active' : '' ?>">Nonaktif</a></div></div>
+<div class="filters"><form method="GET" class="searchbox"><span class="material-symbols-rounded" aria-hidden="true">search</span><input class="input" name="search" type="search" placeholder="Cari ID, nama, atau email" value="<?= Helper::e((string)($search ?? '')) ?>" aria-label="Cari ID, nama, atau email"></form><div class="chips"><a href="<?= Helper::e('data-petugas.php' . ($search !== null ? '?' . http_build_query(['search' => $search]) : '')) ?>" class="chip <?= $status === null ? 'active' : '' ?>">Semua</a><a href="<?= Helper::e('data-petugas.php?' . http_build_query(array_filter(['search' => $search, 'status' => STATUS_AKUN_AKTIF], static fn ($value) => $value !== null && $value !== ''))) ?>" class="chip <?= $status === STATUS_AKUN_AKTIF ? 'active' : '' ?>">Aktif</a><a href="<?= Helper::e('data-petugas.php?' . http_build_query(array_filter(['search' => $search, 'status' => STATUS_AKUN_NONAKTIF], static fn ($value) => $value !== null && $value !== ''))) ?>" class="chip <?= $status === STATUS_AKUN_NONAKTIF ? 'active' : '' ?>">Nonaktif</a></div></div>
 <div class="card flush"><div class="table-wrap"><table id="tbl-petugas" style="min-width:860px"><thead><tr><th scope='col'>ID Petugas</th><th scope='col'>Nama Lengkap</th><th scope='col'>Email</th><th scope='col'>Telepon</th><th scope='col'>Status</th><th scope='col'>Aksi</th></tr></thead><tbody>
 <?php foreach ($petugasList as $u): ?>
 <tr><td><?= Helper::e((string)$u['nim_nip']) ?></td><td><?= Helper::e((string)$u['nama']) ?></td><td><?= Helper::e((string)$u['email']) ?></td><td><?= Helper::e((string)($u['no_hp'] ?? '-')) ?></td><td><span class="pill <?= ($u['status_akun'] === STATUS_AKUN_AKTIF) ? 'aktif' : '' ?>"><?= Helper::e((string)$u['status_akun']) ?></span></td><td class="actions"><div class="row">
