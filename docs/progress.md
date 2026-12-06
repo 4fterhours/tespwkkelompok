@@ -100,6 +100,25 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
     | Token CSRF kosong | PASS |
     | Token CSRF berbentuk array | PASS |
 
+- **Modul Admin — Slice 1: Manajemen Laporan (Daftar Laporan Read-Only):**
+  - Implementasi halaman `pages/admin/manajemen-laporan.php` dinamis menggunakan `ReportModel`.
+  - Integrasi `ReportModel::all()` dan `countAll()` untuk penyajian data laporan dari database.
+  - Fitur pencarian server-side (mendukung keyword `"0"` dan penanganan input non-scalar/array secara aman di `ReportModel::buildWhere()`).
+  - Filter status laporan lengkap (Semua, Menunggu, Diverifikasi, Diproses, Selesai, Ditolak).
+  - Pagination 10 data per halaman dengan normalisasi parameter URL (hanya membawa `q`, `status`, dan `page`).
+  - Keamanan: Validasi ketat parameter `GET`, allowlist mapping class badge status menggunakan konstanta, dan escaping output via `Helper::e()`.
+  - **Pengujian Browser (terkonfirmasi):**
+    - Data dari database tampil: **PASS**
+    - Pencarian laporan: **PASS**
+    - Filter status (Semua, Menunggu, Diverifikasi, Diproses, Selesai, Ditolak): **PASS**
+    - Pagination satu halaman: **PASS**
+    - Hasil pencarian kosong: **PASS**
+    - Pagination multi-halaman: **Belum diuji** (database hanya berisi 1 laporan)
+    - Pencarian keyword `"0"` melalui browser: **Belum dikonfirmasi**
+  - **Pemeriksaan Sintaks & Keamanan:**
+    - PHP syntax check `manajemen-laporan.php`: **PASS**
+    - PHP syntax check `ReportModel.php`: **PASS**
+
 ## B. Sedang Dikerjakan
 
 *(Belum ada pekerjaan yang sedang dikerjakan.)*
@@ -118,7 +137,7 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
 - [ ] Assign petugas.
 
 ### Modul Admin
-- [ ] Manajemen laporan menyeluruh.
+- [ ] Manajemen laporan (Slice 2: Detail Laporan dan Aksi Admin).
 - [ ] Dashboard Admin dinamis.
 - [ ] Halaman pemantauan Data Barang Admin.
 
