@@ -40,6 +40,17 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
     - POST tanpa token CSRF ditolak: PASS.
     - GET halaman Admin oleh pengguna non-Admin ditolak: PASS.
     - POST controller oleh pengguna non-Admin ditolak: PASS.
+- **Accordion Lokasi Kampus & Kategori Fasilitas:**
+  - Implementasi tampilan accordion menggunakan native HTML `<details>` dan `<summary>` dengan styling terisolasi via CSS `.saas-accordion` (`.acc-item`, `.acc-header`, `.acc-content`, `.acc-row-item`).
+  - **Hierarki Lokasi Kampus:** Gedung → Lantai → Ruangan (Ruangan tampil sebagai baris kompak beserta status, jumlah barang aktif, dan tombol aksi).
+  - **Hierarki Kategori Fasilitas:** Kategori → Jenis Fasilitas (Jenis fasilitas tampil sebagai baris kompak beserta tombol aksi).
+  - Accordion dalam **kondisi awal tertutup (collapsed)** ketika halaman pertama kali dimuat.
+  - Sederhanakan form Jenis Fasilitas dengan menghapus input field Ikon Material Symbols (backend secara otomatis menangani ikon bawaan `build`).
+  - Hapus tampilan ikon dari baris daftar Jenis Fasilitas untuk keterbacaan antarmuka yang bersih.
+  - **Pengujian Browser:**
+    - Lokasi Kampus: 8/8 PASS (Navigasi Gedung/Lantai/Ruangan, Status, Aksi CRUD, Kondisi awal tertutup).
+    - Kategori Fasilitas: 9/9 PASS (Navigasi Kategori/Jenis Fasilitas, Status, Form Jenis Fasilitas tanpa field Ikon, Daftar tanpa Ikon, Aksi CRUD, Kondisi awal tertutup).
+    - Total: **17/17 skenario PASS**, tanpa temuan.
 - **Fase 2: Manajemen Pengguna (Backend & Code Review):** Selesai.
   - CREATE Mahasiswa & Petugas (`store_user`).
   - UPDATE profil Mahasiswa & Petugas (`update_user` — nama, email, NIM/NIP, no_hp; tanpa password/role/status).
