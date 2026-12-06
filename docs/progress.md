@@ -100,6 +100,23 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
     | Token CSRF kosong | PASS |
     | Token CSRF berbentuk array | PASS |
 
+- **Modul Mahasiswa — Fase 1: Buat Laporan (Backend & Integrasi Halaman):**
+  - **F6 — Sinkronisasi preview foto dengan FileList:** Implementasi `Map`-based file reference + `DataTransfer` di `assets/js/app.js` (baris 189–246). Menghapus preview merevisi `fileInput.files` dengan benar, melepas `objectURL`, membersihkan referensi `Map`.
+  - **C1 — Pembatasan akses API master data:** Tambahkan `Auth::hasRole(ROLE_MAHASISWA)` pada `api/facility-types.php`, `api/facility-items.php`, `api/locations.php`. Hanya Mahasiswa yang boleh memanggil dropdown jenis fasilitas, lokasi, dan barang.
+  - **B5 — Validasi maksimal 5 foto di sisi server + penanganan error upload:** Di `MahasiswaController::storeReport()`:
+    - Pre-upload scan menghitung semua file non-`NO_FILE`, menolak >5 sebelum upload dimulai.
+    - Cek error `UPLOAD_ERR_*` non-OK/non-NO_FILE; cleanup file yang sudah tersimpan; flash error; redirect.
+    - Token idempotensi dipertahankan saat error.
+  - **MahasiswaController (`app/controllers/MahasiswaController.php`):** Implementasi `handle()` → `storeReport()` lengkap dengan:
+    - Validasi CSRF, idempotensi, field wajib (id_barang, prioritas, deskripsi).
+    - Upload foto via `Uploader::store()` (maks 5 MB, ekstensi JPG/PNG/WebP, nama aman).
+    - Transaksi database: insert `laporan` + batch insert `foto_laporan`.
+    - Cleanup file orphan jika DB gagal.
+    - Flash success dengan `kode_laporan` + redirect ke riwayat; flash error + redirect kembali form.
+  - **Perbaikan parameter `ReportModel::create()`:** Path foto dikirim sebagai argumen ke-2 (`create(array $data, array $photoPaths)`), bukan di dalam array data utama.
+  - **Exception handling & cleanup:** Tangkap `InvalidArgumentException|RuntimeException` dari `Uploader::store()`, hapus foto tersimpan, log error tidak terduga (`Throwable`), flash user-friendly, redirect aman.
+  - **Pemanggilan controller di `pages/mahasiswa/buat-laporan.php`:** Tambahkan `(new MahasiswaController())->handle()` saat `POST` sebelum render HTML (baris 10–12).
+
 ## B. Sedang Dikerjakan
 
 *(Belum ada pekerjaan yang sedang dikerjakan.)*
@@ -110,6 +127,7 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
 - [ ] Integrasi data real (`ReportModel`, `FacilityItemModel`) pada halaman mahasiswa (menggantikan `facilities.js`).
 - [ ] Integrasi `Uploader` untuk foto bukti laporan.
 - [ ] Dashboard statistik dinamis.
+- [ ] Riwayat laporan dinamis (halaman masih statis, belum terhubung ke database).
 
 ### Modul Petugas
 - [ ] Verifikasi laporan (Menunggu → Diverifikasi/Ditolak).
@@ -133,3 +151,12 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
 3. Manajemen laporan.
 4. Dashboard Admin dinamis.
 5. Halaman pemantauan Data Barang Admin.
+
+## E. Status Pengujian Terkini (Modul Mahasiswa - Buat Laporan)
+
+- **PHP syntax check:** Lolos (`php -l` pada `pages/mahasiswa/buat-laporan.php`, `app/controllers/MahasiswaController.php`, `api/*.php`).
+- **JavaScript syntax check:** Lolos (`node --check assets/js/app.js`).
+- **Upload foto melalui browser:** Pengguna mengonfirmasi file masuk ke folder upload.
+- **Penyimpanan relasi foto dan laporan di database:** Belum diverifikasi.
+- **Integrasi riwayat laporan Mahasiswa:** Belum dikerjakan, halaman masih statis.
+- **Pengujian end-to-end:** Belum selesai.
