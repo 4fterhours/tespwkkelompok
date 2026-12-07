@@ -137,7 +137,18 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
 - [ ] Assign petugas.
 
 ### Modul Admin
-- [ ] Manajemen laporan (Slice 2: Detail Laporan dan Aksi Admin).
+- [x] Manajemen laporan (Slice 2: Detail Laporan dan Aksi Admin).
+  - Halaman detail laporan Admin menampilkan data laporan, informasi pelapor (nim_pelapor), foto, dan riwayat status.
+  - Admin dapat melakukan override ke semua status dalam `STATUS_LAPORAN_LIST`, tanpa dibatasi `STATUS_LAPORAN_FLOW`.
+  - Pemilihan status yang sama tidak menghasilkan perubahan maupun riwayat baru (early return tanpa penulisan riwayat).
+  - Status Ditolak mewajibkan catatan (validasi server-side dan client-side).
+  - Penugasan dan penghapusan penugasan Petugas dilakukan melalui form Assign Petugas terpisah, dengan fallback redirect aman jika laporan tidak ditemukan.
+  - Field pelapor menggunakan `nim_pelapor` sesuai kolom pada `ReportModel::baseSelect()`.
+  - Validasi ID laporan, RBAC, CSRF, dan perlindungan open redirect diperiksa: PASS.
+  - Redirect setelah aksi tetap menuju halaman detail dengan `BASE_URL` yang benar: PASS.
+  - Pengujian browser skenario 1-7: PASS.
+  - `node --check assets/js/pages/admin/detail-laporan.js`: PASS.
+  - PHP syntax check `AdminController.php` dan `detail-laporan.php`: PASS.
 - [ ] Dashboard Admin dinamis.
 - [ ] Halaman pemantauan Data Barang Admin.
 

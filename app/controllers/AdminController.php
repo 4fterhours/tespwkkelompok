@@ -7,6 +7,7 @@ require_once __DIR__ . '/../core/Helper.php';
 require_once __DIR__ . '/../core/Auth.php';
 require_once __DIR__ . '/../models/MasterDataModel.php';
 require_once __DIR__ . '/../models/UserModel.php';
+require_once __DIR__ . '/../models/ReportModel.php';
 
 /**
  * Handler aksi POST modul Admin.
@@ -26,12 +27,18 @@ final class AdminController
 
     private UserModel $users;
 
+    private ReportModel $reports;
+
     private ?string $redirectTarget = null;
 
-    public function __construct(?MasterDataModel $master = null, ?UserModel $users = null)
-    {
+    public function __construct(
+        ?MasterDataModel $master = null,
+        ?UserModel $users = null,
+        ?ReportModel $reports = null
+    ) {
         $this->master = $master ?? new MasterDataModel();
         $this->users = $users ?? new UserModel();
+        $this->reports = $reports ?? new ReportModel();
     }
 
     /**
@@ -46,9 +53,19 @@ final class AdminController
         Auth::guard([ROLE_ADMIN]);
 
         // Validasi redirectTarget aman (Allowlist)
-        $allowed = ['/pages/admin/data-mahasiswa.php', '/pages/admin/data-petugas.php', '/pages/admin/lokasi.php', '/pages/admin/kategori.php', '/pages/admin/dashboard.php'];
-        $returnTo = (string) ($_POST['return_to'] ?? '');
-        if (in_array($returnTo, $allowed, true)) {
+        // Hanya gunakan return_to dari POST jika redirectTarget belum ditetapkan
+        // oleh action handler (untuk mencegah open redirect dan preserving
+        // tujuan detail-laporan.php setelah aksi).
+        $allowed = [
+            '/pages/admin/data-mahasiswa.php',
+            '/pages/admin/data-petugas.php',
+            '/pages/admin/lokasi.php',
+            '/pages/admin/kategori.php',
+            '/pages/admin/dashboard.php',
+            '/pages/admin/manajemen-laporan.php',
+        ];
+        $returnTo = $_POST['return_to'] ?? '';
+        if (is_string($returnTo) && !isset($this->redirectTarget) && in_array($returnTo, $allowed, true)) {
             $this->redirectTarget = $returnTo;
         }
 
@@ -82,6 +99,8 @@ final class AdminController
                 'activate_user'            => $this->setUserStatus(true),
                 'store_user'               => $this->storeUser(),
                 'update_user'              => $this->updateUser(),
+                'update_report_status'     => $this->updateReportStatus(),
+                'assign_petugas'           => $this->assignPetugas(),
                 default               => throw new InvalidArgumentException('Aksi tidak dikenal.'),
             };
         } catch (PDOException $exception) {
@@ -526,6 +545,144 @@ final class AdminController
      * Diperluas seiring bertambahnya modul Admin (menghindari
      * hardcode satu halaman di banyak titik).
      */
+    // =================================================================
+    // Manajemen Laporan: Update Status & Assign Petugas
+    // =================================================================
+
+    /**
+     * Update status laporan oleh Admin.
+     *
+     * Validasi:
+     * - ID laporan wajib integer positif
+     * - Status baru harus sesuai STATUS_LAPORAN_LIST
+     * - Admin berwenang memilih status apa pun dari STATUS_LAPORAN_LIST
+     *   (override manual sesuai kewenangan Admin, bukan transisi flow).
+     * - Catatan wajib untuk status Ditolak
+     * - Opsional: assign/reassign petugas
+     */
+    private function updateReportStatus(): void
+    {
+        $idLaporan = $this->reportId();
+
+        // Cek apakah laporan ada di database
+        $current = $this->reports->find($idLaporan);
+        if ($current === null) {
+            // ID tidak valid atau laporan tidak ditemukan → fallback aman
+            $this->redirectTarget = '/pages/admin/manajemen-laporan.php';
+            throw new RuntimeException('Laporan tidak ditemukan.');
+        }
+
+        // ID laporan sudah tervalidasi dan ada di DB; kembali ke detail laporan
+        // yang sama baik aksi berhasil maupun gagal (flash error tetap tampil).
+        $this->redirectTarget = '/pages/admin/detail-laporan.php?id=' . $idLaporan;
+
+        $statusBaru = $this->postString('status');
+        $catatan = $this->postString('catatan');
+        $idPetugasRaw = $_POST['id_petugas'] ?? '';
+
+        // Validasi status baru
+        if (!in_array($statusBaru, STATUS_LAPORAN_LIST, true)) {
+            throw new InvalidArgumentException('Status laporan tidak valid.');
+        }
+
+        // Ambil status saat ini untuk validasi flow
+        $current = $this->reports->find($idLaporan);
+        if ($current === null) {
+            throw new RuntimeException('Laporan tidak ditemukan.');
+        }
+
+        $statusSaatIni = (string) $current['status_laporan'];
+
+        // Admin override: jangan buat riwayat baru jika status dipilih sama dengan status saat ini
+        if ($statusBaru === $statusSaatIni) {
+            $label = $current['kode_laporan'] ?? ("ID $idLaporan");
+            Helper::flash('info', "Laporan sudah berstatus $statusSaatIni, perubahan tidak dilakukan.");
+            $this->redirectTarget = '/pages/admin/detail-laporan.php?id=' . $idLaporan;
+            return;
+        }
+
+        // Catatan wajib untuk status Ditolak
+        if ($statusBaru === STATUS_LAPORAN_DITOLAK && trim($catatan) === '') {
+            throw new InvalidArgumentException('Catatan penolakan wajib diisi.');
+        }
+
+        // Validasi petugas jika disertakan
+        $idPetugas = null;
+        if ($idPetugasRaw !== '' && $idPetugasRaw !== '0') {
+            $idPetugas = filter_var($idPetugasRaw, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            if ($idPetugas === false || $idPetugas === null) {
+                throw new InvalidArgumentException('ID petugas tidak valid.');
+            }
+            // assertPetugas akan dipanggil di model (validasi role Petugas & aktif)
+        }
+
+        $idUser = Auth::id();
+        if ($idUser === null) {
+            throw new RuntimeException('User admin tidak valid.');
+        }
+
+        $this->reports->updateStatus($idLaporan, $statusBaru, $idUser, $catatan !== '' ? $catatan : null, $idPetugas);
+
+        $label = $current['kode_laporan'] ?? ("ID $idLaporan");
+        Helper::flash('success', "Status laporan $label diperbarui menjadi $statusBaru.");
+
+        $this->redirectTarget = '/pages/admin/detail-laporan.php?id=' . $idLaporan;
+    }
+
+    /**
+     * Assign atau reassign petugas ke laporan (tanpa mengubah status).
+     */
+    private function assignPetugas(): void
+    {
+        $idLaporan = $this->reportId();
+
+        // Validasi laporan ada terlebih dahulu
+        $current = $this->reports->find($idLaporan);
+        if ($current === null) {
+            // Laporan tidak ditemukan → fallback ke manajemen-laporan.php
+            $this->redirectTarget = '/pages/admin/manajemen-laporan.php';
+            throw new RuntimeException('Laporan tidak ditemukan.');
+        }
+
+        // ID laporan valid dan ada di DB → set redirect ke detail laporan
+        $this->redirectTarget = '/pages/admin/detail-laporan.php?id=' . $idLaporan;
+
+        $idPetugasRaw = $_POST['id_petugas'] ?? '';
+
+        // Izinkan pengosongan penugasan (null) atau set petugas baru
+        $idPetugas = null;
+        if ($idPetugasRaw !== '' && $idPetugasRaw !== '0') {
+            $idPetugas = filter_var($idPetugasRaw, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            if ($idPetugas === false || $idPetugas === null) {
+                throw new InvalidArgumentException('ID petugas tidak valid.');
+            }
+            // assertPetugas dipanggil di model
+        }
+
+        $this->reports->assignPetugas($idLaporan, $idPetugas);
+
+        $label = $current['kode_laporan'] ?? ("ID $idLaporan");
+        $msg = $idPetugas !== null
+            ? "Petugas ditugaskan ke laporan $label."
+            : "Penugasan petugas dihapus dari laporan $label.";
+        Helper::flash('success', $msg);
+    }
+
+    /**
+     * Validasi ID laporan dari POST: wajib angka positif.
+     */
+    private function reportId(): int
+    {
+        $raw = $_POST['id_laporan'] ?? '';
+        $id = filter_var($raw, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+        if ($id === false || $id === null) {
+            throw new InvalidArgumentException('ID laporan tidak valid.');
+        }
+
+        return $id;
+    }
+
     private function redirectFor(string $action): string
     {
         if ($this->redirectTarget !== null) {
@@ -534,6 +691,10 @@ final class AdminController
 
         if (str_contains($action, 'location')) {
             return '/pages/admin/lokasi.php';
+        }
+
+        if (str_contains($action, 'report')) {
+            return '/pages/admin/manajemen-laporan.php';
         }
 
         return str_contains($action, 'category') || str_contains($action, 'facility_type')
