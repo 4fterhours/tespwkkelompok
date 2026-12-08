@@ -65,22 +65,35 @@ final class Uploader
      * Mendukung $_FILES['photos'] dengan name berupa array maupun
      * daftar file tunggal.
      *
+     * Bila salah satu file gagal divalidasi/disimpan, seluruh file yang
+     * sudah tersimpan pada pemanggilan ini dihapus kembali agar tidak
+     * ada artefak yatim di folder unggahan.
+     *
      * @param array<string, mixed> $files
      * @return array<int, string> Daftar path relatif.
+     * @throws InvalidArgumentException|RuntimeException
      */
     public static function storeMany(array $files): array
     {
         $paths = [];
 
-        foreach (self::normalizeFiles($files) as $file) {
-            $error = (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE);
+        try {
+            foreach (self::normalizeFiles($files) as $file) {
+                $error = (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE);
 
-            // Lewati input kosong; error lain akan divalidasi di store().
-            if ($error === UPLOAD_ERR_NO_FILE) {
-                continue;
+                // Lewati input kosong; error lain akan divalidasi di store().
+                if ($error === UPLOAD_ERR_NO_FILE) {
+                    continue;
+                }
+
+                $paths[] = self::store($file);
+            }
+        } catch (Throwable $exception) {
+            foreach ($paths as $path) {
+                self::delete((string) $path);
             }
 
-            $paths[] = self::store($file);
+            throw $exception;
         }
 
         return $paths;

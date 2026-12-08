@@ -3,8 +3,13 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../app/core/Auth.php';
 require_once __DIR__ . '/../../app/models/FacilityItemModel.php';
+require_once __DIR__ . '/../../app/controllers/ReportController.php';
 
 $currentUser = Auth::guard([ROLE_MAHASISWA]);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    (new ReportController())->handle();
+}
 
 // Pilihan barang aktif beserta jenis fasilitas dan lokasinya.
 $facilityItemModel = new FacilityItemModel();
@@ -38,6 +43,16 @@ foreach ($optionRows as $row) {
 
 sort($lokasiList, SORT_STRING);
 
+// Batas unggahan diambil dari konfigurasi proyek (bukan asumsi).
+$allowedMimeList = implode(',', array_keys(ALLOWED_IMAGE_MIME));
+$allowedExtLabel = implode(', ', array_map(
+    static fn (string $ext): string => strtoupper($ext),
+    array_values(ALLOWED_IMAGE_MIME)
+));
+$maxSizeMb = (int) round(MAX_PHOTO_SIZE / 1048576);
+
+$flashes = Helper::allFlash();
+
 $pageTitle = 'Buat Laporan';
 $activeMenu = 'buat-laporan';
 ?>
@@ -63,15 +78,44 @@ $activeMenu = 'buat-laporan';
     <div class="page-head">
       <div class="titles"><h1 class="t-display-m">Buat Laporan Kerusakan</h1><p class="secondary">Lengkapi formulir berikut. Kode laporan dibuat otomatis oleh sistem.</p></div>
     </div>
+
+    <?php if ($flashes !== []): ?>
+      <div class="stack-sm" style="margin-bottom:16px">
+        <?php foreach ($flashes as $flash): ?>
+          <?php
+            $flashType = in_array(($flash['type'] ?? 'info'), ['success', 'error', 'info'], true) ? $flash['type'] : 'info';
+            $flashStyle = match ($flashType) {
+                'success' => 'background:var(--completed-bg);color:var(--completed-text);border-color:var(--completed-border)',
+                'error'   => 'background:var(--error-bg);color:var(--error-text);border-color:var(--error-border)',
+                default   => 'background:var(--verified-bg);color:var(--verified-text);border-color:var(--verified-border)',
+            };
+            $flashIcon = match ($flashType) {
+                'success' => 'check_circle',
+                'error'   => 'error',
+                default   => 'info',
+            };
+          ?>
+          <div class="note" role="alert" style="<?= $flashStyle ?>">
+            <span class="material-symbols-rounded" aria-hidden="true"><?= $flashIcon ?></span>
+            <span><?= Helper::e($flash['message'] ?? '') ?></span>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    <?php endif; ?>
+
     <div class="split">
-      <form class="card gap-18-p-28" id="report-form" novalidate>
+      <form class="card gap-18-p-28" id="report-form" method="post" enctype="multipart/form-data" novalidate>
+        <?= Helper::csrfField() ?>
+        <input type="hidden" name="action" value="store_report">
         <div class="field"><label for="f-jenis">Jenis Fasilitas</label><select class="select" id="f-jenis" name="jenis"><option value="">Pilih jenis fasilitas (mis. AC, Proyektor)</option><?php foreach ($jenisList as $jenis): ?><option value="<?= Helper::e($jenis) ?>"><?= Helper::e($jenis) ?></option><?php endforeach; ?></select></div>
         <div class="field"><label for="f-lokasi">Lokasi Fasilitas</label><select class="select" id="f-lokasi" name="lokasi"><option value="">Terisi otomatis setelah memilih barang</option><?php foreach ($lokasiList as $lokasi): ?><option value="<?= Helper::e($lokasi) ?>"><?= Helper::e($lokasi) ?></option><?php endforeach; ?></select></div>
         <div class="field"><label for="f-barang">Barang / Kode Inventaris</label><select class="select" id="f-barang" name="barang"><option value="">Pilih barang terdaftar (mis. AC-001)</option><?php foreach ($barangOptions as $barang): ?><option value="<?= Helper::e($barang['kode']) ?>" data-id="<?= $barang['id'] ?>" data-jenis="<?= Helper::e($barang['jenis']) ?>" data-nama="<?= Helper::e($barang['nama']) ?>" data-lokasi="<?= Helper::e($barang['lokasi']) ?>"><?= Helper::e($barang['kode']) ?> · <?= Helper::e($barang['nama']) ?></option><?php endforeach; ?></select></div>
-        <div class="field"><label for="f-deskripsi">Deskripsi Kerusakan</label><textarea class="textarea" id="f-deskripsi" name="deskripsi" rows="5" placeholder="Jelaskan kondisi kerusakan secara jelas dan objektif..."></textarea></div>
-        <div class="field"><span class="field-label">Foto Bukti Kerusakan</span>
-            <label class="dropzone" tabindex="0"><span class="material-symbols-rounded" aria-hidden="true">cloud_upload</span><span class="t-body-strong">Unggah foto bukti kerusakan</span><span class="t-caption muted">Format JPG atau PNG, ukuran maksimal 5 MB</span><input type="file" accept="image/jpeg,image/png" multiple></label>
+        <input type="hidden" name="id_barang" id="f-id-barang" value="">
+        <div class="field"><label for="f-deskripsi">Deskripsi Kerusakan</label><textarea class="textarea" id="f-deskripsi" name="deskripsi" rows="5" placeholder="Jelaskan kondisi kerusakan secara jelas dan objektif..." required aria-describedby="deskripsi-error"></textarea><p class="field-error" id="deskripsi-error" role="alert"></p></div>
+        <div class="field" id="field-foto"><span class="field-label" id="foto-label">Foto Bukti Kerusakan</span>
+            <label class="dropzone" id="dropzone" tabindex="0" aria-describedby="foto-hint foto-error"><span class="material-symbols-rounded" aria-hidden="true">cloud_upload</span><span class="t-body-strong">Unggah foto bukti kerusakan</span><span class="t-caption muted" id="foto-hint">Format <?= Helper::e($allowedExtLabel) ?>, ukuran maksimal <?= $maxSizeMb ?> MB</span><input type="file" id="f-foto" name="photos[]" accept="<?= Helper::e($allowedMimeList) ?>" multiple data-allowed-mime="<?= Helper::e($allowedMimeList) ?>" data-max-size="<?= (int) MAX_PHOTO_SIZE ?>"></label>
             <div class="preview-grid" id="previews"></div>
+            <p class="field-error" id="foto-error" role="alert"></p>
         </div>
         <div class="form-actions"><a class="btn btn-secondary" href="dashboard.php">Batal</a><button class="btn btn-primary" type="submit"><span class="material-symbols-rounded" aria-hidden="true">send</span>Kirim Laporan</button></div>
       </form>
