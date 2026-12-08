@@ -119,6 +119,17 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
     - PHP syntax check `manajemen-laporan.php`: **PASS**
     - PHP syntax check `ReportModel.php`: **PASS**
 
+- **Modul Admin — Slice 2: Detail Laporan dan Aksi Admin:**
+  - Halaman detail laporan (`pages/admin/detail-laporan.php`) menampilkan data laporan, informasi pelapor (`nim_pelapor`), foto bukti, dan riwayat perubahan status.
+  - Admin dapat melakukan override status ke semua nilai dalam `STATUS_LAPORAN_LIST` (tidak terbatas `STATUS_LAPORAN_FLOW`).
+  - Pemilihan status yang sama tidak memicu perubahan maupun penulisan riwayat baru (early return).
+  - Status "Ditolak" mewajibkan catatan (validasi server-side dan client-side).
+  - Penugasan dan penghapusan penugasan Petugas melalui form Assign Petugas terpisah dengan fallback redirect aman jika laporan tidak ditemukan.
+  - Validasi ID laporan, RBAC Admin, CSRF, dan perlindungan open redirect: **PASS**.
+  - Redirect pasca-aksi kembali ke halaman detail dengan `BASE_URL` yang benar: **PASS**.
+  - **Pengujian Browser (7 skenario):** **PASS**.
+  - Pemeriksaan sintaks: `node --check assets/js/pages/admin/detail-laporan.js` **PASS**, PHP syntax check `AdminController.php` dan `detail-laporan.php` **PASS**.
+
 ## B. Sedang Dikerjakan
 
 *(Belum ada pekerjaan yang sedang dikerjakan.)*
@@ -137,18 +148,6 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
 - [ ] Assign petugas.
 
 ### Modul Admin
-- [x] Manajemen laporan (Slice 2: Detail Laporan dan Aksi Admin).
-  - Halaman detail laporan Admin menampilkan data laporan, informasi pelapor (nim_pelapor), foto, dan riwayat status.
-  - Admin dapat melakukan override ke semua status dalam `STATUS_LAPORAN_LIST`, tanpa dibatasi `STATUS_LAPORAN_FLOW`.
-  - Pemilihan status yang sama tidak menghasilkan perubahan maupun riwayat baru (early return tanpa penulisan riwayat).
-  - Status Ditolak mewajibkan catatan (validasi server-side dan client-side).
-  - Penugasan dan penghapusan penugasan Petugas dilakukan melalui form Assign Petugas terpisah, dengan fallback redirect aman jika laporan tidak ditemukan.
-  - Field pelapor menggunakan `nim_pelapor` sesuai kolom pada `ReportModel::baseSelect()`.
-  - Validasi ID laporan, RBAC, CSRF, dan perlindungan open redirect diperiksa: PASS.
-  - Redirect setelah aksi tetap menuju halaman detail dengan `BASE_URL` yang benar: PASS.
-  - Pengujian browser skenario 1-7: PASS.
-  - `node --check assets/js/pages/admin/detail-laporan.js`: PASS.
-  - PHP syntax check `AdminController.php` dan `detail-laporan.php`: PASS.
 - [ ] Dashboard Admin dinamis.
 - [ ] Halaman pemantauan Data Barang Admin.
 
