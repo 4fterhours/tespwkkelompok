@@ -209,7 +209,7 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
 
 - **Modul Mahasiswa — Integrasi Data Real (`ReportModel` & `FacilityItemModel`):**
   - **`pages/mahasiswa/daftar-fasilitas.php`:** kartu fasilitas dibaca dari `FacilityItemModel::catalog()` (view `v_fasilitas` — hanya barang, jenis, dan kategori aktif); chip kategori dari `MasterDataModel::allCategories(true)`; pencarian dan filter chip tetap client-side (`app.js` `data-filter-scope`); penghitung "Menampilkan X dari Y" memakai jumlah data nyata (tanpa tombol halaman palsu); tautan **Laporkan** membawa `?kode=`.
-  - **`pages/mahasiswa/buat-laporan.php`:** dropdown Jenis Fasilitas, Lokasi, dan Barang diisi dari `FacilityItemModel::options()`; JavaScript `assets/js/pages/mahasiswa/buat-laporan.js` (ditulis ulang, sebelumnya usang dan tidak direferensikan) mengatur filter barang per jenis, auto-isi lokasi + panel Ringkasan Barang, dan praseleksi barang dari `?kode=`. Tombol **Kirim Laporan** dinyatakan **belum aktif** (dicegah + toast) sampai tahap integrasi Uploader foto.
+  - **`pages/mahasiswa/buat-laporan.php`:** dropdown Jenis Fasilitas, Lokasi, dan Barang diisi dari `FacilityItemModel::options()`; JavaScript `assets/js/pages/mahasiswa/buat-laporan.js` (ditulis ulang, sebelumnya usang dan tidak direferensikan) mengatur filter barang per jenis, auto-isi lokasi + panel Ringkasan Barang, dan praseleksi barang dari `?kode=`. Pada tahap ini tombol **Kirim Laporan** masih dinonaktifkan; pengaktifannya bersama integrasi Uploader foto dicatat pada entri integrasi Uploader di bawah.
   - **`pages/mahasiswa/riwayat-laporan.php`:** daftar laporan selalu difilter `id_pelapor` = user login; pencarian (`q`), filter status, dan pagination 10/halaman server-side mengikuti pola `manajemen-laporan.php`; flash message ditampilkan (untuk hasil redirect dari halaman detail).
   - **`pages/mahasiswa/detail-laporan.php`:** data dari `ReportModel::find()` dengan **pembatasan kepemilikan** (laporan hanya tampil bila `id_pelapor` sama dengan user login, selain itu redirect ke riwayat); foto via `photos()`, timeline via `history()`, dan "Catatan Petugas" diambil dari entri riwayat terakhir ber-`catatan` oleh petugas.
   - **`pages/mahasiswa/dashboard.php`:** tabel **Laporan Terbaru** dari `ReportModel::all(['id_pelapor' => …, 'limit' => 5, 'sort' => 'terbaru'])` beserta link detail ber-ID. **Kartu statistik (Total/Menunggu/Diproses/Selesai) tetap statis** — dashboard statistik dinamis masih di luar cakupan tahap ini.
@@ -220,7 +220,14 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
     - `node --check` seluruh file `assets/js/**/*.js`: **PASS**
     - Harness integrasi level model (kode model asli dijalankan terhadap skema SQLite ekuivalen `schema.sql`, termasuk view `v_fasilitas`/`v_laporan_detail`): **24/24 skenario PASS** — cakupan: filter katalog aktif, `options()`, isolasi `id_pelapor`, search/status/pagination riwayat, `find()` + kepemilikan, `history()`, `photos()`, data dashboard terbaru.
     - Pemeriksaan statis RBAC: `Auth::guard([ROLE_MAHASISWA])` ada di seluruh halaman mahasiswa; tidak ada SQL di view.
-  - **Belum diuji (butuh lingkungan MySQL/XAMPP + browser):** render halaman dengan data MySQL sesungguhnya, alur login/redirect RBAC di browser, pencarian & pagination via browser, praseleksi `?kode=` dan auto-isi lokasi via browser, empty state, serta tampilan detail/timeline dengan data riwayat nyata. **Tidak ada pengujian browser yang dilakukan pada tahap ini.**
+  - **Pengujian Browser Manual di XAMPP (dikonfirmasi pengguna):**
+    - Daftar Fasilitas: **PASS**
+    - Riwayat Laporan: **PASS**
+    - Detail Laporan dan pembatasan kepemilikan: **PASS**
+    - Dashboard Mahasiswa (tampilan & tabel Laporan Terbaru): **PASS**
+    - Dropdown fasilitas dan lokasi otomatis: **PASS**
+    - Praseleksi fasilitas melalui parameter `?kode=`: **PASS**
+  - Catatan: seluruh pengujian manual di atas dilakukan pada lingkungan MySQL/XAMPP sesungguhnya dan dikonfirmasi PASS oleh pengguna; pemeriksaan otomatis di atas tetap berlaku sebagai bukti regresi.
 
 - **Modul Mahasiswa — Integrasi Uploader Foto Bukti + Pengiriman Laporan End-to-End:**
   - **`app/controllers/ReportController.php` (baru):** handler POST tunggal `store_report` — guard `Auth::guard([ROLE_MAHASISWA])`, deteksi body melebihi `post_max_size` (POST/FILES kosong + `CONTENT_LENGTH > 0`), validasi CSRF (guard `is_string` lalu `Helper::verifyCsrf` — tanpa risiko TypeError ala `ProfileController`), dispatch `match` aksi, catch bertipe (PDOException → log + pesan generik; InvalidArgumentException/RuntimeException → pesan asli; Throwable → log + pesan generik), lalu Post/Redirect/Get: `riwayat-laporan.php` pada sukses, `buat-laporan.php` untuk semua hasil lain, dengan `Helper::flash(..., 'error'|'success')` (type eksplisit agar render `.note` sesuai warna design token).
@@ -235,7 +242,12 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
     - Harness model lama (regresi setelah perubahan): **24/24 PASS**.
     - Uji upload HTTP sungguhan (server `php-wasm -S`, multipart via `curl`, 6 skenario): **6/6 PASS** — PNG valid tersimpan; teks berkedok `.jpg` ditolak (finfo); campuran valid+rusak gagal **tanpa file tersisa** (cleanup `storeMany` terbukti); PNG bernama `spoof.jpg` tersimpan sebagai `.png` (ekstensi mengikuti MIME); tanpa file → daftar kosong; file 6 MB ditolak `upload_max_filesize`.
     - Uji JS dengan jsdom (38 skenario): **38/38 PASS** — praseleksi `?kode=`, filter jenis + sinkron hidden `id_barang`, auto-lokasi/ringkasan, preview + hapus per foto, tolak MIME/ukuran, drag & drop, pemblokiran submit tanpa foto/tanpa deskripsi/file rusak terselip, submit valid → tombol nonaktif "Mengirim...".
-  - **Belum diuji (butuh MySQL/XAMPP + browser):** pengiriman laporan sesungguhnya di browser (POST → tabel `reports` → flash → redirect riwayat), tampilan flash PRG, perilaku RBAC/CSRF di browser, eksekusi `.htaccess` di Apache, batas `upload_max_filesize`/`post_max_size` XAMPP, serta skenario kegagalan DB pada MySQL. **Tidak ada pengujian browser/MySQL yang dilakukan pada tahap ini.**
+  - **Pengujian Browser Manual di XAMPP (dikonfirmasi pengguna):**
+    - Upload foto JPG, PNG, WEBP, preview, dan penghapusan preview: **PASS**
+    - Pengiriman laporan dan penyimpanan foto: **PASS**
+    - Keamanan: CSRF, RBAC, manipulasi ID barang, dan file upload: **PASS**
+    - Proteksi folder upload Apache XAMPP (`.htaccess`): **PASS**
+  - Catatan: pengujian manual di atas dilakukan pada lingkungan MySQL/XAMPP sesungguhnya dan dikonfirmasi PASS oleh pengguna; pemeriksaan otomatis di atas tetap berlaku sebagai bukti regresi. Skenario kegagalan database (rollback transaksi + pembersihan file) belum diuji manual pada MySQL, namun tercakup harness otomatis (rollback FK tanpa sisa baris).
 
 
 ## B. Sedang Dikerjakan
@@ -245,9 +257,9 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
 ## C. Belum Dikerjakan
 
 ### Modul Mahasiswa
-- [x] Integrasi data real (`ReportModel`, `FacilityItemModel`) pada halaman mahasiswa (menggantikan data statis) — selesai, lihat bagian A; pengujian browser masih menunggu lingkungan XAMPP.
-- [x] Integrasi `Uploader` untuk foto bukti laporan — selesai, lihat bagian A; pengujian browser masih menunggu lingkungan XAMPP.
-- [ ] Dashboard statistik dinamis.
+- [x] Integrasi data real (`ReportModel`, `FacilityItemModel`) pada halaman mahasiswa (menggantikan data statis) — **selesai**; pengujian browser manual di XAMPP dikonfirmasi pengguna **PASS** (lihat bagian A).
+- [x] Integrasi `Uploader` untuk foto bukti laporan + pengiriman laporan end-to-end — **selesai**; pengujian browser manual di XAMPP dikonfirmasi pengguna **PASS** (lihat bagian A).
+- [ ] Dashboard statistik dinamis — kartu statistik (Total/Menunggu/Diproses/Selesai) masih statis; **menjadi pekerjaan berikutnya**.
 
 ### Modul Petugas
 - [ ] Verifikasi laporan (Menunggu → Diverifikasi/Ditolak).
@@ -267,3 +279,6 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
 4. Dashboard Admin Dinamis - **Selesai**.
 5. Halaman pemantauan Data Barang Admin (READ-ONLY selesai).
 6. CRUD Barang Fasilitas (Create & Update) - **Selesai** (dengan pagination, alignment, dan responsivitas).
+7. Modul Mahasiswa — integrasi data real, Uploader foto bukti, dan pengiriman laporan end-to-end - **Selesai** (termasuk pengujian browser XAMPP yang dikonfirmasi pengguna).
+8. Dashboard Statistik Dinamis Mahasiswa (kartu statistik) - **Belum** (pekerjaan berikutnya).
+9. Modul Petugas, endpoint JSON API, dan pengujian End-to-End - **Belum**.
