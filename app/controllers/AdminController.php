@@ -8,6 +8,7 @@ require_once __DIR__ . '/../core/Auth.php';
 require_once __DIR__ . '/../models/MasterDataModel.php';
 require_once __DIR__ . '/../models/UserModel.php';
 require_once __DIR__ . '/../models/ReportModel.php';
+require_once __DIR__ . '/../models/FacilityItemModel.php';
 
 /**
  * Handler aksi POST modul Admin.
@@ -29,16 +30,20 @@ final class AdminController
 
     private ReportModel $reports;
 
+    private FacilityItemModel $items;
+
     private ?string $redirectTarget = null;
 
     public function __construct(
         ?MasterDataModel $master = null,
         ?UserModel $users = null,
-        ?ReportModel $reports = null
+        ?ReportModel $reports = null,
+        ?FacilityItemModel $items = null
     ) {
         $this->master = $master ?? new MasterDataModel();
         $this->users = $users ?? new UserModel();
         $this->reports = $reports ?? new ReportModel();
+        $this->items = $items ?? new FacilityItemModel();
     }
 
     /**
@@ -61,6 +66,7 @@ final class AdminController
             '/pages/admin/data-petugas.php',
             '/pages/admin/lokasi.php',
             '/pages/admin/kategori.php',
+            '/pages/admin/data-barang.php',
             '/pages/admin/dashboard.php',
             '/pages/admin/manajemen-laporan.php',
         ];
@@ -95,6 +101,8 @@ final class AdminController
                 'deactivate_facility_type' => $this->setFacilityTypeStatus(false),
                 'activate_facility_type'   => $this->setFacilityTypeStatus(true),
                 'delete_facility_type'     => $this->deleteFacilityType(),
+                'store_item'               => $this->storeItem(),
+                'update_item'              => $this->updateItem(),
                 'deactivate_user'          => $this->setUserStatus(false),
                 'activate_user'            => $this->setUserStatus(true),
                 'store_user'               => $this->storeUser(),
@@ -361,6 +369,135 @@ final class AdminController
         $this->master->deleteFacilityType($id);
 
         Helper::flash('success', 'Jenis fasilitas dihapus secara permanen.');
+    }
+
+    // =================================================================
+    // Barang fasilitas (Create / Update)
+    // =================================================================
+
+    private function storeItem(): void
+    {
+        $idKategori = (int) ($_POST['id_kategori'] ?? 0);
+        $idJenis = (int) ($_POST['id_jenis'] ?? 0);
+        $idLokasi = (int) ($_POST['id_lokasi'] ?? 0);
+        $kodeBarang = trim((string) ($_POST['kode_barang'] ?? ''));
+        $namaLabel = trim((string) ($_POST['nama_label'] ?? ''));
+        $kondisi = (string) ($_POST['kondisi'] ?? KONDISI_BAIK);
+
+        if ($idKategori <= 0 || $idJenis <= 0 || $idLokasi <= 0) {
+            throw new InvalidArgumentException('Kategori, jenis fasilitas, dan lokasi wajib dipilih.');
+        }
+
+        $item = $this->master->findFacilityType($idJenis);
+        if ($item === null || (int) ($item['id_kategori'] ?? 0) !== $idKategori) {
+            throw new InvalidArgumentException('Jenis fasilitas tidak valid untuk kategori yang dipilih.');
+        }
+
+        if ($kodeBarang === '' || $namaLabel === '') {
+            throw new InvalidArgumentException('Kode barang dan nama label wajib diisi.');
+        }
+
+        if (strlen($kodeBarang) > 20) {
+            throw new InvalidArgumentException('Kode barang maksimal 20 karakter.');
+        }
+
+        if (strlen($namaLabel) > 120) {
+            throw new InvalidArgumentException('Nama label maksimal 120 karakter.');
+        }
+
+        if (!in_array($kondisi, KONDISI_LIST, true)) {
+            throw new InvalidArgumentException('Kondisi fasilitas tidak valid.');
+        }
+
+        if ($this->items->kodeExists($kodeBarang)) {
+            throw new InvalidArgumentException('Kode barang sudah digunakan.');
+        }
+
+        $createdBy = Auth::id();
+        if ($createdBy === null) {
+            throw new RuntimeException('User admin tidak valid.');
+        }
+
+        $this->items->create([
+            'id_kategori'  => $idKategori,
+            'id_jenis'     => $idJenis,
+            'id_lokasi'    => $idLokasi,
+            'kode_barang'  => $kodeBarang,
+            'nama_label'   => $namaLabel,
+            'kondisi'      => $kondisi,
+            'status_aktif' => 1,
+            'created_by'   => $createdBy,
+        ]);
+
+        Helper::flash('success', 'Barang berhasil ditambahkan.');
+    }
+
+    private function updateItem(): void
+    {
+        $id = $this->itemItemId();
+
+        $item = $this->items->find($id);
+        if ($item === null) {
+            throw new InvalidArgumentException('Barang tidak ditemukan.');
+        }
+
+        $idKategori = (int) ($_POST['id_kategori'] ?? 0);
+        $idJenis = (int) ($_POST['id_jenis'] ?? 0);
+        $idLokasi = (int) ($_POST['id_lokasi'] ?? 0);
+        $kodeBarang = trim((string) ($_POST['kode_barang'] ?? ''));
+        $namaLabel = trim((string) ($_POST['nama_label'] ?? ''));
+        $kondisi = (string) ($_POST['kondisi'] ?? KONDISI_BAIK);
+
+        if ($idKategori <= 0 || $idJenis <= 0 || $idLokasi <= 0) {
+            throw new InvalidArgumentException('Kategori, jenis fasilitas, dan lokasi wajib dipilih.');
+        }
+
+        $jenis = $this->master->findFacilityType($idJenis);
+        if ($jenis === null || (int) ($jenis['id_kategori'] ?? 0) !== $idKategori) {
+            throw new InvalidArgumentException('Jenis fasilitas tidak valid untuk kategori yang dipilih.');
+        }
+
+        if ($kodeBarang === '' || $namaLabel === '') {
+            throw new InvalidArgumentException('Kode barang dan nama label wajib diisi.');
+        }
+
+        if (strlen($kodeBarang) > 20) {
+            throw new InvalidArgumentException('Kode barang maksimal 20 karakter.');
+        }
+
+        if (strlen($namaLabel) > 120) {
+            throw new InvalidArgumentException('Nama label maksimal 120 karakter.');
+        }
+
+        if (!in_array($kondisi, KONDISI_LIST, true)) {
+            throw new InvalidArgumentException('Kondisi fasilitas tidak valid.');
+        }
+
+        if ($this->items->kodeExists($kodeBarang, $id)) {
+            throw new InvalidArgumentException('Kode barang sudah digunakan.');
+        }
+
+        $this->items->update($id, [
+            'id_jenis'   => $idJenis,
+            'id_lokasi'  => $idLokasi,
+            'kode_barang' => $kodeBarang,
+            'nama_label'  => $namaLabel,
+            'kondisi'     => $kondisi,
+        ]);
+
+        Helper::flash('success', 'Barang berhasil diperbarui.');
+    }
+
+    private function itemItemId(): int
+    {
+        $raw = $_POST['id_barang'] ?? '';
+        $id = filter_var($raw, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+        if ($id === false || $id === null) {
+            throw new InvalidArgumentException('ID barang tidak valid.');
+        }
+
+        return $id;
     }
 
     // =================================================================
@@ -695,6 +832,10 @@ final class AdminController
 
         if (str_contains($action, 'report')) {
             return '/pages/admin/manajemen-laporan.php';
+        }
+
+        if (str_contains($action, 'item')) {
+            return '/pages/admin/data-barang.php';
         }
 
         return str_contains($action, 'category') || str_contains($action, 'facility_type')

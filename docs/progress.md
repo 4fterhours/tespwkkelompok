@@ -169,8 +169,43 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
     - Kombinasi filter (kategori + kondisi, pencarian + status, dll.): **PASS**
     - Tombol Reset: **PASS**
     - Tampilan 6 data dengan pagination: **PASS** (database berisi 6 barang)
+    - Pagination alignment angka: **PASS**
+    - Filter + pagination bersamaan: **PASS**
+    - Responsivitas tabel dan pagination: **PASS**
+  - **Pemeriksaan Tabel & UI:**
+    - Spasi card-head ke table-wrap: **PASS** (gap 16px)
+    - Padding tabel 14/18px: **PASS**
+    - Hover row animasi: **PASS**
+    - Aksi edit pada setiap baris: **PASS**
+    - Badge status aktif/nonaktif: **PASS**
   - **Pemeriksaan Sintaks:**
     - PHP syntax check `data-barang.php`: **PASS**
+
+- **Modul Admin — Slice 2: CRUD Barang Fasilitas (Create & Update):**
+  - Backend: Implementasi `storeItem()` dan `updateItem()` di `AdminController.php` lengkap dengan validasi relasi kategori-jenis, unik kode barang, panjang input (kode max 20 karakter, nama label max 120 karakter), kondisi valid dari `KONDISI_LIST`, dan user feedback yang jelas.
+  - Frontend: Dialog modal **Tambah Barang** (`modal-tambah-barang`) dan **Edit Barang** (`modal-edit-barang`) dengan form 2 kolom (`grid-2`), dropdown kategori → jenis dinamis, dan status kondisi.
+  - Status aktif tidak dapat dimanipulasi oleh admin (hardcoded `1` pada create, tidak ada field status pada update).
+  - Keamanan: CSRF token via `Helper::csrfField()`, escaping output dengan `Helper::e()`, JSON encoding aman (`JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT`).
+  - UI: Tombol **Tambah Barang** di header, toolbar reorganaisasi dengan `.titles` wrapper, spacing `.card.flush` diperbaiki (gap 16px antara card-head dan table-wrap), tabel dengan padding 14/18px, animasi hover pada row.
+  - **Pengujian Browser:**
+    - Tambah Barang sukses dengan data valid: **PASS**
+    - Validasi duplikat kode barang: **PASS**
+    - Validasi panjang input (kode max 20/karakter, nama max 120): **PASS**
+    - Edit Barang memuat data yang benar: **PASS**
+    - Update Barang berhasil: **PASS**
+    - CSRF proteksi pada form: **PASS**
+    - Modal Tambah/Edit menampilkan data yang benar: **PASS**
+    - Dropdown kategori → jenis dinamis: **PASS**
+    - Status aktif tidak dapat dimanipulasi: **PASS** (hardcoded)
+  - **Pemeriksaan Keamanan:**
+    - RBAC: `Auth::guard(['admin'])` pada data-barang.php: **PASS**
+    - CSRF: `Helper::requireCsrf()` di AdminController::handle(): **PASS**
+    - XSS escaping: `Helper::e()` untuk semua output: **PASS**
+    - JSON encoding aman: **PASS**
+  - **Pemeriksaan Sintaks:**
+    - PHP syntax check `data-barang.php`: **PASS**
+    - PHP syntax check `AdminController.php`: **PASS**
+    - CSS valid: **PASS**
 
 ## B. Sedang Dikerjakan
 
@@ -202,4 +237,5 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
 2. Manajemen pengguna (backend selesai, frontend integrasi selesai).
 3. Manajemen laporan.
 4. Dashboard Admin dinamis.
-5. Halaman pemantauan Data Barang Admin.
+5. Halaman pemantauan Data Barang Admin (READ-ONLY selesai).
+  6. CRUD Barang Fasilitas (Create & Update) - **Selesai** (dengan pagination, alignment, dan responsivitas).
