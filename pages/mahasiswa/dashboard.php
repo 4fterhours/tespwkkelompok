@@ -2,9 +2,32 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../app/core/Auth.php';
+require_once __DIR__ . '/../../app/models/ReportModel.php';
 
 $currentUser = Auth::guard([ROLE_MAHASISWA]);
 $namaDepan = preg_split('/\s+/u', trim((string) ($currentUser['nama'] ?? '')))[0] ?? 'Mahasiswa';
+
+$idPelapor = (int) ($currentUser['id_user'] ?? 0);
+if ($idPelapor < 1) {
+    Helper::flash('error', 'Sesi Anda tidak valid. Silakan masuk kembali.');
+    Helper::redirect('/pages/auth/login.php');
+}
+
+// Laporan terbaru milik mahasiswa yang sedang login (maks. 5).
+$reportModel = new ReportModel();
+$latestReports = $reportModel->all([
+    'id_pelapor' => $idPelapor,
+    'limit'      => 5,
+    'sort'       => 'terbaru',
+]);
+
+$statusBadgeMap = [
+    STATUS_LAPORAN_MENUNGGU     => 'menunggu',
+    STATUS_LAPORAN_DIVERIFIKASI => 'diverifikasi',
+    STATUS_LAPORAN_DIPROSES     => 'diproses',
+    STATUS_LAPORAN_SELESAI      => 'selesai',
+    STATUS_LAPORAN_DITOLAK      => 'ditolak',
+];
 
 $pageTitle = 'Dashboard';
 $activeMenu = 'dashboard';
@@ -41,7 +64,17 @@ $activeMenu = 'dashboard';
     <div class="card flush">
         <div class="card-head"><h2 class="t-headline-sm">Laporan Terbaru</h2><a class="t-label-md primary-text" href="riwayat-laporan.php">Lihat semua</a></div>
         <div class="table-wrap"><table id="tbl-dashboard" class="min-w-760"><thead><tr><th scope='col'>Kode Laporan</th><th scope='col'>Barang</th><th scope='col'>Lokasi</th><th scope='col'>Tanggal</th><th scope='col'>Status</th><th scope='col'>Aksi</th></tr></thead><tbody>
-        <tr data-item data-cat="Menunggu"><td>LPR-2611-007</td><td>AC-001 · AC Split 2 PK</td><td>Gedung A, Ruang 101</td><td>28 Nov 2026</td><td><span class="badge menunggu"><i></i>Menunggu</span></td><td class="actions"><div class="row"><a class="icon-btn" href="detail-laporan.php" aria-label="Lihat detail" title="Lihat detail"><span class="material-symbols-rounded" aria-hidden="true">visibility</span></a></div></td></tr>
+        <?php if ($latestReports === []): ?>
+        <tr class="empty-row"><td colspan="6">Anda belum mengirim laporan apa pun.</td></tr>
+        <?php else: ?>
+        <?php foreach ($latestReports as $report):
+            $st = (string) ($report['status_laporan'] ?? '');
+            $badgeClass = $statusBadgeMap[$st] ?? '';
+            $ts = strtotime((string) ($report['created_at'] ?? ''));
+        ?>
+        <tr><td><?= Helper::e($report['kode_laporan'] ?? '') ?></td><td><?= Helper::e($report['kode_barang'] ?? '') ?> · <?= Helper::e($report['nama_label'] ?? '') ?></td><td><?= Helper::e($report['gedung'] ?? '') ?>, <?= Helper::e($report['nama_ruangan'] ?? '') ?></td><td><?= ($ts > 0) ? date('d M Y', $ts) : '-' ?></td><td><span class="badge <?= Helper::e($badgeClass) ?>"><i></i><?= Helper::e($st) ?></span></td><td class="actions"><div class="row"><a class="icon-btn" href="detail-laporan.php?id=<?= (int) ($report['id_laporan'] ?? 0) ?>" aria-label="Lihat detail" title="Lihat detail"><span class="material-symbols-rounded" aria-hidden="true">visibility</span></a></div></td></tr>
+        <?php endforeach; ?>
+        <?php endif; ?>
         </tbody></table></div>
     </div>
   </main>

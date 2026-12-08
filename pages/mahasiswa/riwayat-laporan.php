@@ -2,11 +2,68 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../app/core/Auth.php';
+require_once __DIR__ . '/../../app/models/ReportModel.php';
 
 $currentUser = Auth::guard([ROLE_MAHASISWA]);
 
+$idPelapor = (int) ($currentUser['id_user'] ?? 0);
+if ($idPelapor < 1) {
+    Helper::flash('error', 'Sesi Anda tidak valid. Silakan masuk kembali.');
+    Helper::redirect('/pages/auth/login.php');
+}
+
+$rawSearch = $_GET['q'] ?? '';
+$search = is_string($rawSearch) ? trim($rawSearch) : '';
+
+$rawStatus = $_GET['status'] ?? '';
+$status = is_string($rawStatus) ? trim($rawStatus) : 'Semua';
+if ($status === '') {
+    $status = 'Semua';
+}
+if ($status !== 'Semua' && !in_array($status, STATUS_LAPORAN_LIST, true)) {
+    $status = 'Semua';
+}
+
+$reportModel = new ReportModel();
+$limit = 10;
+
+// Filter selalu dibatasi pada laporan milik mahasiswa yang sedang login.
+$filtersCount = [
+    'id_pelapor'     => $idPelapor,
+    'search'         => $search !== '' ? $search : null,
+    'status_laporan' => $status !== 'Semua' ? $status : null,
+];
+
+$totalReports = $reportModel->countAll($filtersCount);
+$totalPages = max(1, (int) ceil($totalReports / $limit));
+
+$pageRaw = $_GET['page'] ?? '1';
+$page = 1;
+if (is_string($pageRaw) && preg_match('/^[1-9][0-9]*$/', $pageRaw)) {
+    $page = (int) $pageRaw;
+}
+if ($page > $totalPages) {
+    $page = $totalPages;
+}
+
+$reports = $reportModel->all(array_merge($filtersCount, [
+    'limit'  => $limit,
+    'offset' => ($page - 1) * $limit,
+    'sort'   => 'terbaru',
+]));
+
+$flashes = Helper::allFlash();
+
 $pageTitle = 'Riwayat Laporan';
 $activeMenu = 'riwayat';
+
+$statusBadgeMap = [
+    STATUS_LAPORAN_MENUNGGU     => 'menunggu',
+    STATUS_LAPORAN_DIVERIFIKASI => 'diverifikasi',
+    STATUS_LAPORAN_DIPROSES     => 'diproses',
+    STATUS_LAPORAN_SELESAI      => 'selesai',
+    STATUS_LAPORAN_DITOLAK      => 'ditolak',
+];
 ?>
 <!doctype html>
 <html lang="id">
@@ -30,30 +87,78 @@ $activeMenu = 'riwayat';
     <div class="page-head">
       <div class="titles"><h1 class="t-display-m">Riwayat Laporan</h1><p class="secondary">Semua laporan yang pernah Anda kirim beserta status terbarunya.</p></div>
     </div>
-    <div data-filter-scope class="stack">
-        <div class="filters">
-            <div class="searchbox"><span class="material-symbols-rounded" aria-hidden="true">search</span><input class="input" type="search" data-search placeholder="Cari kode laporan atau nama barang" aria-label="Cari kode laporan atau nama barang"></div>
+
+    <?php if ($flashes !== []): ?>
+      <div class="stack-sm" style="margin-bottom:16px">
+        <?php foreach ($flashes as $flash): ?>
+          <?php
+            $flashType = in_array(($flash['type'] ?? 'info'), ['success', 'error', 'info'], true) ? $flash['type'] : 'info';
+            $flashStyle = match ($flashType) {
+                'success' => 'background:var(--completed-bg);color:var(--completed-text);border-color:var(--completed-border)',
+                'error'   => 'background:var(--error-bg);color:var(--error-text);border-color:var(--error-border)',
+                default   => 'background:var(--verified-bg);color:var(--verified-text);border-color:var(--verified-border)',
+            };
+            $flashIcon = match ($flashType) {
+                'success' => 'check_circle',
+                'error'   => 'error',
+                default   => 'info',
+            };
+          ?>
+          <div class="note" role="alert" style="<?= $flashStyle ?>">
+            <span class="material-symbols-rounded" aria-hidden="true"><?= $flashIcon ?></span>
+            <span><?= Helper::e($flash['message'] ?? '') ?></span>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    <?php endif; ?>
+
+    <div class="stack">
+        <form method="GET" class="filters">
+            <div class="searchbox"><span class="material-symbols-rounded" aria-hidden="true">search</span><input class="input" type="search" name="q" placeholder="Cari kode laporan atau nama barang" aria-label="Cari kode laporan atau nama barang" value="<?= Helper::e($search) ?>"></div>
             <div class="chips">
-                <button type="button" class="chip active" data-chip="Semua" aria-pressed="true">Semua</button>
-                <button type="button" class="chip" data-chip="Menunggu" aria-pressed="false">Menunggu</button>
-                <button type="button" class="chip" data-chip="Diverifikasi" aria-pressed="false">Diverifikasi</button>
-                <button type="button" class="chip" data-chip="Diproses" aria-pressed="false">Diproses</button>
-                <button type="button" class="chip" data-chip="Selesai" aria-pressed="false">Selesai</button>
-                <button type="button" class="chip" data-chip="Ditolak" aria-pressed="false">Ditolak</button>
+                <input type="hidden" name="status" value="<?= Helper::e($status) ?>">
+                <?php foreach (['Semua', ...STATUS_LAPORAN_LIST] as $s):
+                    $isActive = ($status === $s) || ($status === '' && $s === 'Semua');
+                ?>
+                <button type="button" class="chip<?= $isActive ? ' active' : '' ?>" onclick="this.form.status.value='<?= Helper::e($s) ?>';this.form.submit();" aria-pressed="<?= $isActive ? 'true' : 'false' ?>"><?= Helper::e($s) ?></button>
+                <?php endforeach; ?>
             </div>
-        </div>
+        </form>
         <div class="card flush">
             <div class="table-wrap"><table id="tbl-riwayat" class="min-w-760"><thead><tr><th scope='col'>Kode Laporan</th><th scope='col'>Barang</th><th scope='col'>Lokasi</th><th scope='col'>Tanggal</th><th scope='col'>Status</th><th scope='col'>Aksi</th></tr></thead><tbody>
-                <tr data-item data-cat="Menunggu"><td>LPR-2611-007</td><td>AC-001 · AC Split 2 PK</td><td>Gedung A, Ruang 101</td><td>28 Nov 2026</td><td><span class="badge menunggu"><i></i>Menunggu</span></td><td class="actions"><div class="row"><a class="icon-btn" href="detail-laporan.php" aria-label="Lihat detail" title="Lihat detail"><span class="material-symbols-rounded" aria-hidden="true">visibility</span></a></div></td></tr>
-                <tr data-item data-cat="Diverifikasi"><td>LPR-2611-006</td><td>PRO-001 · Proyektor Epson EB-X400</td><td>Gedung B, Ruang Seminar</td><td>25 Nov 2026</td><td><span class="badge diverifikasi"><i></i>Diverifikasi</span></td><td class="actions"><div class="row"><a class="icon-btn" href="detail-laporan.php" aria-label="Lihat detail" title="Lihat detail"><span class="material-symbols-rounded" aria-hidden="true">visibility</span></a></div></td></tr>
-                <tr data-item data-cat="Diproses"><td>LPR-2611-005</td><td>KOM-001 · Komputer Laboratorium</td><td>Laboratorium Komputer</td><td>20 Nov 2026</td><td><span class="badge diproses"><i></i>Diproses</span></td><td class="actions"><div class="row"><a class="icon-btn" href="detail-laporan.php" aria-label="Lihat detail" title="Lihat detail"><span class="material-symbols-rounded" aria-hidden="true">visibility</span></a></div></td></tr>
-                <tr data-item data-cat="Selesai"><td>LPR-2611-004</td><td>SAN-006 · Kran Air Wastafel Sensor</td><td>Gedung C, Lantai 1</td><td>12 Nov 2026</td><td><span class="badge selesai"><i></i>Selesai</span></td><td class="actions"><div class="row"><a class="icon-btn" href="detail-laporan.php" aria-label="Lihat detail" title="Lihat detail"><span class="material-symbols-rounded" aria-hidden="true">visibility</span></a></div></td></tr>
-                <tr data-item data-cat="Ditolak"><td>LPR-2611-003</td><td>PRB-014 · Meja Kuliah Kursi Gandeng</td><td>Gedung A, Ruang 201</td><td>5 Nov 2026</td><td><span class="badge ditolak"><i></i>Ditolak</span></td><td class="actions"><div class="row"><a class="icon-btn" href="detail-laporan.php" aria-label="Lihat detail" title="Lihat detail"><span class="material-symbols-rounded" aria-hidden="true">visibility</span></a></div></td></tr>
-                <tr data-item data-cat="Selesai"><td>LPR-2610-002</td><td>AC-002 · AC Split 2 PK</td><td>Gedung A, Ruang 201</td><td>28 Okt 2026</td><td><span class="badge selesai"><i></i>Selesai</span></td><td class="actions"><div class="row"><a class="icon-btn" href="detail-laporan.php" aria-label="Lihat detail" title="Lihat detail"><span class="material-symbols-rounded" aria-hidden="true">visibility</span></a></div></td></tr>
-                <tr data-item data-cat="Selesai"><td>LPR-2610-001</td><td>KOM-001 · Komputer Laboratorium</td><td>Laboratorium Komputer</td><td>14 Okt 2026</td><td><span class="badge selesai"><i></i>Selesai</span></td><td class="actions"><div class="row"><a class="icon-btn" href="detail-laporan.php" aria-label="Lihat detail" title="Lihat detail"><span class="material-symbols-rounded" aria-hidden="true">visibility</span></a></div></td></tr>
-                <tr class="empty-row" data-empty hidden><td colspan="6">Tidak ada data yang cocok dengan pencarian Anda.</td></tr>
+                <?php if ($reports === []): ?>
+                <tr class="empty-row"><td colspan="6">Tidak ada data yang cocok dengan pencarian Anda.</td></tr>
+                <?php else: ?>
+                <?php foreach ($reports as $report):
+                    $st = (string) ($report['status_laporan'] ?? '');
+                    $badgeClass = $statusBadgeMap[$st] ?? '';
+                    $ts = strtotime((string) ($report['created_at'] ?? ''));
+                ?>
+                <tr>
+                    <td><?= Helper::e($report['kode_laporan'] ?? '') ?></td>
+                    <td><?= Helper::e($report['kode_barang'] ?? '') ?> · <?= Helper::e($report['nama_label'] ?? '') ?></td>
+                    <td><?= Helper::e($report['gedung'] ?? '') ?>, <?= Helper::e($report['nama_ruangan'] ?? '') ?></td>
+                    <td><?= ($ts > 0) ? date('d M Y', $ts) : '-' ?></td>
+                    <td><span class="badge <?= Helper::e($badgeClass) ?>"><i></i><?= Helper::e($st) ?></span></td>
+                    <td class="actions"><div class="row"><a class="icon-btn" href="detail-laporan.php?id=<?= (int) ($report['id_laporan'] ?? 0) ?>" aria-label="Lihat detail" title="Lihat detail"><span class="material-symbols-rounded" aria-hidden="true">visibility</span></a></div></td>
+                </tr>
+                <?php endforeach; ?>
+                <?php endif; ?>
             </tbody></table></div>
-            <div class="pager"><span class="t-caption muted">Menampilkan <span data-count>6</span> dari 12 laporan</span><div class="pages"><button class="page-btn active" type="button">1</button><button class="page-btn" type="button">2</button><button class="page-btn" type="button">3</button></div></div>
+            <div class="pager"><span class="t-caption muted">Menampilkan <?= count($reports) ?> dari <?= number_format($totalReports, 0, ',', '.') ?> laporan</span>
+            <div class="pages">
+            <?php
+            for ($i = 1; $i <= $totalPages; $i++):
+                $linkParams = [];
+                if ($search !== '') $linkParams['q'] = $search;
+                if ($status !== 'Semua') $linkParams['status'] = $status;
+                if ($i > 1) $linkParams['page'] = $i;
+
+                $isActive = ($page === $i);
+            ?>
+            <a href="?<?= Helper::e(http_build_query($linkParams)) ?>" class="page-btn<?= $isActive ? ' active' : '' ?>"><?= $i ?></a>
+            <?php endfor; ?>
+            </div></div>
         </div>
     </div>
   </main>

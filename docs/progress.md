@@ -207,6 +207,21 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
     - PHP syntax check `AdminController.php`: **PASS**
     - CSS valid: **PASS**
 
+- **Modul Mahasiswa — Integrasi Data Real (`ReportModel` & `FacilityItemModel`):**
+  - **`pages/mahasiswa/daftar-fasilitas.php`:** kartu fasilitas dibaca dari `FacilityItemModel::catalog()` (view `v_fasilitas` — hanya barang, jenis, dan kategori aktif); chip kategori dari `MasterDataModel::allCategories(true)`; pencarian dan filter chip tetap client-side (`app.js` `data-filter-scope`); penghitung "Menampilkan X dari Y" memakai jumlah data nyata (tanpa tombol halaman palsu); tautan **Laporkan** membawa `?kode=`.
+  - **`pages/mahasiswa/buat-laporan.php`:** dropdown Jenis Fasilitas, Lokasi, dan Barang diisi dari `FacilityItemModel::options()`; JavaScript `assets/js/pages/mahasiswa/buat-laporan.js` (ditulis ulang, sebelumnya usang dan tidak direferensikan) mengatur filter barang per jenis, auto-isi lokasi + panel Ringkasan Barang, dan praseleksi barang dari `?kode=`. Tombol **Kirim Laporan** dinyatakan **belum aktif** (dicegah + toast) sampai tahap integrasi Uploader foto.
+  - **`pages/mahasiswa/riwayat-laporan.php`:** daftar laporan selalu difilter `id_pelapor` = user login; pencarian (`q`), filter status, dan pagination 10/halaman server-side mengikuti pola `manajemen-laporan.php`; flash message ditampilkan (untuk hasil redirect dari halaman detail).
+  - **`pages/mahasiswa/detail-laporan.php`:** data dari `ReportModel::find()` dengan **pembatasan kepemilikan** (laporan hanya tampil bila `id_pelapor` sama dengan user login, selain itu redirect ke riwayat); foto via `photos()`, timeline via `history()`, dan "Catatan Petugas" diambil dari entri riwayat terakhir ber-`catatan` oleh petugas.
+  - **`pages/mahasiswa/dashboard.php`:** tabel **Laporan Terbaru** dari `ReportModel::all(['id_pelapor' => …, 'limit' => 5, 'sort' => 'terbaru'])` beserta link detail ber-ID. **Kartu statistik (Total/Menunggu/Diproses/Selesai) tetap statis** — dashboard statistik dinamis masih di luar cakupan tahap ini.
+  - **`app/models/FacilityItemModel::options()`:** ditambahkan kondisi `t.status_aktif = 1` dan `c.status_aktif = 1` (join `categories`) agar pilihan dropdown konsisten dengan `v_fasilitas`. Method ini sebelumnya tidak dipakai halaman mana pun; satu-satunya pemanggil kini halaman Buat Laporan.
+  - **`assets/js/data/facilities.js`:** hasil audit — file tersebut **tidak direferensikan halaman mana pun** (hanya oleh `assets/js/pages/home.js`, yang juga tidak dimuat halaman PHP mana pun). Data statis yang sebenarnya dipakai mahasiswa berupa hard-coded di view PHP dan sudah diganti dengan data database. File legacy dibiarkan apa adanya (belum dihapus, menunggu keputusan review).
+  - **Pemeriksaan otomatis:**
+    - PHP syntax check (`php -l`) seluruh file PHP di repo: **PASS**
+    - `node --check` seluruh file `assets/js/**/*.js`: **PASS**
+    - Harness integrasi level model (kode model asli dijalankan terhadap skema SQLite ekuivalen `schema.sql`, termasuk view `v_fasilitas`/`v_laporan_detail`): **24/24 skenario PASS** — cakupan: filter katalog aktif, `options()`, isolasi `id_pelapor`, search/status/pagination riwayat, `find()` + kepemilikan, `history()`, `photos()`, data dashboard terbaru.
+    - Pemeriksaan statis RBAC: `Auth::guard([ROLE_MAHASISWA])` ada di seluruh halaman mahasiswa; tidak ada SQL di view.
+  - **Belum diuji (butuh lingkungan MySQL/XAMPP + browser):** render halaman dengan data MySQL sesungguhnya, alur login/redirect RBAC di browser, pencarian & pagination via browser, praseleksi `?kode=` dan auto-isi lokasi via browser, empty state, serta tampilan detail/timeline dengan data riwayat nyata. **Tidak ada pengujian browser yang dilakukan pada tahap ini.**
+
 ## B. Sedang Dikerjakan
 
 *(Belum ada pekerjaan yang sedang dikerjakan.)*
@@ -214,7 +229,7 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
 ## C. Belum Dikerjakan
 
 ### Modul Mahasiswa
-- [ ] Integrasi data real (`ReportModel`, `FacilityItemModel`) pada halaman mahasiswa (menggantikan `facilities.js`).
+- [x] Integrasi data real (`ReportModel`, `FacilityItemModel`) pada halaman mahasiswa (menggantikan data statis) — selesai, lihat bagian A; pengujian browser masih menunggu lingkungan XAMPP.
 - [ ] Integrasi `Uploader` untuk foto bukti laporan.
 - [ ] Dashboard statistik dinamis.
 

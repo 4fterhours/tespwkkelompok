@@ -196,6 +196,10 @@ final class FacilityItemModel
     /**
      * Pilihan barang aktif untuk dropdown form laporan.
      *
+     * Kondisi disamakan dengan view v_fasilitas: barang, jenis fasilitas,
+     * dan kategori harus aktif agar pilihan pada form Buat Laporan
+     * konsisten dengan halaman Daftar Fasilitas.
+     *
      * @return array<int, array<string, mixed>>
      */
     public function options(): array
@@ -207,8 +211,11 @@ final class FacilityItemModel
                     l.gedung, l.lantai, l.nama_ruangan
              FROM facility_items i
              INNER JOIN facility_types t ON t.id_jenis = i.id_jenis
+             INNER JOIN categories c ON c.id_kategori = t.id_kategori
              INNER JOIN locations l ON l.id_lokasi = i.id_lokasi
              WHERE i.status_aktif = 1
+               AND t.status_aktif = 1
+               AND c.status_aktif = 1
              ORDER BY t.nama_fasilitas ASC, i.nama_label ASC'
         );
 

@@ -2,8 +2,41 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../app/core/Auth.php';
+require_once __DIR__ . '/../../app/models/FacilityItemModel.php';
 
 $currentUser = Auth::guard([ROLE_MAHASISWA]);
+
+// Pilihan barang aktif beserta jenis fasilitas dan lokasinya.
+$facilityItemModel = new FacilityItemModel();
+$optionRows = $facilityItemModel->options();
+
+$jenisList = [];
+$lokasiList = [];
+$barangOptions = [];
+
+foreach ($optionRows as $row) {
+    $jenis = (string) ($row['nama_fasilitas'] ?? '');
+    $lokasi = (string) ($row['gedung'] ?? '')
+        . ', Lantai ' . (string) ($row['lantai'] ?? '')
+        . ', ' . (string) ($row['nama_ruangan'] ?? '');
+
+    if ($jenis !== '' && !in_array($jenis, $jenisList, true)) {
+        $jenisList[] = $jenis;
+    }
+    if (!in_array($lokasi, $lokasiList, true)) {
+        $lokasiList[] = $lokasi;
+    }
+
+    $barangOptions[] = [
+        'id'     => (int) ($row['id_barang'] ?? 0),
+        'kode'   => (string) ($row['kode_barang'] ?? ''),
+        'nama'   => (string) ($row['nama_label'] ?? ''),
+        'jenis'  => $jenis,
+        'lokasi' => $lokasi,
+    ];
+}
+
+sort($lokasiList, SORT_STRING);
 
 $pageTitle = 'Buat Laporan';
 $activeMenu = 'buat-laporan';
@@ -32,9 +65,9 @@ $activeMenu = 'buat-laporan';
     </div>
     <div class="split">
       <form class="card gap-18-p-28" id="report-form" novalidate>
-        <div class="field"><label for="f-jenis">Jenis Fasilitas</label><select class="select" id="f-jenis" name="jenis"><option value="">Pilih jenis fasilitas (mis. AC, Proyektor)</option><option value="AC Split 2 PK">AC Split 2 PK</option><option value="Proyektor Epson EB-X400">Proyektor Epson EB-X400</option><option value="Komputer Laboratorium">Komputer Laboratorium</option><option value="Meja Kuliah Kursi Gandeng">Meja Kuliah Kursi Gandeng</option><option value="Kran Air Wastafel Sensor">Kran Air Wastafel Sensor</option><option value="Access Point WiFi Aruba">Access Point WiFi Aruba</option></select></div>
-        <div class="field"><label for="f-lokasi">Lokasi Fasilitas</label><select class="select" id="f-lokasi" name="lokasi"><option value="">Terisi otomatis setelah memilih barang</option><option value="Gedung A, Ruang 101">Gedung A, Ruang 101</option><option value="Gedung A, Ruang 201">Gedung A, Ruang 201</option><option value="Gedung B, Ruang Seminar">Gedung B, Ruang Seminar</option><option value="Gedung B, Lantai 2">Gedung B, Lantai 2</option><option value="Gedung C, Lantai 1">Gedung C, Lantai 1</option><option value="Laboratorium Komputer">Laboratorium Komputer</option></select></div>
-        <div class="field"><label for="f-barang">Barang / Kode Inventaris</label><select class="select" id="f-barang" name="barang"><option value="">Pilih barang terdaftar (mis. AC-001)</option><option value="AC-001" data-jenis="AC Split 2 PK" data-nama="AC Split 2 PK" data-lokasi="Gedung A, Ruang 101">AC-001 · AC Split 2 PK</option><option value="AC-002" data-jenis="AC Split 2 PK" data-nama="AC Split 2 PK" data-lokasi="Gedung A, Ruang 201">AC-002 · AC Split 2 PK</option><option value="PRO-001" data-jenis="Proyektor Epson EB-X400" data-nama="Proyektor Epson EB-X400" data-lokasi="Gedung B, Ruang Seminar">PRO-001 · Proyektor Epson EB-X400</option><option value="KOM-001" data-jenis="Komputer Laboratorium" data-nama="Komputer Laboratorium" data-lokasi="Laboratorium Komputer">KOM-001 · Komputer Laboratorium</option><option value="SAN-006" data-jenis="Kran Air Wastafel Sensor" data-nama="Kran Air Wastafel Sensor" data-lokasi="Gedung C, Lantai 1">SAN-006 · Kran Air Wastafel Sensor</option><option value="PRB-014" data-jenis="Meja Kuliah Kursi Gandeng" data-nama="Meja Kuliah Kursi Gandeng" data-lokasi="Gedung A, Ruang 201">PRB-014 · Meja Kuliah Kursi Gandeng</option><option value="JAR-009" data-jenis="Access Point WiFi Aruba" data-nama="Access Point WiFi Aruba" data-lokasi="Gedung B, Lantai 2">JAR-009 · Access Point WiFi Aruba</option></select></div>
+        <div class="field"><label for="f-jenis">Jenis Fasilitas</label><select class="select" id="f-jenis" name="jenis"><option value="">Pilih jenis fasilitas (mis. AC, Proyektor)</option><?php foreach ($jenisList as $jenis): ?><option value="<?= Helper::e($jenis) ?>"><?= Helper::e($jenis) ?></option><?php endforeach; ?></select></div>
+        <div class="field"><label for="f-lokasi">Lokasi Fasilitas</label><select class="select" id="f-lokasi" name="lokasi"><option value="">Terisi otomatis setelah memilih barang</option><?php foreach ($lokasiList as $lokasi): ?><option value="<?= Helper::e($lokasi) ?>"><?= Helper::e($lokasi) ?></option><?php endforeach; ?></select></div>
+        <div class="field"><label for="f-barang">Barang / Kode Inventaris</label><select class="select" id="f-barang" name="barang"><option value="">Pilih barang terdaftar (mis. AC-001)</option><?php foreach ($barangOptions as $barang): ?><option value="<?= Helper::e($barang['kode']) ?>" data-id="<?= $barang['id'] ?>" data-jenis="<?= Helper::e($barang['jenis']) ?>" data-nama="<?= Helper::e($barang['nama']) ?>" data-lokasi="<?= Helper::e($barang['lokasi']) ?>"><?= Helper::e($barang['kode']) ?> · <?= Helper::e($barang['nama']) ?></option><?php endforeach; ?></select></div>
         <div class="field"><label for="f-deskripsi">Deskripsi Kerusakan</label><textarea class="textarea" id="f-deskripsi" name="deskripsi" rows="5" placeholder="Jelaskan kondisi kerusakan secara jelas dan objektif..."></textarea></div>
         <div class="field"><span class="field-label">Foto Bukti Kerusakan</span>
             <label class="dropzone" tabindex="0"><span class="material-symbols-rounded" aria-hidden="true">cloud_upload</span><span class="t-body-strong">Unggah foto bukti kerusakan</span><span class="t-caption muted">Format JPG atau PNG, ukuran maksimal 5 MB</span><input type="file" accept="image/jpeg,image/png" multiple></label>
@@ -53,5 +86,6 @@ $activeMenu = 'buat-laporan';
 </div>
 <?= Auth::userScript() ?>
 <script src="../../assets/js/app.js"></script>
+<script src="../../assets/js/pages/mahasiswa/buat-laporan.js"></script>
 </body>
 </html>

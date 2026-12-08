@@ -2,8 +2,24 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../app/core/Auth.php';
+require_once __DIR__ . '/../../app/models/FacilityItemModel.php';
+require_once __DIR__ . '/../../app/models/MasterDataModel.php';
 
 $currentUser = Auth::guard([ROLE_MAHASISWA]);
+
+$facilityItemModel = new FacilityItemModel();
+$masterModel = new MasterDataModel();
+
+// Katalog barang aktif dari view v_fasilitas (hanya barang, jenis, dan kategori aktif).
+$items = $facilityItemModel->catalog(['limit' => 500]);
+$categories = $masterModel->allCategories(true);
+$totalItems = count($items);
+
+$kondisiMap = [
+    KONDISI_BAIK   => ['class' => 'baik',  'label' => 'Baik'],
+    KONDISI_RINGAN => ['class' => 'cukup', 'label' => 'Rusak Ringan'],
+    KONDISI_BERAT  => ['class' => 'buruk', 'label' => 'Rusak Berat'],
+];
 
 $pageTitle = 'Daftar Fasilitas';
 $activeMenu = 'fasilitas';
@@ -35,58 +51,27 @@ $activeMenu = 'fasilitas';
         <div class="searchbox"><span class="material-symbols-rounded" aria-hidden="true">search</span><input class="input" type="search" data-search placeholder="Cari nama barang atau kode" aria-label="Cari nama barang atau kode"></div>
         <div class="chips">
           <button type="button" class="chip active" data-chip="Semua" aria-pressed="true">Semua</button>
-          <button type="button" class="chip" data-chip="Elektronik" aria-pressed="false">Elektronik</button>
-          <button type="button" class="chip" data-chip="Perabot" aria-pressed="false">Perabot</button>
-          <button type="button" class="chip" data-chip="Sanitasi" aria-pressed="false">Sanitasi</button>
-          <button type="button" class="chip" data-chip="Jaringan" aria-pressed="false">Jaringan</button>
+          <?php foreach ($categories as $category): ?>
+          <button type="button" class="chip" data-chip="<?= Helper::e($category['nama_kategori']) ?>" aria-pressed="false"><?= Helper::e($category['nama_kategori']) ?></button>
+          <?php endforeach; ?>
         </div>
       </div>
       <div class="fac-grid">
-        <article class="card fac-card" data-item data-cat="Elektronik">
-          <div class="fac-head"><span class="icon-box"><span class="material-symbols-rounded" aria-hidden="true">ac_unit</span></span><div><h3 class="t-headline-sm">AC Split 2 PK</h3><div class="t-caption muted">AC-001 · Elektronik</div></div></div>
-          <div class="fac-loc"><span class="material-symbols-rounded" aria-hidden="true">location_on</span><span>Gedung A, Ruang 101</span></div>
-          <span class="quality baik"><i></i>Baik</span>
-          <a class="btn btn-secondary btn-block" href="buat-laporan.php?kode=AC-001"><span class="material-symbols-rounded" aria-hidden="true">report</span>Laporkan</a>
+        <?php foreach ($items as $item):
+          $kondisiKey = (string) ($item['status'] ?? '');
+          $kondisi = $kondisiMap[$kondisiKey] ?? ['class' => 'baik', 'label' => 'Baik'];
+          $kode = (string) ($item['code'] ?? '');
+        ?>
+        <article class="card fac-card" data-item data-cat="<?= Helper::e($item['category'] ?? '') ?>">
+          <div class="fac-head"><span class="icon-box"><span class="material-symbols-rounded" aria-hidden="true"><?= Helper::e($item['icon'] ?? 'build') ?></span></span><div><h3 class="t-headline-sm"><?= Helper::e($item['name'] ?? '') ?></h3><div class="t-caption muted"><?= Helper::e($kode) ?> · <?= Helper::e($item['category'] ?? '') ?></div></div></div>
+          <div class="fac-loc"><span class="material-symbols-rounded" aria-hidden="true">location_on</span><span><?= Helper::e($item['building'] ?? '') ?></span></div>
+          <span class="quality <?= Helper::e($kondisi['class']) ?>"><i></i><?= Helper::e($kondisi['label']) ?></span>
+          <a class="btn btn-secondary btn-block" href="buat-laporan.php?kode=<?= rawurlencode($kode) ?>"><span class="material-symbols-rounded" aria-hidden="true">report</span>Laporkan</a>
         </article>
-        <article class="card fac-card" data-item data-cat="Elektronik">
-          <div class="fac-head"><span class="icon-box"><span class="material-symbols-rounded" aria-hidden="true">ac_unit</span></span><div><h3 class="t-headline-sm">AC Split 2 PK</h3><div class="t-caption muted">AC-002 · Elektronik</div></div></div>
-          <div class="fac-loc"><span class="material-symbols-rounded" aria-hidden="true">location_on</span><span>Gedung A, Ruang 201</span></div>
-          <span class="quality buruk"><i></i>Buruk</span>
-          <a class="btn btn-secondary btn-block" href="buat-laporan.php?kode=AC-002"><span class="material-symbols-rounded" aria-hidden="true">report</span>Laporkan</a>
-        </article>
-        <article class="card fac-card" data-item data-cat="Elektronik">
-          <div class="fac-head"><span class="icon-box"><span class="material-symbols-rounded" aria-hidden="true">videocam</span></span><div><h3 class="t-headline-sm">Proyektor Epson EB-X400</h3><div class="t-caption muted">PRO-001 · Elektronik</div></div></div>
-          <div class="fac-loc"><span class="material-symbols-rounded" aria-hidden="true">location_on</span><span>Gedung B, Ruang Seminar</span></div>
-          <span class="quality cukup"><i></i>Cukup</span>
-          <a class="btn btn-secondary btn-block" href="buat-laporan.php?kode=PRO-001"><span class="material-symbols-rounded" aria-hidden="true">report</span>Laporkan</a>
-        </article>
-        <article class="card fac-card" data-item data-cat="Elektronik">
-          <div class="fac-head"><span class="icon-box"><span class="material-symbols-rounded" aria-hidden="true">computer</span></span><div><h3 class="t-headline-sm">Komputer Laboratorium</h3><div class="t-caption muted">KOM-001 · Elektronik</div></div></div>
-          <div class="fac-loc"><span class="material-symbols-rounded" aria-hidden="true">location_on</span><span>Laboratorium Komputer</span></div>
-          <span class="quality sangat-baik"><i></i>Sangat Baik</span>
-          <a class="btn btn-secondary btn-block" href="buat-laporan.php?kode=KOM-001"><span class="material-symbols-rounded" aria-hidden="true">report</span>Laporkan</a>
-        </article>
-        <article class="card fac-card" data-item data-cat="Sanitasi">
-          <div class="fac-head"><span class="icon-box"><span class="material-symbols-rounded" aria-hidden="true">water_drop</span></span><div><h3 class="t-headline-sm">Kran Air Wastafel Sensor</h3><div class="t-caption muted">SAN-006 · Sanitasi</div></div></div>
-          <div class="fac-loc"><span class="material-symbols-rounded" aria-hidden="true">location_on</span><span>Gedung C, Lantai 1</span></div>
-          <span class="quality baik"><i></i>Baik</span>
-          <a class="btn btn-secondary btn-block" href="buat-laporan.php?kode=SAN-006"><span class="material-symbols-rounded" aria-hidden="true">report</span>Laporkan</a>
-        </article>
-        <article class="card fac-card" data-item data-cat="Perabot">
-          <div class="fac-head"><span class="icon-box"><span class="material-symbols-rounded" aria-hidden="true">chair</span></span><div><h3 class="t-headline-sm">Meja Kuliah Kursi Gandeng</h3><div class="t-caption muted">PRB-014 · Perabot</div></div></div>
-          <div class="fac-loc"><span class="material-symbols-rounded" aria-hidden="true">location_on</span><span>Gedung A, Ruang 201</span></div>
-          <span class="quality baik"><i></i>Baik</span>
-          <a class="btn btn-secondary btn-block" href="buat-laporan.php?kode=PRB-014"><span class="material-symbols-rounded" aria-hidden="true">report</span>Laporkan</a>
-        </article>
-        <article class="card fac-card" data-item data-cat="Jaringan">
-          <div class="fac-head"><span class="icon-box"><span class="material-symbols-rounded" aria-hidden="true">wifi</span></span><div><h3 class="t-headline-sm">Access Point WiFi Aruba</h3><div class="t-caption muted">JAR-009 · Jaringan</div></div></div>
-          <div class="fac-loc"><span class="material-symbols-rounded" aria-hidden="true">location_on</span><span>Gedung B, Lantai 2</span></div>
-          <span class="quality cukup"><i></i>Cukup</span>
-          <a class="btn btn-secondary btn-block" href="buat-laporan.php?kode=JAR-009"><span class="material-symbols-rounded" aria-hidden="true">report</span>Laporkan</a>
-        </article>
+        <?php endforeach; ?>
       </div>
       <p class="empty-row text-center-py" data-empty hidden>Tidak ada barang yang cocok dengan pencarian Anda.</p>
-      <div class="card flush"><div class="pager"><span class="t-caption muted">Menampilkan <span data-count>7</span> dari 48 barang</span><div class="pages"><button class="page-btn active" type="button">1</button><button class="page-btn" type="button">2</button><button class="page-btn" type="button">3</button></div></div></div>
+      <div class="card flush"><div class="pager"><span class="t-caption muted">Menampilkan <span data-count><?= $totalItems ?></span> dari <?= $totalItems ?> barang</span></div></div>
     </div>
   </main>
 </div>
