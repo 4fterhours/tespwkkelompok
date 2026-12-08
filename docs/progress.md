@@ -150,6 +150,28 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
     - Responsivitas mobile (statistik 2 kolom): **PASS**
   - Pemeriksaan sintaks: PHP syntax check `dashboard.php` dan `AdminController.php` **PASS**.
 
+- **Modul Admin — Slice 1: READ-ONLY Pemantauan Inventaris (Data Barang):**
+  - Halaman `pages/admin/data-barang.php` menampilkan tabel kode barang, nama barang, kategori, jenis fasilitas, kondisi, lokasi (gedung/ruangan), dan status (Aktif/Nonaktif).
+  - Pencarian server-side mencakup kode barang, nama barang, jenis fasilitas, gedung, dan ruangan.
+  - Filter kategori, kondisi, serta status aktif/nonaktif yang dapat dikombinasikan dengan tombol **Terapkan Filter**.
+  - Tombol **Reset** mengembalikan seluruh data ke kondisi awal semua filter bersih.
+  - Pagination server-side 10 data per halaman dengan normalisasi parameter URL.
+  - Perbaikan query `countAll()` dan konsistensi filter status di `FacilityItemModel.php`.
+  - Perbaikan penerjemahan status dropdown: Semua (`''`), Aktif (`'1'`), Nonaktif (`'0'`).
+  - Perbaikan warning **Undefined array key "id_kategori"** dengan menggunakan variabel `$selectedCategory` untuk semua akses view.
+  - Keamanan: RBAC Admin, PDO Prepared Statements, dan output escaping via `Helper::e()`.
+  - UI mengikuti design system SIPERUSAK dengan tombol `btn btn-primary` dan `filter-btn`, serta spacing `flex-between`.
+  - **Pengujian Browser:**
+    - Pencarian (kunci/kata kunci): **PASS**
+    - Filter status Semua, Aktif, Nonaktif: **PASS**
+    - Filter kategori: **PASS**
+    - Filter kondisi: **PASS**
+    - Kombinasi filter (kategori + kondisi, pencarian + status, dll.): **PASS**
+    - Tombol Reset: **PASS**
+    - Tampilan 6 data dengan pagination: **PASS** (database berisi 6 barang)
+  - **Pemeriksaan Sintaks:**
+    - PHP syntax check `data-barang.php`: **PASS**
+
 ## B. Sedang Dikerjakan
 
 *(Belum ada pekerjaan yang sedang dikerjakan.)*
@@ -169,7 +191,6 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
 
 ### Modul Admin
 - [ ] Dashboard Admin dinamis.
-- [ ] Halaman pemantauan Data Barang Admin.
 
 ### Infrastruktur & Pengujian
 - [ ] Endpoint JSON API (`/api`).

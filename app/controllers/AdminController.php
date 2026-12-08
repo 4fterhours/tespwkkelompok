@@ -715,4 +715,33 @@ final class AdminController
             'petugas_count'     => $userModel->countByRole(ROLE_PETUGAS),
         ];
     }
+
+    public static function listItems(array $filters = []): array
+    {
+        $itemsModel = new FacilityItemModel();
+
+        $limit = 10;
+        $offset = 0;
+
+        $page = isset($_GET['page']) ? (int) $_GET['page'] : 1;
+        if ($page < 1) {
+            $page = 1;
+        }
+        $offset = ($page - 1) * $limit;
+
+        $items = $itemsModel->all(array_merge($filters, [
+            'limit' => $limit,
+            'offset' => $offset,
+        ]));
+
+        $total = $itemsModel->countAll($filters);
+
+        return [
+            'items' => $items,
+            'page' => $page,
+            'total' => $total,
+            'total_pages' => (int) ceil($total / $limit),
+            'filters' => $filters,
+        ];
+    }
 }
