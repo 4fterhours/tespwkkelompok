@@ -15,6 +15,10 @@ if ($idPelapor < 1) {
 
 // Laporan terbaru milik mahasiswa yang sedang login (maks. 5).
 $reportModel = new ReportModel();
+
+// Statistik kartu — selalu dibatasi id_pelapor mahasiswa yang sedang login.
+$stats = $reportModel->statsSummaryByPelapor($idPelapor);
+
 $latestReports = $reportModel->all([
     'id_pelapor' => $idPelapor,
     'limit'      => 5,
@@ -56,10 +60,10 @@ $activeMenu = 'dashboard';
       <div class="actions"><a class="btn btn-primary" href="buat-laporan.php" ><span class="material-symbols-rounded" aria-hidden="true">add_circle</span>Buat Laporan</a></div>
     </div>
     <section class="stats" aria-label="Ringkasan">
-        <div class="card stat"><div class="stat-top"><span class="icon-box sm"><span class="material-symbols-rounded" aria-hidden="true">assignment</span></span><span class="t-label-md secondary">Total Laporan</span></div><div class="t-display">12</div></div>
-        <div class="card stat"><div class="stat-top"><span class="icon-box sm"><span class="material-symbols-rounded" aria-hidden="true">hourglass_top</span></span><span class="t-label-md secondary">Laporan Menunggu</span></div><div class="t-display">2</div></div>
-        <div class="card stat"><div class="stat-top"><span class="icon-box sm"><span class="material-symbols-rounded" aria-hidden="true">build</span></span><span class="t-label-md secondary">Laporan Diproses</span></div><div class="t-display">3</div></div>
-        <div class="card stat"><div class="stat-top"><span class="icon-box sm"><span class="material-symbols-rounded" aria-hidden="true">task_alt</span></span><span class="t-label-md secondary">Laporan Selesai</span></div><div class="t-display">7</div></div>
+        <div class="card stat"><div class="stat-top"><span class="icon-box sm"><span class="material-symbols-rounded" aria-hidden="true">assignment</span></span><span class="t-label-md secondary">Total Laporan</span></div><div class="t-display"><?= number_format((int) ($stats['total'] ?? 0), 0, ',', '.') ?></div></div>
+        <div class="card stat"><div class="stat-top"><span class="icon-box sm"><span class="material-symbols-rounded" aria-hidden="true">hourglass_top</span></span><span class="t-label-md secondary">Laporan Menunggu</span></div><div class="t-display"><?= number_format((int) ($stats['menunggu'] ?? 0), 0, ',', '.') ?></div></div>
+        <div class="card stat"><div class="stat-top"><span class="icon-box sm"><span class="material-symbols-rounded" aria-hidden="true">build</span></span><span class="t-label-md secondary">Laporan Diproses</span></div><div class="t-display"><?= number_format((int) ($stats['diproses'] ?? 0), 0, ',', '.') ?></div></div>
+        <div class="card stat"><div class="stat-top"><span class="icon-box sm"><span class="material-symbols-rounded" aria-hidden="true">task_alt</span></span><span class="t-label-md secondary">Laporan Selesai</span></div><div class="t-display"><?= number_format((int) ($stats['selesai'] ?? 0), 0, ',', '.') ?></div></div>
     </section>
     <div class="card flush">
         <div class="card-head"><h2 class="t-headline-sm">Laporan Terbaru</h2><a class="t-label-md primary-text" href="riwayat-laporan.php">Lihat semua</a></div>

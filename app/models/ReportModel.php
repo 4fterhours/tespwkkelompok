@@ -482,6 +482,55 @@ final class ReportModel
     }
 
     /**
+     * Ringkasan statistik laporan milik SATU pelapor (dashboard mahasiswa).
+     *
+     * Berbeda dengan statsSummary() yang bersifat global, method ini selalu
+     * dibatasi WHERE id_pelapor sehingga mahasiswa hanya melihat hitungannya
+     * sendiri. Diverifikasi dan Ditolak dihitung terpisah dan tidak ikut
+     * masuk ke kategori Menunggu/Diproses/Selesai.
+     *
+     * @return array{total: int, menunggu: int, diverifikasi: int, diproses: int, selesai: int, ditolak: int}
+     */
+    public function statsSummaryByPelapor(int $idPelapor): array
+    {
+        if ($idPelapor < 1) {
+            throw new InvalidArgumentException('ID pelapor tidak valid.');
+        }
+
+        // COUNT(CASE ...) tidak pernah NULL — aman saat pelapor belum punya laporan.
+        $statement = $this->pdo->prepare(
+            'SELECT COUNT(*) AS total,
+                    COUNT(CASE WHEN status_laporan = :menunggu THEN 1 END) AS menunggu,
+                    COUNT(CASE WHEN status_laporan = :diverifikasi THEN 1 END) AS diverifikasi,
+                    COUNT(CASE WHEN status_laporan = :diproses THEN 1 END) AS diproses,
+                    COUNT(CASE WHEN status_laporan = :selesai THEN 1 END) AS selesai,
+                    COUNT(CASE WHEN status_laporan = :ditolak THEN 1 END) AS ditolak
+             FROM reports
+             WHERE id_pelapor = :id_pelapor'
+        );
+
+        $statement->execute([
+            ':id_pelapor'   => $idPelapor,
+            ':menunggu'     => STATUS_LAPORAN_MENUNGGU,
+            ':diverifikasi' => STATUS_LAPORAN_DIVERIFIKASI,
+            ':diproses'     => STATUS_LAPORAN_DIPROSES,
+            ':selesai'      => STATUS_LAPORAN_SELESAI,
+            ':ditolak'      => STATUS_LAPORAN_DITOLAK,
+        ]);
+
+        $row = $statement->fetch();
+
+        return [
+            'total'        => (int) ($row['total'] ?? 0),
+            'menunggu'     => (int) ($row['menunggu'] ?? 0),
+            'diverifikasi' => (int) ($row['diverifikasi'] ?? 0),
+            'diproses'     => (int) ($row['diproses'] ?? 0),
+            'selesai'      => (int) ($row['selesai'] ?? 0),
+            'ditolak'      => (int) ($row['ditolak'] ?? 0),
+        ];
+    }
+
+    /**
      * @return array<int, array<string, mixed>>
      */
     public function latest(int $limit = 5): array
