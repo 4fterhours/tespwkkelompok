@@ -224,9 +224,6 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
 - [ ] Manajemen barang fasilitas (`FacilityItemModel`).
 - [ ] Assign petugas.
 
-### Modul Admin
-- [ ] Dashboard Admin dinamis.
-
 ### Infrastruktur & Pengujian
 - [ ] Endpoint JSON API (`/api`).
 - [ ] Pengujian End-to-End.
@@ -236,6 +233,6 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
 1. CRUD Lokasi.
 2. Manajemen pengguna (backend selesai, frontend integrasi selesai).
 3. Manajemen laporan.
-4. Dashboard Admin dinamis.
+4. Dashboard Admin Dinamis - **Selesai**.
 5. Halaman pemantauan Data Barang Admin (READ-ONLY selesai).
-  6. CRUD Barang Fasilitas (Create & Update) - **Selesai** (dengan pagination, alignment, dan responsivitas).
+6. CRUD Barang Fasilitas (Create & Update) - **Selesai** (dengan pagination, alignment, dan responsivitas).
