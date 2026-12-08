@@ -130,6 +130,26 @@ Dokumen ini mencatat perkembangan implementasi fitur SIPERUSAK.
   - **Pengujian Browser (7 skenario):** **PASS**.
   - Pemeriksaan sintaks: `node --check assets/js/pages/admin/detail-laporan.js` **PASS**, PHP syntax check `AdminController.php` dan `detail-laporan.php` **PASS**.
 
+- **Modul Admin — Dashboard Admin Dinamis:**
+  - Dashboard (`pages/admin/dashboard.php`) menampilkan statistik laporan, distribusi status, laporan per kategori, dan laporan terbaru dari database.
+  - Pengambilan data melalui `AdminController::getDashboardData()` sebagai pemanggilan model melalui controller (sesuai pola MVC).
+  - Statistik laporan menggunakan `ReportModel::statsSummary()`, `statsByCategory()`, dan `latest(5)`.
+  - Total Mahasiswa dan Petugas diperoleh via `UserModel::countByRole()`.
+  - Grafik status dan kategori menggunakan data database dengan bar-width dinamis (`data-w` attribute).
+  - Tabel laporan terbaru menampilkan maksimal 5 laporan beserta tautan detail dengan ID yang benar.
+  - Semua output dinamis di-escape menggunakan `Helper::e()`.
+  - Menggunakan pola CSS `.bar-fill[data-w]` dan JavaScript animasi yang sudah ada di `app.js`.
+  - **Pengujian Browser (8 skenario):**
+    - Statistik total laporan, Menunggu, Diproses, Selesai: **PASS**
+    - Grafik status dengan proporsi yang benar: **PASS**
+    - Grafik kategori laporan: **PASS**
+    - Tabel laporan terbaru dengan data database: **PASS**
+    - Link detail laporan dengan ID yang benar: **PASS**
+    - Akses tidak otorisasi (Mahasiswa/Petugas): **PASS**
+    - Responsivitas desktop (grid 4 kolom → 2 kolom): **PASS**
+    - Responsivitas mobile (statistik 2 kolom): **PASS**
+  - Pemeriksaan sintaks: PHP syntax check `dashboard.php` dan `AdminController.php` **PASS**.
+
 ## B. Sedang Dikerjakan
 
 *(Belum ada pekerjaan yang sedang dikerjakan.)*

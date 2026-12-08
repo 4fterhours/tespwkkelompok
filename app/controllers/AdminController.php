@@ -701,4 +701,18 @@ final class AdminController
             ? '/pages/admin/kategori.php'
             : '/pages/admin/dashboard.php';
     }
+
+    public static function getDashboardData(): array
+    {
+        $reportModel = new ReportModel();
+        $userModel = new UserModel();
+
+        return [
+            'stats_summary'   => $reportModel->statsSummary(),
+            'stats_by_category' => $reportModel->statsByCategory(),
+            'latest_reports'    => $reportModel->latest(5),
+            'mahasiswa_count'   => $userModel->countByRole(ROLE_MAHASISWA),
+            'petugas_count'     => $userModel->countByRole(ROLE_PETUGAS),
+        ];
+    }
 }
